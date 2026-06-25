@@ -33,7 +33,7 @@ Abhängigkeiten: `requests`, `pandas`, `matplotlib`, `shapely`
 
 ## Entstehung
 
-Diese Webseite wurde mit Hilfe des [OGD-MCP-Servers der Stadt Zürich](https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/open-government-data/anwendungen/anwendungen-2026/ckan-mcp-server.html) und [Claude](https://claude.ai) erstellt.
+Diese Webseite wurde mit Hilfe des [Zürich-Opendata-MCP](https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/open-government-data/anwendungen/anwendungen-2026/ckan-mcp-server.html) und [Claude](https://claude.ai) erstellt.
 
 ## Weitere Beispiele
 

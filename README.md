@@ -4,9 +4,9 @@ Interaktive Auswertungen auf Basis von Open Government Data der Stadt Zürich. A
 
 **[dongoginho.github.io](https://dongoginho.github.io/)**
 
-## MCP-Server Beispiele
+## MCP-Server-Beispiele
 
-Erstellt mit [Claude](https://claude.ai) und dem [OGD-MCP-Server](https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/open-government-data/anwendungen/anwendungen-2026/ckan-mcp-server.html). Der MCP-Server stellt Tools bereit, mit denen Claude direkt SQL-Abfragen auf die offenen Datensätze der Stadt Zürich ausführen kann.
+Erstellt mit [Claude](https://claude.ai) und dem [Zürich-Opendata-MCP](https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/open-government-data/anwendungen/anwendungen-2026/ckan-mcp-server.html). Der MCP-Server stellt Tools bereit, mit denen Claude direkt SQL-Abfragen auf die offenen Datensätze der Stadt Zürich ausführen kann.
 
 | Beispiel | Beschreibung | Datenquelle |
 |---|---|---|
