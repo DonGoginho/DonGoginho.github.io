@@ -1,10 +1,10 @@
 # Hundebestand Stadt Zuerich - Interaktive Webseite
 
-> Beispielsanwendung, die mit Hilfe eines MCP-Servers, Claude und offenen Verwaltungsdaten erstellt wurde.
+> Beispielanwendung, erstellt mit dem Zürich-Opendata-MCP, Claude und offenen Verwaltungsdaten.
 
 **[Zur Anwendung](https://dongoginho.github.io/mcp-hunde/)**
 
-Interaktive Webseite mit Grafiken und Tabellen zum Hundebestand der Stadt Zuerich. Alle Daten stammen ausschliesslich vom [OGD-Katalog der Stadt Zuerich](https://data.stadt-zuerich.ch) (CC0-Lizenz, Hundekontrolle der Stadtpolizei Zuerich).
+Interaktive Webseite mit Grafiken und Tabellen zum Hundebestand der Stadt Zuerich. Alle Daten stammen ausschliesslich vom [Open-Data-Katalog der Stadt Zürich](https://data.stadt-zuerich.ch) (CC0-Lizenz, Hundekontrolle der Stadtpolizei Zürich).
 
 ## Inhalt der Webseite
 

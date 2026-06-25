@@ -1,6 +1,6 @@
 """
 Aktualisiert die Daten in index.html mit den neuesten Werten
-aus dem OGD-Katalog der Stadt Zürich (CKAN Datastore API).
+aus dem Open-Data-Katalog der Stadt Zürich (CKAN Datastore API).
 
 Voraussetzungen: Python 3.8+, requests (`pip install requests`)
 

@@ -23,14 +23,17 @@ dongoginho.github.io/
 │   └── 2026_logo_mcp_server_alex.png
 ├── mcp-personenwagen/         Personenwagen-Beispiel
 │   ├── index.html
-│   └── README.md
+│   ├── README.md
+│   └── LICENSE
 ├── mcp-hunde/                 Hunde-Beispiel
 │   ├── index.html
 │   ├── update_data.py         Daten-Update-Script
 │   └── README.md
 └── mcp-gebaeudebrueter/       Gebäudebrüter-Beispiel
     ├── index.html
-    └── README.md
+    ├── datencheck.ipynb       Jupyter Notebook zur Datenprüfung
+    ├── README.md
+    └── LICENSE
 ```
 
 ## Technik
