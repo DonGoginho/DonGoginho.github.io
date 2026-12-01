@@ -1,0 +1,188 @@
+{
+  "von": 2002,
+  "bis": 2026,
+  "verlierer": [
+    {
+      "marke": "Opel",
+      "von": 14465,
+      "bis": 2993,
+      "diff": -11472
+    },
+    {
+      "marke": "Ford",
+      "von": 7539,
+      "bis": 3685,
+      "diff": -3854
+    },
+    {
+      "marke": "Renault",
+      "von": 7360,
+      "bis": 4295,
+      "diff": -3065
+    },
+    {
+      "marke": "Peugeot",
+      "von": 5771,
+      "bis": 3118,
+      "diff": -2653
+    },
+    {
+      "marke": "Nissan",
+      "von": 4212,
+      "bis": 1958,
+      "diff": -2254
+    },
+    {
+      "marke": "Fiat",
+      "von": 5415,
+      "bis": 3516,
+      "diff": -1899
+    },
+    {
+      "marke": "Chrysler",
+      "von": 1927,
+      "bis": 135,
+      "diff": -1792
+    },
+    {
+      "marke": "Mitsubishi",
+      "von": 2597,
+      "bis": 825,
+      "diff": -1772
+    },
+    {
+      "marke": "Mazda",
+      "von": 3134,
+      "bis": 1811,
+      "diff": -1323
+    },
+    {
+      "marke": "Toyota",
+      "von": 7598,
+      "bis": 6288,
+      "diff": -1310
+    },
+    {
+      "marke": "Lancia",
+      "von": 1549,
+      "bis": 266,
+      "diff": -1283
+    },
+    {
+      "marke": "Alfa Romeo",
+      "von": 2456,
+      "bis": 1255,
+      "diff": -1201
+    },
+    {
+      "marke": "Saab",
+      "von": 1634,
+      "bis": 464,
+      "diff": -1170
+    },
+    {
+      "marke": "Subaru",
+      "von": 2373,
+      "bis": 1211,
+      "diff": -1162
+    },
+    {
+      "marke": "Honda",
+      "von": 2516,
+      "bis": 1599,
+      "diff": -917
+    }
+  ],
+  "gewinner": [
+    {
+      "marke": "Skoda",
+      "von": 601,
+      "bis": 7859,
+      "diff": 7258
+    },
+    {
+      "marke": "BMW",
+      "von": 8250,
+      "bis": 13861,
+      "diff": 5611
+    },
+    {
+      "marke": "Mercedes Benz",
+      "von": 8897,
+      "bis": 13731,
+      "diff": 4834
+    },
+    {
+      "marke": "Audi",
+      "von": 7588,
+      "bis": 10789,
+      "diff": 3201
+    },
+    {
+      "marke": "Tesla",
+      "von": 0,
+      "bis": 2739,
+      "diff": 2739
+    },
+    {
+      "marke": "Mini",
+      "von": 306,
+      "bis": 2728,
+      "diff": 2422
+    },
+    {
+      "marke": "Porsche",
+      "von": 1079,
+      "bis": 3407,
+      "diff": 2328
+    },
+    {
+      "marke": "Hyundai",
+      "von": 1356,
+      "bis": 2934,
+      "diff": 1578
+    },
+    {
+      "marke": "Seat",
+      "von": 1373,
+      "bis": 2768,
+      "diff": 1395
+    },
+    {
+      "marke": "Kia",
+      "von": 291,
+      "bis": 1532,
+      "diff": 1241
+    },
+    {
+      "marke": "Dacia",
+      "von": 0,
+      "bis": 1077,
+      "diff": 1077
+    },
+    {
+      "marke": "Land Rover",
+      "von": 767,
+      "bis": 1745,
+      "diff": 978
+    },
+    {
+      "marke": "Volvo",
+      "von": 4082,
+      "bis": 4787,
+      "diff": 705
+    },
+    {
+      "marke": "Cupra",
+      "von": 0,
+      "bis": 674,
+      "diff": 674
+    },
+    {
+      "marke": "Polestar",
+      "von": 0,
+      "bis": 326,
+      "diff": 326
+    }
+  ]
+}
