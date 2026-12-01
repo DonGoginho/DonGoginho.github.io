@@ -19,15 +19,25 @@ Erstellt mit [Claude](https://claude.ai) und dem [Zürich-Opendata-MCP](https://
 ```
 dongoginho.github.io/
 ├── index.html                 Landing Page
+├── _config.yml                Jekyll: schliesst _update/ von der Publikation aus
 ├── assets/                    Gemeinsame Ressourcen
 │   └── 2026_logo_mcp_server_alex.png
+├── _update/                   Nur für die Pflege, nicht publiziert
+│   └── JAHRESUPDATE.md        Ablauf des jährlichen Datenupdates
 ├── mcp-personenwagen/         Personenwagen-Beispiel
 │   ├── index.html
+│   ├── data/                  Die Zahlen als JSON (vom Notebook erzeugt)
+│   ├── _update/
+│   │   ├── personenwagen_update.ipynb
+│   │   └── CHANGELOG.md
 │   ├── README.md
 │   └── LICENSE
 ├── mcp-hunde/                 Hunde-Beispiel
 │   ├── index.html
-│   ├── update_data.py         Daten-Update-Script
+│   ├── data/                  Die Zahlen als JSON (vom Notebook erzeugt)
+│   ├── _update/
+│   │   ├── hunde_update.ipynb Jahresupdate der Daten
+│   │   └── CHANGELOG.md
 │   └── README.md
 └── mcp-gebaeudebrueter/       Gebäudebrüter-Beispiel
     ├── index.html
@@ -36,9 +46,15 @@ dongoginho.github.io/
     └── LICENSE
 ```
 
+Jede Seite trennt zwei Dinge: **Output** (`index.html`, `data/`) ist das, was die
+Nutzenden sehen; **Werkzeug** (`_update/`) ist das, was zur Pflege gehört.
+Verzeichnisse mit `_`-Präfix publiziert der Jekyll-Build von GitHub Pages nicht.
+
 ## Technik
 
-Alle Beispiele sind als einzelne HTML-Dateien umgesetzt (CSS + JS inline, kein Build-Tool). Diagramme werden mit [Chart.js 4](https://www.chartjs.org/) gerendert, Karten mit [Leaflet](https://leafletjs.com/). Die Daten werden live via CKAN Datastore API bzw. WFS von [data.stadt-zuerich.ch](https://data.stadt-zuerich.ch) geladen.
+Alle Beispiele sind ohne Build-Tool umgesetzt: eine HTML-Datei je Seite, CSS und JS inline. Diagramme werden mit [Chart.js 4](https://www.chartjs.org/) gerendert, Karten mit [Leaflet](https://leafletjs.com/).
+
+Bei den Daten gibt es zwei Wege. **Gebäudebrüter** lädt bei jedem Seitenaufruf live per WFS von [data.stadt-zuerich.ch](https://data.stadt-zuerich.ch) und ist damit immer aktuell. **Hunde** und **Personenwagen** zeigen Jahresdaten, die sich nur einmal jährlich ändern; sie werden per CKAN Datastore API abgefragt und als `data/*.json` neben der Seite mitgeliefert. Bei Personenwagen kann der Zeitraum je Diagramm abweichen, weil die Bevölkerungsstatistik später aktualisiert wird als die Fahrzeugdaten.
 
 Das Design orientiert sich am Erscheinungsbild von [Statistik Stadt Zürich](https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten.html) mit Farben aus [zuericolors](https://github.com/StatistikStadtZuerich/zuericolors) und UI-Styling nach [zuericssstyle](https://github.com/StatistikStadtZuerich/zuericssstyle). Für die Frontend-Entwicklung wird das Claude Code `/frontend-design` Skill eingesetzt.
 
@@ -53,12 +69,22 @@ Das Design orientiert sich am Erscheinungsbild von [Statistik Stadt Zürich](htt
 
 ## Daten aktualisieren
 
-Das Hunde-Beispiel verfügt über ein Python-Script zur automatischen Datenaktualisierung:
+Die Seiten zeigen Jahresdaten und werden jährlich nachgezogen. Zu jeder Seite
+gehört dafür ein Jupyter Notebook, das das Update vollständig und eigenständig
+erledigt: Daten laden, prüfen, nach `data/*.json` schreiben.
+
+| Seite | Datenhaltung | Update |
+|---|---|---|
+| `mcp-hunde` | `data/*.json` | [`_update/hunde_update.ipynb`](mcp-hunde/_update/hunde_update.ipynb) |
+| `mcp-personenwagen` | `data/*.json` | [`_update/personenwagen_update.ipynb`](mcp-personenwagen/_update/personenwagen_update.ipynb) |
+| `mcp-gebaeudebrueter` | live via WFS | `datencheck.ipynb` (Prüfung) |
+
+Der Ablauf einer Jahresrunde steht in [`_update/JAHRESUPDATE.md`](_update/JAHRESUPDATE.md),
+die Änderungen je Seite im jeweiligen `_update/CHANGELOG.md`.
+
+Weil die umgestellten Seiten ihre Daten per `fetch` laden, funktioniert ein
+Doppelklick auf `index.html` nicht mehr. Zum lokalen Prüfen:
 
 ```
-cd mcp-hunde
-python update_data.py --dry-run   # Vorschau
-python update_data.py              # Aktualisieren
+& "$env:LOCALAPPDATA\anaconda3\python.exe" -m http.server 8000
 ```
-
-Details siehe [mcp-hunde/README.md](mcp-hunde/README.md).

@@ -1,0 +1,14 @@
+# GitHub Pages / Jekyll
+#
+# Verzeichnisse mit "_"-Praefix werden von Jekyll ohnehin nicht publiziert.
+# Der Ausschluss steht hier zusaetzlich explizit, damit die Trennung zwischen
+# Output (index.html, data/) und Werkzeug (_update/) nachlesbar ist.
+#
+# Kein .nojekyll anlegen - das wuerde den Build abschalten und _update/
+# mit ausliefern.
+
+exclude:
+  - _update
+  - "*/_update"
+  - .claude
+  - CLAUDE.md
