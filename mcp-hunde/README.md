@@ -26,74 +26,105 @@ Die Seite ist in Kapitel gegliedert, erreichbar ueber eine Sticky-Navigation:
 
 ## Dateien
 
-| Datei | Beschreibung |
-|---|---|
-| `index.html` | Die komplette Webseite (HTML, CSS, JS alles inline) |
-| `update_data.py` | Python-Script zur automatischen Datenaktualisierung |
-| `README.md` | Diese Datei |
+```
+mcp-hunde/
+├── index.html              Die Webseite (HTML, CSS, JS inline)
+├── data/                   Die Zahlen – werden vom Notebook erzeugt
+│   ├── meta.json           Datenstand, Datenjahr, Kennzahlen, Quellen
+│   ├── bestand.json        Jahresreihe, Total, Geschlecht
+│   ├── rassen.json         Top 40 Rassen mit Vorjahreswert
+│   ├── kreise.json         Top 5 Rassen je Stadtkreis im Zeitverlauf
+│   ├── pyramiden.json      Altersverteilung der Top 25 Rassen
+│   └── namen.json          Top 25 Namen je Geschlecht
+├── _update/                Nur für die Pflege, wird nicht publiziert
+│   ├── hunde_update.ipynb  Jahresupdate der Daten
+│   └── CHANGELOG.md        Was sich pro Jahr geändert hat
+└── README.md               Diese Datei
+```
+
+`index.html` enthält kein einziges Datum mehr – nur Markup, Styling und die
+Darstellungslogik. Die Zahlen liegen in `data/*.json` (zusammen rund 17 kB) und
+werden beim Seitenaufruf per `fetch` geladen.
+
+Damit ist `git diff data/` beim Jahresupdate lesbar: es zeigt nur Zahlen, keine
+Layout-Änderungen.
 
 ## Datenquellen
 
-| Datensatz | Dataset-ID | Resource-ID |
-|---|---|---|
-| [Hundebestand](https://data.stadt-zuerich.ch/dataset/sid_stapo_hundebestand_od1001) | `sid_stapo_hundebestand_od1001` | `f32e7c2a-2a37-4557-9cb4-38183ddf3f0d` |
-| [Hundenamen](https://data.stadt-zuerich.ch/dataset/sid_stapo_hundenamen_od1002) | `sid_stapo_hundenamen_od1002` | `79beb5d0-3bfd-46f6-96f5-82b5bff09c63` |
+| Datensatz | Dataset-ID |
+|---|---|
+| [Hundebestand](https://data.stadt-zuerich.ch/dataset/sid_stapo_hundebestand_od1001) | `sid_stapo_hundebestand_od1001` |
+| [Hundenamen](https://data.stadt-zuerich.ch/dataset/sid_stapo_hundenamen_od1002) | `sid_stapo_hundenamen_od1002` |
 
-Aktualisierung: jaehrlich (Stichtag 31. Dezember), Zeitraum: 2014 bis heute. Lizenz: CC0.
+Aktualisierung: jährlich (Stichtag 31. Dezember), Zeitraum: 2014 bis heute. Lizenz: CC0.
+
+**Keine Resource-IDs in dieser Tabelle, und das mit Absicht.** Die UUID einer
+Datastore-Tabelle wechselt, sobald Statistik Stadt Zürich den Datensatz neu
+publiziert – beide bisher hier dokumentierten IDs antworten inzwischen mit
+HTTP 404. Das Notebook löst sie bei jedem Lauf über den Datensatz-Namen auf
+(`package_show`) und schreibt die aktuell verwendete ID nach `data/meta.json`.
 
 ## Daten aktualisieren
 
-Wenn die Stadt Zuerich neue Daten veroeffentlicht (jeweils nach dem 31. Dezember), kann die Webseite mit dem Python-Script automatisch aktualisiert werden.
+Sobald die Stadt Zürich ein neues Jahr veröffentlicht (nach dem 31. Dezember),
+erledigt das Notebook `_update/hunde_update.ipynb` das komplette Update – ohne
+dass dafür Code angepasst werden muss.
 
 ### Voraussetzungen
 
-- Python 3.8 oder neuer
-- Bibliothek `requests` (`pip install requests`)
-- Internetzugang (fuer die CKAN Datastore API)
+Anaconda `base` genügt; `requests` und `pandas` sind dort installiert:
 
-### Schritt fuer Schritt
+```
+& "$env:LOCALAPPDATA\anaconda3\python.exe" -m jupyter lab
+```
 
-1. **Pruefen, ob neue Daten verfuegbar sind** (optional):
-   Auf [data.stadt-zuerich.ch](https://data.stadt-zuerich.ch/dataset/sid_stapo_hundebestand_od1001) nachsehen, ob ein neues Jahr vorhanden ist.
+### Ablauf
 
-2. **Dry-Run ausfuehren** (zeigt Aenderungen, schreibt nichts):
+1. **Notebook öffnen** (`_update/hunde_update.ipynb`) und alle Zellen von oben
+   nach unten ausführen. Es löst die Resource-IDs auf, prüft das Schema, lädt die
+   Daten, prüft sie auf Plausibilität und schreibt `data/*.json`.
+
+   Die Prüfung bricht ab, wenn etwas nicht stimmt – Jahreslücken, Sprünge über
+   20 %, unsortierte Ranglisten, fehlende Kreise. Dann wird **nichts** geschrieben.
+
+2. **Seite kontrollieren.** Die Seite lädt die JSON-Dateien per `fetch`; ein
+   Doppelklick auf `index.html` funktioniert deshalb **nicht** mehr. Stattdessen
+   im Repo-Wurzelordner einen lokalen Server starten:
+
    ```
-   python update_data.py --dry-run
-   ```
-   Falls Python nicht direkt im PATH ist (z.B. bei Anaconda):
-   ```
-   "C:\Users\*USER*\AppData\Local\anaconda3\python.exe" update_data.py --dry-run
+   & "$env:LOCALAPPDATA\anaconda3\python.exe" -m http.server 8000
    ```
 
-3. **Daten aktualisieren** (ueberschreibt `index.html`):
-   ```
-   python update_data.py
-   ```
+   Dann `http://localhost:8000/mcp-hunde/` öffnen.
 
-4. **Ergebnis pruefen**: `index.html` im Browser oeffnen und Grafiken/Tabelle kontrollieren.
+3. **Diff ansehen**, Changelog ergänzen, committen – siehe Schritt 5 im Notebook
+   und `../_update/JAHRESUPDATE.md`.
 
-### Was wird aktualisiert?
+### Was das Notebook erzeugt
 
-Das Script fragt 8 Datenbereiche von der CKAN API ab und ersetzt die entsprechenden Stellen in `index.html`:
-
-| Bereich | Was passiert |
+| Datei | Inhalt |
 |---|---|
-| Jahresbestand | Arrays `jahre` und `bestand` werden neu geschrieben |
-| Geschlechterverteilung | Arrays `maennlich` und `weiblich` werden aktualisiert |
-| Anzahl Rassen | KPI-Kachel wird aktualisiert |
-| Top-40-Rassen | Array `rassen` mit aktuellen und Vorjahreswerten |
-| Kreisdaten | Objekt `kreisData` (13 Rassen x 12 Kreise) |
-| Alterspyramiden | Objekt `pyramidData` (Top 25 Rassen) |
-| Huendinnen-Namen | Array `namenW` (Top 25 weibliche Namen) |
-| Rueden-Namen | Array `namenM` (Top 25 maennliche Namen) |
-| KPI-Kacheln | Bestand, Zuwachs (%), absoluter Zuwachs, Rassenanzahl |
-| Untertitel | Jahreszahlen in allen Grafik- und Tabellentiteln |
+| `meta.json` | Datenstand, Datenjahr, Vorjahr, Startjahr, die vier Kennzahlen, Quellen inkl. verwendeter Resource-IDs |
+| `bestand.json` | Jahresreihe, Gesamtbestand, Bestand nach Geschlecht |
+| `rassen.json` | Top 40 Rassen mit aktuellem und Vorjahreswert |
+| `kreise.json` | Top 5 Rassen je Stadtkreis als Zeitreihe |
+| `pyramiden.json` | Altersverteilung nach Geschlecht für die Top 25 Rassen |
+| `namen.json` | Top 25 Namen je Geschlecht mit Vorjahreswert |
 
-### Was wird NICHT automatisch aktualisiert?
+Kennzahlen, Diagramm-Untertitel und Tabellenköpfe werden aus `meta.json` gesetzt.
+Jahreszahlen stehen nirgends mehr im Markup.
 
-- **Wikipedia-Links** (`wikiLinks`): Muessen bei neuen Rassen in den Top 40 manuell ergaenzt werden
-- **Rassenbilder** (`wikiMap`): Muessen bei neuen Rassen manuell ergaenzt werden
-- **Kreis-Rassenliste** (`KREIS_RASSEN` in `update_data.py`): Die 13 Rassen fuer die Kreisgrafik sind fix hinterlegt. Falls sich die beliebtesten Rassen stark veraendern, sollte diese Liste angepasst werden.
+### Was manuell nachzuziehen ist
+
+Nur noch die beiden Wikipedia-Zuordnungen in `index.html`, falls eine **neue
+Rasse** in die Top 40 aufsteigt:
+
+- `wikiLinks` – Link auf den deutschen Wikipedia-Artikel
+- `wikiMap` – englischer Artikeltitel für das Vorschaubild (oder ein Eintrag in
+  `commonsQueries`, wenn der Artikel kein Seitenbild hat)
+
+Die Rassenauswahl für die Kreisgrafik ist **nicht** mehr manuell zu pflegen: das
+Notebook ermittelt je Kreis die Top 5 des aktuellen Jahres aus den Daten.
 
 ## Techstack
 

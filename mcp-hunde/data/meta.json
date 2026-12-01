@@ -1,0 +1,32 @@
+{
+  "stand": "2026-12-01",
+  "datenjahr": 2025,
+  "vorjahr": 2024,
+  "startjahr": 2014,
+  "kpi": {
+    "bestand": 10091,
+    "zuwachs_pct": 44.6,
+    "zuwachs_abs": 3113,
+    "anzahl_rassen": 308
+  },
+  "zeilen": {
+    "bestand": 101108,
+    "namen": 89872
+  },
+  "quellen": [
+    {
+      "dataset": "sid_stapo_hundebestand_od1001",
+      "resource_id": "c51195fd-e3a6-4673-b7d9-b8d22b5fe3bc",
+      "titel": "Hundebestände der Stadt Zürich, seit: 2014-12-31",
+      "url": "https://data.stadt-zuerich.ch/dataset/sid_stapo_hundebestand_od1001",
+      "aktualisiert": "2026-12-01"
+    },
+    {
+      "dataset": "sid_stapo_hundenamen_od1002",
+      "resource_id": "8b8d1af7-5b43-418c-8eef-d03f2a2fd777",
+      "titel": "Hundenamen aus dem Hundebeständen der Stadt Zürich, seit 2014",
+      "url": "https://data.stadt-zuerich.ch/dataset/sid_stapo_hundenamen_od1002",
+      "aktualisiert": "2026-12-01"
+    }
+  ]
+}

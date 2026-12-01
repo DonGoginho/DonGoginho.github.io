@@ -1,0 +1,202 @@
+[
+  {
+    "rasse": "Labrador Retriever",
+    "cur": 641,
+    "prev": 664
+  },
+  {
+    "rasse": "Chihuahua",
+    "cur": 495,
+    "prev": 495
+  },
+  {
+    "rasse": "Malteser",
+    "cur": 394,
+    "prev": 359
+  },
+  {
+    "rasse": "Französische Bulldogge",
+    "cur": 338,
+    "prev": 356
+  },
+  {
+    "rasse": "Jack Russell Terrier",
+    "cur": 317,
+    "prev": 306
+  },
+  {
+    "rasse": "Yorkshire Terrier",
+    "cur": 312,
+    "prev": 337
+  },
+  {
+    "rasse": "Deutscher Zwergspitz/Pomeranian",
+    "cur": 294,
+    "prev": 288
+  },
+  {
+    "rasse": "Golden Retriever",
+    "cur": 278,
+    "prev": 255
+  },
+  {
+    "rasse": "Kleinpudel",
+    "cur": 246,
+    "prev": 230
+  },
+  {
+    "rasse": "Standarddachshund",
+    "cur": 226,
+    "prev": 224
+  },
+  {
+    "rasse": "Border Collie",
+    "cur": 190,
+    "prev": 182
+  },
+  {
+    "rasse": "Zwergpudel",
+    "cur": 176,
+    "prev": 160
+  },
+  {
+    "rasse": "Englischer Cocker Spaniel",
+    "cur": 163,
+    "prev": 158
+  },
+  {
+    "rasse": "Wasserhund der Romagna",
+    "cur": 151,
+    "prev": 145
+  },
+  {
+    "rasse": "Mops",
+    "cur": 145,
+    "prev": 155
+  },
+  {
+    "rasse": "Shih Tzu",
+    "cur": 142,
+    "prev": 137
+  },
+  {
+    "rasse": "Australischer Schäferhund",
+    "cur": 140,
+    "prev": 132
+  },
+  {
+    "rasse": "Zwergdachshund",
+    "cur": 137,
+    "prev": 111
+  },
+  {
+    "rasse": "Deutscher Schäferhund",
+    "cur": 130,
+    "prev": 129
+  },
+  {
+    "rasse": "Beagle",
+    "cur": 129,
+    "prev": 126
+  },
+  {
+    "rasse": "Havaneser",
+    "cur": 129,
+    "prev": 121
+  },
+  {
+    "rasse": "Toypudel",
+    "cur": 118,
+    "prev": 97
+  },
+  {
+    "rasse": "Cavalier King Charles Spaniel",
+    "cur": 92,
+    "prev": 83
+  },
+  {
+    "rasse": "Deutscher Kleinspitz",
+    "cur": 90,
+    "prev": 92
+  },
+  {
+    "rasse": "Bolonka Zwetna",
+    "cur": 89,
+    "prev": 93
+  },
+  {
+    "rasse": "Shiba",
+    "cur": 85,
+    "prev": 81
+  },
+  {
+    "rasse": "Zwergpinscher",
+    "cur": 81,
+    "prev": 85
+  },
+  {
+    "rasse": "Zwergschnauzer",
+    "cur": 81,
+    "prev": 74
+  },
+  {
+    "rasse": "Siberian Husky",
+    "cur": 77,
+    "prev": 79
+  },
+  {
+    "rasse": "Grosspudel",
+    "cur": 75,
+    "prev": 72
+  },
+  {
+    "rasse": "Parson Russell Terrier",
+    "cur": 74,
+    "prev": 93
+  },
+  {
+    "rasse": "Appenzeller Sennenhund",
+    "cur": 74,
+    "prev": 72
+  },
+  {
+    "rasse": "Berner Sennenhund",
+    "cur": 64,
+    "prev": 64
+  },
+  {
+    "rasse": "Bulldog",
+    "cur": 61,
+    "prev": 78
+  },
+  {
+    "rasse": "Kurzhaariger Ungarischer Vorstehhund",
+    "cur": 58,
+    "prev": 52
+  },
+  {
+    "rasse": "Boston Terrier",
+    "cur": 57,
+    "prev": 63
+  },
+  {
+    "rasse": "Flat Coated Retriever",
+    "cur": 56,
+    "prev": 55
+  },
+  {
+    "rasse": "West Highland White Terrier",
+    "cur": 56,
+    "prev": 59
+  },
+  {
+    "rasse": "Rhodesian Ridgeback",
+    "cur": 52,
+    "prev": 50
+  },
+  {
+    "rasse": "Bichon Frise",
+    "cur": 50,
+    "prev": 53
+  }
+]

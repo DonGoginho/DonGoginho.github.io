@@ -1,0 +1,256 @@
+{
+  "weiblich": [
+    {
+      "name": "Luna",
+      "cur": 121,
+      "prev": 118
+    },
+    {
+      "name": "Nala",
+      "cur": 52,
+      "prev": 47
+    },
+    {
+      "name": "Mia",
+      "cur": 41,
+      "prev": 39
+    },
+    {
+      "name": "Bella",
+      "cur": 41,
+      "prev": 41
+    },
+    {
+      "name": "Lola",
+      "cur": 36,
+      "prev": 35
+    },
+    {
+      "name": "Kira",
+      "cur": 34,
+      "prev": 36
+    },
+    {
+      "name": "Coco",
+      "cur": 32,
+      "prev": 34
+    },
+    {
+      "name": "Lucy",
+      "cur": 31,
+      "prev": 28
+    },
+    {
+      "name": "Emma",
+      "cur": 29,
+      "prev": 29
+    },
+    {
+      "name": "Lilly",
+      "cur": 28,
+      "prev": 31
+    },
+    {
+      "name": "Stella",
+      "cur": 27,
+      "prev": 27
+    },
+    {
+      "name": "Ella",
+      "cur": 24,
+      "prev": 23
+    },
+    {
+      "name": "Daisy",
+      "cur": 23,
+      "prev": 24
+    },
+    {
+      "name": "Mila",
+      "cur": 22,
+      "prev": 19
+    },
+    {
+      "name": "Amy",
+      "cur": 21,
+      "prev": 20
+    },
+    {
+      "name": "Nina",
+      "cur": 21,
+      "prev": 18
+    },
+    {
+      "name": "Maya",
+      "cur": 20,
+      "prev": 20
+    },
+    {
+      "name": "Bonnie",
+      "cur": 18,
+      "prev": 17
+    },
+    {
+      "name": "Frida",
+      "cur": 18,
+      "prev": 15
+    },
+    {
+      "name": "Ruby",
+      "cur": 17,
+      "prev": 17
+    },
+    {
+      "name": "Molly",
+      "cur": 17,
+      "prev": 15
+    },
+    {
+      "name": "Ginger",
+      "cur": 16,
+      "prev": 14
+    },
+    {
+      "name": "Ayla",
+      "cur": 16,
+      "prev": 14
+    },
+    {
+      "name": "Lulu",
+      "cur": 16,
+      "prev": 17
+    },
+    {
+      "name": "Mimi",
+      "cur": 16,
+      "prev": 19
+    }
+  ],
+  "maennlich": [
+    {
+      "name": "Leo",
+      "cur": 46,
+      "prev": 49
+    },
+    {
+      "name": "Milo",
+      "cur": 45,
+      "prev": 41
+    },
+    {
+      "name": "Rocky",
+      "cur": 35,
+      "prev": 41
+    },
+    {
+      "name": "Max",
+      "cur": 28,
+      "prev": 33
+    },
+    {
+      "name": "Simba",
+      "cur": 28,
+      "prev": 29
+    },
+    {
+      "name": "Balu",
+      "cur": 25,
+      "prev": 26
+    },
+    {
+      "name": "Charlie",
+      "cur": 24,
+      "prev": 28
+    },
+    {
+      "name": "Coco",
+      "cur": 23,
+      "prev": 21
+    },
+    {
+      "name": "Jack",
+      "cur": 23,
+      "prev": 24
+    },
+    {
+      "name": "Snoopy",
+      "cur": 23,
+      "prev": 23
+    },
+    {
+      "name": "Pablo",
+      "cur": 23,
+      "prev": 20
+    },
+    {
+      "name": "Teddy",
+      "cur": 22,
+      "prev": 22
+    },
+    {
+      "name": "Bobby",
+      "cur": 22,
+      "prev": 24
+    },
+    {
+      "name": "Lucky",
+      "cur": 22,
+      "prev": 26
+    },
+    {
+      "name": "Jimmy",
+      "cur": 19,
+      "prev": 23
+    },
+    {
+      "name": "Louis",
+      "cur": 19,
+      "prev": 18
+    },
+    {
+      "name": "Buddy",
+      "cur": 19,
+      "prev": 21
+    },
+    {
+      "name": "Oscar",
+      "cur": 18,
+      "prev": 19
+    },
+    {
+      "name": "Henry",
+      "cur": 18,
+      "prev": 16
+    },
+    {
+      "name": "Loki",
+      "cur": 17,
+      "prev": 18
+    },
+    {
+      "name": "Rio",
+      "cur": 16,
+      "prev": 16
+    },
+    {
+      "name": "Charly",
+      "cur": 16,
+      "prev": 17
+    },
+    {
+      "name": "Yuki",
+      "cur": 15,
+      "prev": 10
+    },
+    {
+      "name": "Nero",
+      "cur": 15,
+      "prev": 14
+    },
+    {
+      "name": "Filou",
+      "cur": 14,
+      "prev": 14
+    }
+  ]
+}
