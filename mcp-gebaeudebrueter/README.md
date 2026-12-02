@@ -1,6 +1,8 @@
 # Gebäudebrüter der Stadt Zürich
 
-Interaktive Auswertung der Nistplatzstandorte von Gebäudebrütern in der Stadt Zürich. Die Webseite zeigt Karte, Diagramme und Tabellen auf Basis von Open Government Data.
+Standorte und räumliche Verteilung der Nistplätze im Stadtgebiet. Der
+Anwendungsfall zeigt, wie sich Geodaten räumlich verknüpfen und auf einer Karte
+darstellen lassen.
 
 **[Live-Demo](https://dongoginho.github.io/mcp-gebaeudebrueter/)**
 
@@ -88,6 +90,6 @@ Notebook rechnet mit den vollen Polygonen.
 
 Diese Webseite wurde mit Hilfe des [Zürich-Opendata-MCP](https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/open-government-data/anwendungen/anwendungen-2026/ckan-mcp-server.html) und [Claude](https://claude.ai) erstellt.
 
-## Weitere Beispiele
+## Weitere Anwendungsfälle
 
-Weitere MCP-Server-Beispiele: [dongoginho.github.io](https://dongoginho.github.io/)
+Weitere Anwendungsfälle: [dongoginho.github.io](https://dongoginho.github.io/)

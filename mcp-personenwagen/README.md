@@ -1,6 +1,11 @@
 # Personenwagen der Stadt Zürich
 
-Interaktive Auswertung des Personenwagenbestands der Stadt Zürich seit 2002. Die Webseite zeigt Trends, Marken, Treibstoffarten und Motorisierungsgrad auf Basis von Open Government Data. Der angezeigte Zeitraum steht je Diagramm im Untertitel und wird beim Jahresupdate automatisch mitgezogen.
+Bestand, Zusammensetzung und Entwicklung der Personenwagen im Zeitverlauf. Der
+Anwendungsfall zeigt, wie sich mehrere Datensätze zu abgeleiteten Kennzahlen
+verknüpfen lassen.
+
+Der angezeigte Zeitraum steht je Diagramm im Untertitel und wird beim
+Jahresupdate automatisch mitgezogen.
 
 **[Live-Demo](https://dongoginho.github.io/mcp-personenwagen/)**
 
@@ -124,6 +129,6 @@ Kreis-Buttons, Achsenmaxima, Jahreszahlen in Untertiteln und Tabellenköpfen.
 
 Diese Webseite wurde mit Hilfe des [Zürich-Opendata-MCP](https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/open-government-data/anwendungen/anwendungen-2026/ckan-mcp-server.html) und [Claude](https://claude.ai) erstellt.
 
-## Weitere Beispiele
+## Weitere Anwendungsfälle
 
-Weitere MCP-Server-Beispiele: [dongoginho.github.io](https://dongoginho.github.io/)
+Weitere Anwendungsfälle: [dongoginho.github.io](https://dongoginho.github.io/)

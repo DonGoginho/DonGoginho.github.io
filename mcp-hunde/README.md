@@ -1,10 +1,14 @@
-# Hundebestand Stadt Zuerich - Interaktive Webseite
+# Hunde der Stadt Zürich
 
-> Beispielanwendung, erstellt mit dem Zürich-Opendata-MCP, Claude und offenen Verwaltungsdaten.
+Bestand, Zusammensetzung und Entwicklung der Hunde im Zeitverlauf. Der
+Anwendungsfall zeigt, wie weit sich ein einzelner Datensatz auswerten und mit
+einer Fremdquelle anreichern lässt.
 
-**[Zur Anwendung](https://dongoginho.github.io/mcp-hunde/)**
+**[Live-Demo](https://dongoginho.github.io/mcp-hunde/)**
 
-Interaktive Webseite mit Grafiken und Tabellen zum Hundebestand der Stadt Zuerich. Alle Daten stammen ausschliesslich vom [Open-Data-Katalog der Stadt Zürich](https://data.stadt-zuerich.ch) (CC0-Lizenz, Hundekontrolle der Stadtpolizei Zürich).
+Alle Daten stammen vom
+[Open-Data-Katalog der Stadt Zürich](https://data.stadt-zuerich.ch)
+(CC0-Lizenz, Hundekontrolle der Stadtpolizei Zürich).
 
 ## Inhalt der Webseite
 
@@ -134,6 +138,6 @@ Notebook ermittelt je Kreis die Top 5 des aktuellen Jahres aus den Daten.
 - Responsive Design (Desktop, Tablet, Mobile)
 - Farbschema: [zuericolors](https://github.com/StatistikStadtZuerich/zuericolors) (Corporate Design Stadt Zuerich)
 
-## Weitere Beispiele
+## Weitere Anwendungsfälle
 
-Alle MCP-Server-Beispiele: [dongoginho.github.io](https://dongoginho.github.io/)
+Alle Anwendungsfälle: [dongoginho.github.io](https://dongoginho.github.io/)

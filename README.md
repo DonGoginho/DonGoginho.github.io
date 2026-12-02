@@ -4,15 +4,15 @@ Interaktive Auswertungen auf Basis von Open Government Data der Stadt Zürich. A
 
 **[dongoginho.github.io](https://dongoginho.github.io/)**
 
-## MCP-Server-Beispiele
+## Anwendungsfälle
 
 Erstellt mit [Claude](https://claude.ai) und dem [Zürich-Opendata-MCP](https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/open-government-data/anwendungen/anwendungen-2026/ckan-mcp-server.html). Der MCP-Server stellt Tools bereit, mit denen Claude direkt SQL-Abfragen auf die offenen Datensätze der Stadt Zürich ausführen kann.
 
-| Beispiel | Beschreibung | Datenquelle |
+| Anwendungsfall | Was er zeigt | Datenquelle |
 |---|---|---|
-| [Personenwagen](https://dongoginho.github.io/mcp-personenwagen/) | Bestand, Treibstoffarten, Marken und Motorisierungsgrad seit 2002 | [OD2001](https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_bestand_jahr_quartier_antriebsart_rechtsform_od2001), [OD2003](https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_bestand_marke_quartier_od2003) u.a. |
-| [Hunde](https://dongoginho.github.io/mcp-hunde/) | Hundebestand, Rassen, Alterspyramiden und Namen seit 2014 | [OD1001](https://data.stadt-zuerich.ch/dataset/sid_stapo_hundebestand_od1001), [OD1002](https://data.stadt-zuerich.ch/dataset/sid_stapo_hundenamen_od1002) |
-| [Gebäudebrüter](https://dongoginho.github.io/mcp-gebaeudebrueter/) | Nistplatzstandorte mit Karte, Vogelarten nach Stadtkreis | [Gebäudebrüter-Inventar](https://data.stadt-zuerich.ch/dataset/geo_gebaeudebrueter) |
+| [Personenwagen](https://dongoginho.github.io/mcp-personenwagen/) | Mehrere Datensätze, verknüpft zu abgeleiteten Kennzahlen | [OD2001](https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_bestand_jahr_quartier_antriebsart_rechtsform_od2001), [OD2003](https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_bestand_marke_quartier_od2003) u.a. |
+| [Hunde](https://dongoginho.github.io/mcp-hunde/) | Ein Datensatz, vielfältig ausgewertet und mit einer Fremdquelle angereichert | [OD1001](https://data.stadt-zuerich.ch/dataset/sid_stapo_hundebestand_od1001), [OD1002](https://data.stadt-zuerich.ch/dataset/sid_stapo_hundenamen_od1002) |
+| [Gebäudebrüter](https://dongoginho.github.io/mcp-gebaeudebrueter/) | Geodaten, räumlich verknüpft und auf einer Karte | [Gebäudebrüter-Inventar](https://data.stadt-zuerich.ch/dataset/geo_gebaeudebrueter) |
 
 ## Projektstruktur
 
@@ -53,6 +53,32 @@ dongoginho.github.io/
 Jede Seite trennt zwei Dinge: **Output** (`index.html`, `data/`) ist das, was die
 Nutzenden sehen; **Werkzeug** (`_update/`) ist das, was zur Pflege gehört.
 Verzeichnisse mit `_`-Präfix publiziert der Jekyll-Build von GitHub Pages nicht.
+
+## Texte auf den Seiten
+
+Die Inhalte wachsen über die Zeit. Damit kein Text angefasst werden muss, wenn
+ein Kapitel oder eine Seite dazukommt, beschreibt jede Textstelle die **Gattung**
+und nicht den heutigen Bestand. Drei Stellen, drei feste Aufgaben:
+
+| Stelle | Aufgabe | Bauform |
+|---|---|---|
+| Untertitel unter dem Seitentitel | Was zeigt die Seite | Dimensionen des Gegenstands, z. B. «Bestand, Zusammensetzung und Entwicklung der Hunde im Zeitverlauf» |
+| Karte auf der Übersicht | Welchen Anwendungsfall führt die Seite vor | Thema, dann die Art der Datennutzung in einem Halbsatz |
+| Footer | Herkunft und Werkzeug | Datensätze einzeln verlinkt, verantwortliche Stelle, Lizenz; darunter MCP-Server, Claude, Farbreferenz; darunter der Datenstand |
+
+Daraus folgt:
+
+- **Keine Kapitelliste im Untertitel.** Sie veraltet beim nächsten Kapitel.
+- **Keine Mengenangabe** wie «drei Beispiele». Sie veraltet bei der vierten Seite.
+- **Keine Jahreszahlen in den Texten.** Der Zeitraum steht in den
+  Diagrammuntertiteln und im Footer und kommt dort aus `meta.json`.
+- **Keine Entstehungsgeschichte im Untertitel.** MCP-Server und Claude stehen im
+  Footer, auf jeder Seite gleich.
+- **Seitentitel, `<title>` und Kartentitel sind identisch**, in der Form
+  «<Gegenstand> der Stadt Zürich».
+
+Eine neue Seite füllt diese drei Stellen nach demselben Muster und braucht
+sonst keinen erklärenden Text.
 
 ## Technik
 

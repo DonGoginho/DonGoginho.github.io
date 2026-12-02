@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Personenwagenbestand Stadt Zürich</title>
+  <title>Personenwagen der Stadt Zürich</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -197,7 +197,7 @@
     footer {
       text-align: center;
       padding: 2.5rem 1rem;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: #646464;
       border-top: 1px solid #dedede;
       background: white;
@@ -411,7 +411,7 @@
 <header>
   <div class="header-text">
     <h1>Personenwagen der Stadt Zürich</h1>
-    <p>Interaktive Auswertung auf Basis der Open-Data-Daten von Statistik Stadt Zürich</p>
+    <p>Bestand, Zusammensetzung und Entwicklung der Personenwagen im Zeitverlauf</p>
   </div>
   <div class="header-logo">
     <a href="https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/open-government-data/anwendungen/anwendungen-2026/ckan-mcp-server.html" target="_blank" rel="noopener">
@@ -591,8 +591,12 @@
 <div style="text-align: center; padding: 2rem 1rem;"><a href="#top" style="color: #0F05A0; text-decoration: none; font-size: 0.875rem; font-weight: 500; padding: 0.5rem 1.25rem; border: 1px solid #dedede; border-radius: 6px; transition: all 0.2s; display: inline-block;" onmouseover="this.style.borderColor='#0F05A0';this.style.background='#eff5ff'" onmouseout="this.style.borderColor='#dedede';this.style.background='transparent'">↑ Nach oben</a></div>
 
 <footer>
-  Alle Daten: <a href="https://data.stadt-zuerich.ch" target="_blank" rel="noopener">Open Government Data der Stadt Zürich</a>
-  – Statistik Stadt Zürich, Präsidialdepartement &middot; Lizenz: CC0
+  Datenquellen: <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_bestand_jahr_quartier_antriebsart_rechtsform_od2001" target="_blank" rel="noopener">Bestand (OD2001)</a> | <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_bestand_marke_quartier_od2003" target="_blank" rel="noopener">Marken (OD2003)</a> | <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_neuzulassungen_jahr_quartier_antriebsart_rechtsform_od2004" target="_blank" rel="noopener">Neuzulassungen (OD2004)</a> | <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_motorisierungsgrad_jahr_quartier_od2005" target="_blank" rel="noopener">Motorisierungsgrad (OD2005)</a> | <a href="https://data.stadt-zuerich.ch/dataset/bev_bestand_jahr_quartier_alter_herkunft_geschlecht_od3903" target="_blank" rel="noopener">Bevölkerung (OD3903)</a>
+  &middot; Statistik Stadt Zürich, Präsidialdepartement &middot; Lizenz: CC0
+  <br>
+  Erstellt mit dem <a href="https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/open-government-data/anwendungen/anwendungen-2026/ckan-mcp-server.html" target="_blank" rel="noopener">Zürich-Opendata-MCP</a>
+  und <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>
+  &middot; Farben nach <a href="https://github.com/StatistikStadtZuerich/zuericolors" target="_blank" rel="noopener">zuericolors</a>
   <br>
   <span id="datenstand"></span>
 </footer>
