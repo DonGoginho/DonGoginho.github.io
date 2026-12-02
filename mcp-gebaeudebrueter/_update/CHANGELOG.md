@@ -110,9 +110,11 @@ selben Gebäude und kein Grund einzugreifen.
 | An KSO-Objekten | 541 |
 | Ohne Stadtkreis | 0 |
 
-**Noch offen**
+**Darstellung kontrolliert**
 
-Die Darstellung im Browser ist noch nicht kontrolliert – Schritt 5 im Notebook.
+Schritt 5 ist erledigt: KPI-Kacheln, Karte mit Markern und Kreisumrissen,
+Artenfilter, Zoom auf eine Strasse aus der Tabelle, beide Diagramme und der
+Datenstand im Footer stimmen.
 
 ---
 

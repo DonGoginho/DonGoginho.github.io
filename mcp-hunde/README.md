@@ -12,7 +12,7 @@ Die Seite ist in Kapitel gegliedert, erreichbar ueber eine Sticky-Navigation:
 
 ### Kapitel 1 – Entwicklung des Hundebestands
 - **Kennzahlen**: Aktueller Bestand, Zuwachs seit 2014, Anzahl Rassen
-- **Zeitlicher Verlauf**: Hundebestand 2014-2025 als Liniendiagramm
+- **Zeitlicher Verlauf**: Hundebestand seit 2014 als Liniendiagramm
 - **Geschlechterverteilung**: Maennliche vs. weibliche Hunde im Zeitverlauf
 
 ### Kapitel 2 – Beliebteste Hunderassen
