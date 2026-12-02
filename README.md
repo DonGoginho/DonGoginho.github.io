@@ -1,6 +1,6 @@
-# Open Data Stadt Zürich – Interaktive Auswertungen
+# Open Data Stadt Zürich – Anwendungsfälle
 
-Interaktive Auswertungen auf Basis von Open Government Data der Stadt Zürich. Alle Daten stammen von [data.stadt-zuerich.ch](https://data.stadt-zuerich.ch) (CC0-Lizenz).
+Anwendungsfälle für offene Verwaltungsdaten der Stadt Zürich. Alle Daten stammen von [data.stadt-zuerich.ch](https://data.stadt-zuerich.ch) (CC0-Lizenz).
 
 **[dongoginho.github.io](https://dongoginho.github.io/)**
 
