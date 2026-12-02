@@ -115,6 +115,11 @@ die Geschichte des Datenbestands.
 - **Rückwirkende Revisionen.** Die Quelle kann auch alte Jahre ändern. Wenn das
   Diff Werte weit zurück anfasst, ist das kein Fehler des Notebooks – aber im
   Changelog festzuhalten. Beide bisher umgestellten Seiten waren davon betroffen.
+- **Die Kapitelreihenfolge folgt dem Publikationskalender.** Reihen, die
+  hinterherlaufen, gehören nach hinten, damit die Seite mit den aktuellsten
+  Zahlen beginnt. Auf `mcp-personenwagen` ist das das Kapitel «Motorisierung
+  der Bevölkerung». Die Richtung des Nachlaufs steht fest, deshalb ist das eine
+  feste Reihenfolge im Markup und keine Sortierung zur Laufzeit.
 - **Nicht alle Datensätze sind gleich weit.** Bevölkerungszahlen kommen später
   als Fahrzeugzahlen. Jede JSON-Datei trägt deshalb ihren eigenen `jahre`-Vektor,
   statt einen gemeinsamen Zeitraum für die ganze Seite zu erzwingen.

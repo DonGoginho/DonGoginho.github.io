@@ -7,6 +7,75 @@ Neueste Einträge oben.
 
 ---
 
+## 2026-12-02 – Aktuellste Zahlen zuerst
+
+Kein Datenupdate, sondern eine Änderung an Aufbau und Reihenfolge der Seite.
+Datenstand bleibt der vom 2026-12-01.
+
+**Anlass**
+
+Die Seite eröffnete mit den beiden einzigen Diagrammen, die Bevölkerungszahlen
+brauchen – und die enden ein Jahr früher als alle anderen. Der Einstieg zeigte
+also 2025, während vier Diagramme weiter unten bereits 2026 hatten.
+
+**Kapitelreihenfolge nach Publikationskalender**
+
+| | vorher | neu |
+|---|---|---|
+| 1 | Personenwagen-Bestand (2025) | Personenwagen nach Treibstoffart (2026) |
+| 2 | Personenwagen nach Treibstoffart (2026) | Personenwagen nach Marke (2026) |
+| 3 | Personenwagen nach Marke (2026) | Motorisierung der Bevölkerung (2025) |
+
+Das ist eine feste Reihenfolge im Markup, keine Sortierung zur Laufzeit: der
+Nachlauf ist gerichtet und dauerhaft. Die Fahrzeugdatensätze haben Stichtag
+30. September, die Bevölkerungsstatistik 31. Dezember – die Fahrzeugdaten sind
+damit immer mindestens so aktuell wie die Bevölkerungsdaten, nie umgekehrt.
+
+Kapitel 1 hiess «Personenwagen-Bestand» und zeigte keinen Bestand, sondern zwei
+Verhältnisse von Autos zu Menschen. Es heisst jetzt «Motorisierung der
+Bevölkerung», der Anker wechselt von `#bestand` auf `#motorisierung`.
+
+**KPI-Zeile oben**
+
+Vier Kacheln aus dem aktuellsten Jahr, damit die neueste Zahl ganz oben steht –
+unabhängig von der Reihenfolge der Diagramme:
+
+| Kachel | Wert | Basis |
+|---|---|---|
+| Personenwagen im Jahr 2026 | 132'345 | Bestand per 30. September |
+| Veränderung gegenüber 2025 | −1'595 | −1.2 % |
+| Elektrisch im Bestand | 8.4 % | 11'082 von 132'345 |
+| Elektrisch bei den Neuzulassungen | 33.2 % | 2'332 von 7'021 |
+
+Die dritte Zeile war nicht von Anfang an da. Die Kachel hiess zuerst «Davon
+elektrisch» – und «davon» las sich als Bezug auf die Kachel links daneben, also
+auf die Veränderung statt auf den Bestand. Jede Kachel nennt ihre Bezugsgrösse
+jetzt selbst, und kein Prozentwert steht ohne die absoluten Zahlen dahinter.
+
+Das CSS für `.kpi-row` war bereits in `index.html` vorhanden, aber ungenutzt –
+es gab kein Markup dazu. Dazugekommen sind die mobilen Regeln (2×2-Raster unter
+600 px, wie auf der Hunde-Seite) und `.kpi .basis` für die dritte Zeile. Deren
+Grau bleibt `#646464`: hellere Graustufen reissen bei 12 px den Kontrast von
+4.5:1, die Hierarchie kommt deshalb allein über die Schriftgrösse.
+
+**Schemaänderung in `meta.json`**
+
+Neu ein `kpi`-Block mit acht Feldern: `bestand`, `bestand_diff`,
+`bestand_diff_pct`, `elektro`, `elektro_pct`, `neu_total`, `neu_elektro`,
+`neu_elektro_pct`. Die absoluten Zahlen gehören dazu, weil die Kacheln ihre
+Basis zeigen. Schritt 5 des Notebooks berechnet den Block aus den Reihen, die es
+ohnehin schon aufbaut, und gibt die Werte mitsamt Basis zur Kontrolle aus. Die Seite
+rendert die Kacheln nur, wenn der Block vorhanden ist; fehlt er, bleiben die
+Kacheln auf `–` und der Rest der Seite funktioniert weiter.
+
+**Noch offen**
+
+Die Darstellung im Browser ist weiterhin nicht kontrolliert – Schritt 6 im
+Notebook, jetzt zusätzlich mit KPI-Kacheln und Kapitelreihenfolge auf der
+Prüfliste.
+
+---
+
 ## 2026-12-01 – Umstellung auf Notebook und `data/*.json`, Datenjahr 2026
 
 Erstes Update überhaupt: bis hierher gab es für diese Seite **kein Werkzeug**, die

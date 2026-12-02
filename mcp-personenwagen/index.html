@@ -188,6 +188,12 @@
       margin-top: 0.25rem;
     }
 
+    .kpi .basis {
+      font-size: 0.75rem;
+      color: #646464;
+      margin-top: 0.4rem;
+    }
+
     footer {
       text-align: center;
       padding: 2.5rem 1rem;
@@ -373,6 +379,11 @@
     }
 
     @media (max-width: 600px) {
+      .kpi-row { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+      .kpi { padding: 0.75rem 0.5rem; }
+      .kpi .value { font-size: 1.5rem; }
+      .kpi .label { font-size: 0.75rem; }
+      .kpi .basis { font-size: 0.7rem; }
       header { padding: 1.5rem 1rem; gap: 1rem; }
       header h1 { font-size: 1.35rem; }
       header p { font-size: 0.85rem; }
@@ -380,6 +391,7 @@
     }
 
     @media (max-width: 380px) {
+      .kpi .value { font-size: 1.25rem; }
       header { flex-direction: column; gap: 0.75rem; }
       header h1 { font-size: 1.15rem; }
       .header-logo img { height: 60px; }
@@ -410,9 +422,9 @@
 
 <nav class="chapter-nav">
   <ul>
-    <li><a href="#bestand">Bestand</a></li>
     <li><a href="#treibstoff">Treibstoffart</a></li>
     <li><a href="#marken">Marken</a></li>
+    <li><a href="#motorisierung">Motorisierung</a></li>
   </ul>
 </nav>
 
@@ -422,32 +434,27 @@
     <span id="ladeFehlerDetail"></span>
   </div>
 
-  <h2 class="section-title" id="bestand">Personenwagen-Bestand</h2>
-
-  <div class="chart-card">
-    <h2>Personenwagen natürlicher Personen und Bevölkerung ab 18 Jahren</h2>
-    <p class="subtitle">Personenwagen im Besitz natürlicher Personen vs. Wohnbevölkerung ab 18 Jahren, <span class="js-zeit-dual"></span></p>
-    <div class="filter-row" id="dualFilter"></div>
-    <div class="chart-wrap">
-      <canvas id="chartDualAxis"></canvas>
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="value" id="kpiBestand">–</div>
+      <div class="label">Personenwagen im Jahr <span class="js-jahr-cur"></span></div>
+      <div class="basis">Bestand per 30. September</div>
     </div>
-    <p class="chart-source">
-      Quellen: <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_bestand_jahr_quartier_antriebsart_rechtsform_od2001" target="_blank" rel="noopener">Bestand der Personenwagen nach Treibstoffart, Rechtsform und Stadtquartier (OD2001)</a>,
-      <a href="https://data.stadt-zuerich.ch/dataset/bev_bestand_jahr_quartier_alter_herkunft_geschlecht_od3903" target="_blank" rel="noopener">Bevölkerung nach Alter, Herkunft und Geschlecht (OD3903)</a>
-      – Statistik Stadt Zürich, CC0
-    </p>
-  </div>
-
-  <div class="chart-card">
-    <h2>Motorisierungsgrad nach Stadtkreis</h2>
-    <p class="subtitle">Personenwagen pro 1'000 Einwohner, alle Stadtkreise im Vergleich, <span class="js-zeit-motorisierung"></span></p>
-    <div class="chart-wrap">
-      <canvas id="chartMotKreise"></canvas>
+    <div class="kpi">
+      <div class="value" id="kpiBestandDiff">–</div>
+      <div class="label">Veränderung gegenüber <span class="js-jahr-prev"></span></div>
+      <div class="basis" id="kpiBestandDiffPct">–</div>
     </div>
-    <p class="chart-source">
-      Quelle: <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_motorisierungsgrad_jahr_quartier_od2005" target="_blank" rel="noopener">Motorisierungsgrad nach Stadtquartier (OD2005)</a>
-      – Statistik Stadt Zürich, CC0
-    </p>
+    <div class="kpi">
+      <div class="value" id="kpiElektro">–</div>
+      <div class="label">Elektrisch im Bestand</div>
+      <div class="basis" id="kpiElektroBasis">–</div>
+    </div>
+    <div class="kpi">
+      <div class="value" id="kpiNeuElektro">–</div>
+      <div class="label">Elektrisch bei den Neuzulassungen</div>
+      <div class="basis" id="kpiNeuElektroBasis">–</div>
+    </div>
   </div>
 
   <h2 class="section-title" id="treibstoff">Personenwagen nach Treibstoffart</h2>
@@ -546,6 +553,34 @@
     </div>
   </div>
 
+  <h2 class="section-title" id="motorisierung">Motorisierung der Bevölkerung</h2>
+
+  <div class="chart-card">
+    <h2>Personenwagen natürlicher Personen und Bevölkerung ab 18 Jahren</h2>
+    <p class="subtitle">Personenwagen im Besitz natürlicher Personen vs. Wohnbevölkerung ab 18 Jahren, <span class="js-zeit-dual"></span></p>
+    <div class="filter-row" id="dualFilter"></div>
+    <div class="chart-wrap">
+      <canvas id="chartDualAxis"></canvas>
+    </div>
+    <p class="chart-source">
+      Quellen: <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_bestand_jahr_quartier_antriebsart_rechtsform_od2001" target="_blank" rel="noopener">Bestand der Personenwagen nach Treibstoffart, Rechtsform und Stadtquartier (OD2001)</a>,
+      <a href="https://data.stadt-zuerich.ch/dataset/bev_bestand_jahr_quartier_alter_herkunft_geschlecht_od3903" target="_blank" rel="noopener">Bevölkerung nach Alter, Herkunft und Geschlecht (OD3903)</a>
+      – Statistik Stadt Zürich, CC0
+    </p>
+  </div>
+
+  <div class="chart-card">
+    <h2>Motorisierungsgrad nach Stadtkreis</h2>
+    <p class="subtitle">Personenwagen pro 1'000 Einwohner, alle Stadtkreise im Vergleich, <span class="js-zeit-motorisierung"></span></p>
+    <div class="chart-wrap">
+      <canvas id="chartMotKreise"></canvas>
+    </div>
+    <p class="chart-source">
+      Quelle: <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_motorisierungsgrad_jahr_quartier_od2005" target="_blank" rel="noopener">Motorisierungsgrad nach Stadtquartier (OD2005)</a>
+      – Statistik Stadt Zürich, CC0
+    </p>
+  </div>
+
 </main>
 
 <div style="text-align: center; padding: 2rem 1rem;"><a href="#top" style="color: #0F05A0; text-decoration: none; font-size: 0.875rem; font-weight: 500; padding: 0.5rem 1.25rem; border: 1px solid #dedede; border-radius: 6px; transition: all 0.2s; display: inline-block;" onmouseover="this.style.borderColor='#0F05A0';this.style.background='#eff5ff'" onmouseout="this.style.borderColor='#dedede';this.style.background='transparent'">↑ Nach oben</a></div>
@@ -631,6 +666,33 @@ function setzeTexte() {
   }
   setAll('js-jahr-von', markenwandel.von);
   setAll('js-jahr-bis', markenwandel.bis);
+
+  // KPI-Kacheln: immer das aktuellste Jahr der Personenwagen-Datensaetze,
+  // damit die Seite mit den neuesten Zahlen beginnt. Die Jahre kommen aus
+  // den Daten, nicht aus dem Markup.
+  setAll('js-jahr-cur', jahreTreibstoff[jahreTreibstoff.length - 1]);
+  setAll('js-jahr-prev', jahreTreibstoff[jahreTreibstoff.length - 2]);
+
+  if (META.kpi) {
+    const f   = n => n.toLocaleString('de-CH');
+    const pct = n => n.toLocaleString('de-CH',
+      { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
+    const vz  = n => (n < 0 ? '−' : '+')
+      + (Number.isInteger(n) ? f(Math.abs(n))
+                             : Math.abs(n).toLocaleString('de-CH',
+                                 { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+
+    const setz = (id, wert) => { document.getElementById(id).textContent = wert; };
+    const anteil = (teil, ganzes) => `${f(teil)} von ${f(ganzes)}`;
+
+    setz('kpiBestand', f(META.kpi.bestand));
+    setz('kpiBestandDiff', vz(META.kpi.bestand_diff));
+    setz('kpiBestandDiffPct', vz(META.kpi.bestand_diff_pct) + ' %');
+    setz('kpiElektro', pct(META.kpi.elektro_pct));
+    setz('kpiElektroBasis', anteil(META.kpi.elektro, META.kpi.bestand));
+    setz('kpiNeuElektro', pct(META.kpi.neu_elektro_pct));
+    setz('kpiNeuElektroBasis', anteil(META.kpi.neu_elektro, META.kpi.neu_total));
+  }
 
   // Die Personenwagen-Datensaetze werden vor der Bevoelkerungsstatistik
   // aktualisiert. Enden die Reihen unterschiedlich, wird das benannt, statt

@@ -22,6 +22,16 @@
       "bis": 2026
     }
   },
+  "kpi": {
+    "bestand": 132345,
+    "bestand_diff": -1595,
+    "bestand_diff_pct": -1.2,
+    "elektro": 11082,
+    "elektro_pct": 8.4,
+    "neu_total": 7021,
+    "neu_elektro": 2332,
+    "neu_elektro_pct": 33.2
+  },
   "methodik": {
     "motorisierungsgrad": "Selbst berechnet als alle Personenwagen im Kreis geteilt durch die Wohnbevölkerung im Kreis, mal 1000. OD2005 publiziert den Wert nur pro Quartier; die Gegenprobe auf Quartierebene weicht im Mittel um 1.19% ab.",
     "dual_bevoelkerung": "Wohnbevölkerung ab 18 Jahren.",

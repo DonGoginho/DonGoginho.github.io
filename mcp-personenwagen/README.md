@@ -19,11 +19,18 @@ verwendete ID nach `data/meta.json`.
 
 ## Inhalte
 
-- **Bestand vs. Bevölkerung** – Personenwagen und Wohnbevölkerung ab 18 Jahren im Vergleich
-- **Motorisierungsgrad** – Personenwagen pro 1'000 Einwohner nach Stadtkreis
-- **Bestandsentwicklung** – Zeitreihe seit 2002
-- **Treibstoffarten** – Neuzulassungen nach Antriebsart (Elektro, Benzin, Diesel etc.)
+Die Kapitel folgen dem Publikationskalender der Quellen: was am aktuellsten
+ist, steht oben. Die Reihen mit Bevölkerungsbezug laufen der Fahrzeugstatistik
+immer nach und stehen deshalb am Schluss.
+
+- **Kennzahlen** – vier KPI-Kacheln aus dem aktuellsten Jahr: Bestand,
+  Veränderung zum Vorjahr, Anteil elektrisch im Bestand, Anteil elektrisch bei den
+  Neuzulassungen. Jede Kachel nennt ihre Bezugsgrösse in einer dritten Zeile,
+  damit kein Prozentwert ohne seine Basis dasteht.
+- **Treibstoffart** – Bestand und Neuzulassungen nach Antriebsart (Elektro, Benzin, Diesel etc.)
 - **Marken** – Top-10-Marken, Top-5-Elektromarken, grösste Gewinner und Verlierer
+- **Motorisierung der Bevölkerung** – Personenwagen und Wohnbevölkerung ab 18 Jahren
+  im Vergleich, Motorisierungsgrad pro 1'000 Einwohner nach Stadtkreis
 
 ## Dateien
 
@@ -86,7 +93,9 @@ Dann `http://localhost:8000/mcp-personenwagen/` öffnen. Ablauf einer Jahresrund
 Personenwagen-Datensätze werden vor der Bevölkerungsstatistik aktualisiert. Wo
 Bevölkerungszahlen gebraucht werden – Dual-Axis und Motorisierungsgrad – endet
 die Reihe deshalb ein Jahr früher. Jede JSON-Datei trägt ihren eigenen
-Jahresvektor, der Footer benennt den Unterschied.
+Jahresvektor, der Footer benennt den Unterschied. Weil der Nachlauf
+strukturell ist – Stichtag 30. September gegen 31. Dezember – stehen diese
+beiden Diagramme im letzten Kapitel, statt die Seite zu eröffnen.
 
 **Der Motorisierungsgrad ist selbst berechnet.** OD2005 publiziert ihn nur pro
 Quartier, die Seite zeigt ihn pro Kreis. Das Notebook rechnet
