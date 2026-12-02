@@ -1,0 +1,35 @@
+{
+  "stand": "2026-12-02",
+  "kpi": {
+    "standorte": 3626,
+    "eintraege": 53,
+    "top_eintrag": "Mauersegler",
+    "top_anzahl": 2808,
+    "kso": 541,
+    "ohne_stadtkreis": 0
+  },
+  "methodik": {
+    "zentroid": "Mittel der Eckpunkte des äusseren Gebäuderings, nicht der geometrische Schwerpunkt. Dieselbe Formel, die die Seite vorher im Browser gerechnet hat.",
+    "stadtkreis": "Punkt-in-Polygon des Zentroids gegen die Stadtkreise, mit shapely und den unvereinfachten Polygonen.",
+    "vogelarten": "Das Feld vogelarten enthält Kombinationen wie 'Mauersegler, Segler sp.'. kpi.eintraege zählt verschiedene Einträge, nicht verschiedene Arten. In den Diagrammen gilt nur ein Eintrag, der genau einer Hauptart entspricht, als diese Art; alles andere ist 'Übrige'.",
+    "stadtkreis_umrisse": "Für die Darstellung vereinfacht, Toleranz 5e-05 Grad oder rund 5 m. Der Spatial Join rechnet mit den vollen Polygonen."
+  },
+  "zeilen": {
+    "standorte": 3626,
+    "stadtkreise": 12
+  },
+  "quellen": [
+    {
+      "dataset": "geo_gebaeudebrueter",
+      "url": "https://data.stadt-zuerich.ch/dataset/geo_gebaeudebrueter",
+      "titel": "Gebäudebrüter",
+      "aktualisiert": "2026-12-02"
+    },
+    {
+      "dataset": "geo_stadtkreise",
+      "url": "https://data.stadt-zuerich.ch/dataset/geo_stadtkreise",
+      "titel": "Stadtkreise",
+      "aktualisiert": "2026-12-02"
+    }
+  ]
+}

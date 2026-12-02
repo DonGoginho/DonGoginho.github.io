@@ -1,0 +1,182 @@
+[
+  {
+    "strasse": "Dreispitz",
+    "anzahl": 179,
+    "arten": 2,
+    "bounds": [
+      [47.407155, 8.563106],
+      [47.411629, 8.569958]
+    ]
+  },
+  {
+    "strasse": "Bernhard-Jaeggi-Weg",
+    "anzahl": 123,
+    "arten": 2,
+    "bounds": [
+      [47.364094, 8.502749],
+      [47.367543, 8.507851]
+    ]
+  },
+  {
+    "strasse": "Dübendorfstrasse",
+    "anzahl": 69,
+    "arten": 1,
+    "bounds": [
+      [47.39582, 8.576266],
+      [47.404117, 8.595132]
+    ]
+  },
+  {
+    "strasse": "Burriweg",
+    "anzahl": 60,
+    "arten": 3,
+    "bounds": [
+      [47.407979, 8.558143],
+      [47.410965, 8.564085]
+    ]
+  },
+  {
+    "strasse": "Saatlenstrasse",
+    "anzahl": 46,
+    "arten": 1,
+    "bounds": [
+      [47.407484, 8.563334],
+      [47.410785, 8.566902]
+    ]
+  },
+  {
+    "strasse": "Langgrütstrasse",
+    "anzahl": 43,
+    "arten": 4,
+    "bounds": [
+      [47.371368, 8.489264],
+      [47.375566, 8.502247]
+    ]
+  },
+  {
+    "strasse": "Kronwiesenstrasse",
+    "anzahl": 38,
+    "arten": 1,
+    "bounds": [
+      [47.402782, 8.577282],
+      [47.405968, 8.582066]
+    ]
+  },
+  {
+    "strasse": "Altwiesenstrasse",
+    "anzahl": 33,
+    "arten": 1,
+    "bounds": [
+      [47.397932, 8.578067],
+      [47.404639, 8.592421]
+    ]
+  },
+  {
+    "strasse": "Schaffhauserstrasse",
+    "anzahl": 28,
+    "arten": 5,
+    "bounds": [
+      [47.396649, 8.540185],
+      [47.427742, 8.555533]
+    ]
+  },
+  {
+    "strasse": "Hohmoos",
+    "anzahl": 27,
+    "arten": 1,
+    "bounds": [
+      [47.395399, 8.589727],
+      [47.399021, 8.594592]
+    ]
+  },
+  {
+    "strasse": "Nordstrasse",
+    "anzahl": 27,
+    "arten": 2,
+    "bounds": [
+      [47.385995, 8.517393],
+      [47.397796, 8.538828]
+    ]
+  },
+  {
+    "strasse": "Sperletweg",
+    "anzahl": 26,
+    "arten": 1,
+    "bounds": [
+      [47.423358, 8.547975],
+      [47.426267, 8.55129]
+    ]
+  },
+  {
+    "strasse": "Schumacherweg",
+    "anzahl": 24,
+    "arten": 2,
+    "bounds": [
+      [47.411502, 8.511338],
+      [47.414643, 8.51575]
+    ]
+  },
+  {
+    "strasse": "Winterthurerstrasse",
+    "anzahl": 24,
+    "arten": 2,
+    "bounds": [
+      [47.386484, 8.544852],
+      [47.407616, 8.584829]
+    ]
+  },
+  {
+    "strasse": "Mattenhof",
+    "anzahl": 22,
+    "arten": 1,
+    "bounds": [
+      [47.396395, 8.591613],
+      [47.400087, 8.596472]
+    ]
+  },
+  {
+    "strasse": "Schweigmatt",
+    "anzahl": 22,
+    "arten": 1,
+    "bounds": [
+      [47.364487, 8.499493],
+      [47.367436, 8.502786]
+    ]
+  },
+  {
+    "strasse": "Albisriederstrasse",
+    "anzahl": 21,
+    "arten": 1,
+    "bounds": [
+      [47.373994, 8.481688],
+      [47.380175, 8.503059]
+    ]
+  },
+  {
+    "strasse": "Wydäckerring",
+    "anzahl": 21,
+    "arten": 1,
+    "bounds": [
+      [47.367882, 8.492832],
+      [47.37155, 8.497388]
+    ]
+  },
+  {
+    "strasse": "Else-Züblin-Strasse",
+    "anzahl": 20,
+    "arten": 1,
+    "bounds": [
+      [47.375554, 8.486283],
+      [47.379288, 8.490919]
+    ]
+  },
+  {
+    "strasse": "Rossackerstrasse",
+    "anzahl": 20,
+    "arten": 2,
+    "bounds": [
+      [47.366766, 8.488539],
+      [47.370137, 8.49345]
+    ]
+  }
+]

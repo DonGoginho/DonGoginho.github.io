@@ -502,6 +502,8 @@
 <footer>
   Alle Daten: <a href="https://data.stadt-zuerich.ch" target="_blank" rel="noopener">Open Government Data der Stadt Zürich</a>
   – Grün Stadt Zürich, Tiefbau- und Entsorgungsdepartement &middot; Lizenz: CC0
+  <br>
+  <span id="datenstand"></span>
 </footer>
 
 <script>
@@ -525,138 +527,89 @@ const artenFarben = {
   'Übrige':          qual6[5],
 };
 
-function artGruppe(art) {
-  return HAUPTARTEN.includes(art) ? art : 'Übrige';
-}
-
 function artGruppeKarte(art) {
   return KARTENARTEN.includes(art) ? art : 'Übrige';
 }
 
-const WFS_URL = 'https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Gebaeudebrueter';
-const KREISE_WFS = 'https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Stadtkreise';
+// --- Daten ---
+// Werden aus data/*.json geladen; das Notebook in _update/ erzeugt diese Dateien.
+// Die Seite rechnet nichts mehr aus Geometrien: Zentroide und die Zuordnung zum
+// Stadtkreis stehen schon in den Daten. Vorher lud sie bei jedem Aufruf 2.6 MB
+// WFS und rechnete beides im Browser.
+let META, STANDORTE, ARTEN, KREISDATEN, STRASSEN, UMRISSE;
 
-// --- Daten laden und Visualisierungen aufbauen ---
+const DATEIEN = ['meta', 'standorte', 'arten', 'kreise', 'strassen', 'stadtkreise'];
+
+async function ladeDaten() {
+  const [meta, standorte, arten, kreise, strassen, umrisse] = await Promise.all(
+    DATEIEN.map(n => fetch(`data/${n}.json`).then(r => {
+      if (!r.ok) throw new Error(`data/${n}.json: HTTP ${r.status}`);
+      return r.json();
+    }))
+  );
+
+  META = meta;
+  // standorte.json ist kompakt: Vogelart, Stadtkreis und KSO-Kennzeichen stehen
+  // als Index in Nachschlagelisten, damit die Datei nicht jede Zeichenkette
+  // tausende Male tragen muss. Hier einmal auspacken.
+  STANDORTE = standorte.standorte.map(([lat, lng, iArt, iKreis, iKso, adresse]) => ({
+    lat,
+    lng,
+    art: standorte.arten[iArt],
+    kreis: standorte.kreise[iKreis],
+    kso: standorte.kso[iKso],
+    adresse,
+  }));
+  ARTEN = arten;
+  KREISDATEN = kreise;
+  STRASSEN = strassen;
+  UMRISSE = umrisse;
+}
+
 async function loadData() {
   try {
-    const [geojson, kreise] = await Promise.all([
-      fetch(`${WFS_URL}?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&outputFormat=GeoJSON&typeName=gebaeudebrueter_inventar&maxFeatures=10000`)
-        .then(r => r.json()),
-      fetch(`${KREISE_WFS}?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&outputFormat=GeoJSON&typeName=adm_stadtkreise_a&maxFeatures=100`)
-        .then(r => r.json())
-        .then(j => j.features || [])
-        .catch(e => { console.warn('Stadtkreise konnten nicht geladen werden:', e); return []; }),
-    ]);
-    const features = geojson.features;
-
-    computeCentroids(features);
-    if (kreise.length > 0) assignKreise(features, kreise);
-
-    buildKPIs(features);
-    buildMap(features, kreise);
-    buildArtenChart(features);
-    buildStrassenTable(features);
-    if (kreise.length > 0) buildKreisChart(features);
+    await ladeDaten();
   } catch (err) {
-    console.error('Fehler beim Laden der Daten:', err);
+    console.error(err);
+    const hinweis = location.protocol === 'file:'
+      ? 'Die Seite wurde direkt aus dem Dateisystem geöffnet. Bitte über einen lokalen Webserver aufrufen (siehe README).'
+      : err.message;
     document.getElementById('kpiRow').innerHTML =
-      `<div class="kpi"><div class="value" style="font-size:1rem;color:#c62828">Fehler beim Laden</div><div class="label">${err.message}</div></div>`;
+      '<div class="kpi"><div class="value text-value" style="font-size:1rem;color:#c62828">'
+      + 'Daten konnten nicht geladen werden</div>'
+      + `<div class="label">${hinweis}</div></div>`;
+    return;
   }
+
+  setzeTexte();
+  buildKPIs();
+  buildMap();
+  buildArtenChart();
+  buildStrassenTable();
+  buildKreisChart();
 }
 
-function countByField(features, field, grouped) {
-  const counts = {};
-  features.forEach(f => {
-    const raw = f.properties[field] || 'unbekannt';
-    const val = grouped ? artGruppe(raw) : raw;
-    counts[val] = (counts[val] || 0) + 1;
-  });
-  return counts;
+function setzeTexte() {
+  const stand = new Date(META.stand).toLocaleDateString('de-CH');
+  document.getElementById('datenstand').textContent = `Inventarstand: Abfrage vom ${stand}`;
 }
 
-// --- Spatial Join: Point-in-Polygon ---
-function pointInPolygon(point, rings) {
-  const [x, y] = point;
-  let inside = false;
-  for (const ring of rings) {
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const [xi, yi] = ring[i];
-      const [xj, yj] = ring[j];
-      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) {
-        inside = !inside;
-      }
-    }
-  }
-  return inside;
-}
+function buildKPIs() {
+  const f = n => n.toLocaleString('de-CH');
 
-function getKreisName(kreisFeature) {
-  const p = kreisFeature.properties;
-  return p.bezeichnung || p.name || ('Kreis ' + (p.knr || '?'));
-}
-
-function computeCentroids(features) {
-  features.forEach(f => {
-    const coords = f.geometry.coordinates[0];
-    let lat = 0, lng = 0;
-    coords.forEach(c => { lng += c[0]; lat += c[1]; });
-    f.properties._centroid = [lat / coords.length, lng / coords.length];
-  });
-}
-
-function polygonBBox(rings) {
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  for (const ring of rings) {
-    for (const [x, y] of ring) {
-      if (x < minX) minX = x;
-      if (x > maxX) maxX = x;
-      if (y < minY) minY = y;
-      if (y > maxY) maxY = y;
-    }
-  }
-  return [minX, minY, maxX, maxY];
-}
-
-function assignKreise(features, kreise) {
-  const prepared = kreise.map(k => {
-    const geom = k.geometry;
-    const polys = geom.type === 'MultiPolygon' ? geom.coordinates : [geom.coordinates];
-    return { name: getKreisName(k), polys: polys.map(p => ({ rings: p, bbox: polygonBBox(p) })) };
-  });
-
-  features.forEach(f => {
-    const [lat, lng] = f.properties._centroid;
-    for (const k of prepared) {
-      for (const { rings, bbox } of k.polys) {
-        if (lng < bbox[0] || lng > bbox[2] || lat < bbox[1] || lat > bbox[3]) continue;
-        if (pointInPolygon([lng, lat], rings)) {
-          f.properties._kreisName = k.name;
-          return;
-        }
-      }
-    }
-    f.properties._kreisName = 'unbekannt';
-  });
-}
-
-// --- KPI-Kacheln ---
-function buildKPIs(features) {
-  const total = features.length;
-  const artenCounts = countByField(features, 'vogelarten');
-  const anzahlArten = Object.keys(artenCounts).length;
-  const ksoJa = features.filter(f => f.properties.kso_objekt === 'Ja').length;
-  const topArt = Object.entries(artenCounts).sort((a, b) => b[1] - a[1])[0];
-
+  // "eintraege" zaehlt verschiedene Eintraege im Feld vogelarten, nicht
+  // verschiedene Arten - ein Eintrag kann "Mauersegler, Segler sp." lauten.
+  // Die Beschriftung sagt das, damit die Zahl nicht als Artenzahl gelesen wird.
   const kpis = [
-    { value: total.toLocaleString('de-CH'), label: 'Nistplatzstandorte' },
-    { value: anzahlArten, label: 'Vogelarten' },
-    { value: topArt[0], label: `Häufigste Art (${topArt[1]})` },
-    { value: ksoJa, label: 'An KSO-Objekten' },
+    { value: f(META.kpi.standorte), label: 'Nistplatzstandorte' },
+    { value: f(META.kpi.eintraege), label: 'Verschiedene Arteinträge' },
+    { value: META.kpi.top_eintrag, label: `Häufigste Art (${f(META.kpi.top_anzahl)})` },
+    { value: f(META.kpi.kso), label: 'An KSO-Objekten' },
   ];
 
   const row = document.getElementById('kpiRow');
   row.innerHTML = kpis.map(k => {
-    const cls = typeof k.value === 'string' && isNaN(k.value.replace(/['\s]/g, '')) ? ' text-value' : '';
+    const cls = isNaN(k.value.replace(/['\s]/g, '')) ? ' text-value' : '';
     return `<div class="kpi"><div class="value${cls}">${k.value}</div><div class="label">${k.label}</div></div>`;
   }).join('');
 }
@@ -676,7 +629,7 @@ function updateMapFilters() {
   });
 }
 
-function buildMap(features, kreise) {
+function buildMap() {
   const map = L.map('map').setView([47.38, 8.54], 12);
   theMap = map;
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
@@ -684,7 +637,7 @@ function buildMap(features, kreise) {
     maxZoom: 19,
   }).addTo(map);
 
-  kreise.forEach(k => {
+  UMRISSE.forEach(k => {
     L.geoJSON(k.geometry, {
       style: { color: '#0F05A0', weight: 1.5, fillOpacity: 0.03, dashArray: '4 4' },
     }).addTo(map);
@@ -694,7 +647,7 @@ function buildMap(features, kreise) {
     let cx = 0, cy = 0;
     ring.forEach(c => { cx += c[0]; cy += c[1]; });
     cx /= ring.length; cy /= ring.length;
-    const name = getKreisName(k);
+    const name = k.name;
     const nr = name.replace(/[^0-9]/g, '');
     L.marker([cy, cx], {
       icon: L.divIcon({
@@ -712,26 +665,22 @@ function buildMap(features, kreise) {
   gruppen.forEach(g => { gruppenCounts[g] = 0; });
 
   allMarkers = [];
-  features.forEach(f => {
-    const rawArt = f.properties.vogelarten || 'unbekannt';
-    const gruppe = artGruppeKarte(rawArt);
-    const kreisName = f.properties._kreisName || 'unbekannt';
+  STANDORTE.forEach(s => {
+    const gruppe = artGruppeKarte(s.art);
     gruppenCounts[gruppe]++;
-    const color = artenFarben[gruppe];
-    const [lat, lng] = f.properties._centroid;
 
-    const marker = L.circleMarker([lat, lng], {
+    const marker = L.circleMarker([s.lat, s.lng], {
       radius: 5,
-      fillColor: color,
+      fillColor: artenFarben[gruppe],
       color: '#fff',
       weight: 1,
       fillOpacity: 0.85,
     });
     marker.bindPopup(
-      `<strong>${rawArt}</strong><br>${f.properties.adresse}<br>${kreisName}<br>KSO: ${f.properties.kso_objekt}`
+      `<strong>${s.art}</strong><br>${s.adresse}<br>${s.kreis}<br>KSO: ${s.kso}`
     );
     marker.addTo(map);
-    allMarkers.push({ marker, gruppe, kreisName });
+    allMarkers.push({ marker, gruppe, kreisName: s.kreis });
   });
 
   const filterRow = document.getElementById('mapFilterRow');
@@ -772,9 +721,9 @@ function buildMap(features, kreise) {
 }
 
 // --- Balkendiagramm Vogelarten ---
-function buildArtenChart(features) {
-  const counts = countByField(features, 'vogelarten', true);
-  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+function buildArtenChart() {
+  // arten.json kommt bereits absteigend sortiert aus dem Notebook
+  const sorted = ARTEN.map(r => [r.art, r.anzahl]);
 
   new Chart(document.getElementById('chartArten').getContext('2d'), {
     type: 'bar',
@@ -820,24 +769,13 @@ function buildArtenChart(features) {
 }
 
 // --- Stadtkreis-Chart (Spatial Join) ---
-function buildKreisChart(features) {
-  const kreisArtCounts = {};
-  features.forEach(f => {
-    const kreis = f.properties._kreisName;
-    if (kreis === 'unbekannt') return;
-    const art = artGruppe(f.properties.vogelarten || 'unbekannt');
-    if (!kreisArtCounts[kreis]) kreisArtCounts[kreis] = {};
-    kreisArtCounts[kreis][art] = (kreisArtCounts[kreis][art] || 0) + 1;
-  });
-
-  const kreisNames = Object.keys(kreisArtCounts).sort((a, b) =>
-    (parseInt(a.replace(/\D/g, '')) || 0) - (parseInt(b.replace(/\D/g, '')) || 0)
-  );
-
-  const artLabels = [...HAUPTARTEN, 'Übrige'];
-  const datasets = artLabels.map(art => ({
+function buildKreisChart() {
+  // kreise.json bringt die Kreise in der richtigen Reihenfolge und je Artreihe
+  // einen Wert pro Kreis mit. Standorte ohne Stadtkreis sind dort nicht drin.
+  const kreisNames = KREISDATEN.kreise;
+  const datasets = KREISDATEN.arten.map(art => ({
     label: art,
-    data: kreisNames.map(k => kreisArtCounts[k][art] || 0),
+    data: KREISDATEN.werte[art],
     backgroundColor: artenFarben[art] || '#999',
   }));
 
@@ -886,35 +824,9 @@ function buildKreisChart(features) {
 }
 
 // --- Strassen-Tabelle ---
-function buildStrassenTable(features) {
-  const strassenMap = {};
-  features.forEach(f => {
-    const addr = f.properties.adresse || '';
-    const strasse = addr.replace(/\s+\d+.*$/, '').replace(/\s*\(.*$/, '').trim();
-    if (!strasse) return;
-    if (!strassenMap[strasse]) strassenMap[strasse] = { count: 0, arten: new Set(), lats: [], lngs: [] };
-    strassenMap[strasse].count++;
-    strassenMap[strasse].arten.add(f.properties.vogelarten);
-    const coords = f.geometry.coordinates[0];
-    let lat = 0, lng = 0;
-    coords.forEach(c => { lng += c[0]; lat += c[1]; });
-    strassenMap[strasse].lats.push(lat / coords.length);
-    strassenMap[strasse].lngs.push(lng / coords.length);
-  });
-
-  window.strassenData = Object.entries(strassenMap)
-    .map(([strasse, d]) => ({
-      strasse,
-      anzahl: d.count,
-      arten: d.arten.size,
-      bounds: [
-        [Math.min(...d.lats) - 0.001, Math.min(...d.lngs) - 0.001],
-        [Math.max(...d.lats) + 0.001, Math.max(...d.lngs) + 0.001],
-      ],
-    }))
-    .sort((a, b) => b.anzahl - a.anzahl)
-    .slice(0, 20);
-
+function buildStrassenTable() {
+  // Die Top-Liste samt Kartenausschnitt zum Hinzoomen kommt aus dem Notebook.
+  window.strassenData = STRASSEN;
   renderStrassenTable();
 }
 
