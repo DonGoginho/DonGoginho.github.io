@@ -27,7 +27,8 @@ immer nach und stehen deshalb am Schluss.
   Veränderung zum Vorjahr, Anteil elektrisch im Bestand, Anteil elektrisch bei den
   Neuzulassungen. Jede Kachel nennt ihre Bezugsgrösse in einer dritten Zeile,
   damit kein Prozentwert ohne seine Basis dasteht.
-- **Treibstoffart** – Bestand und Neuzulassungen nach Antriebsart (Elektro, Benzin, Diesel etc.)
+- **Treibstoffart** – Bestand und Neuzulassungen nach Antriebsart (Elektro, Benzin,
+  Diesel etc.), beide mit Filter nach Rechtsform der haltenden Person
 - **Marken** – Top-10-Marken, Top-5-Elektromarken, grösste Gewinner und Verlierer
 - **Motorisierung der Bevölkerung** – Personenwagen und Wohnbevölkerung ab 18 Jahren
   im Vergleich, Motorisierungsgrad pro 1'000 Einwohner nach Stadtkreis
@@ -39,10 +40,10 @@ mcp-personenwagen/
 ├── index.html                    Die Webseite (HTML, CSS, JS inline)
 ├── data/                         Die Zahlen – werden vom Notebook erzeugt
 │   ├── meta.json                 Datenstand, Zeitraum je Reihe, Methodik, Quellen
-│   ├── treibstoff.json           Bestand nach Treibstoffart
+│   ├── treibstoff.json           Bestand nach Treibstoffart und Rechtsform
 │   ├── dual.json                 PW nach Rechtsform + Bevölkerung, Total und je Kreis
 │   ├── motorisierung.json        Motorisierungsgrad je Kreis
-│   ├── neuzulassungen.json       Neuzulassungen nach Treibstoffart
+│   ├── neuzulassungen.json       Neuzulassungen nach Treibstoffart und Rechtsform
 │   ├── marken.json               Top-10-Marken und Übrige
 │   ├── elektromarken.json        Top-5-Elektromarken
 │   └── markenwandel.json         Grösste Zu- und Abnahmen

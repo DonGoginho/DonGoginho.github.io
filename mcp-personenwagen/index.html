@@ -462,6 +462,11 @@
   <div class="chart-card">
     <h2>Personenwagenbestand nach Treibstoffart</h2>
     <p class="subtitle">Anzahl Personenwagen per 30. September, <span class="js-zeit-treibstoff"></span></p>
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="total" onclick="updateTreibstoffChart('total')">Total</button>
+      <button class="filter-btn" data-filter="nat" onclick="updateTreibstoffChart('nat')">Natürliche Personen</button>
+      <button class="filter-btn" data-filter="jur" onclick="updateTreibstoffChart('jur')">Juristische Personen</button>
+    </div>
     <div class="chart-wrap">
       <canvas id="chartTreibstoff"></canvas>
     </div>
@@ -599,7 +604,7 @@
 // werden früher aktualisiert als die Bevölkerungsstatistik, deshalb reichen die
 // Diagramme unterschiedlich weit.
 let META;
-let jahreTreibstoff, treibstoffDaten;
+let jahreTreibstoff, treibstoffDaten, treibstoffYMax;
 let jahreDual, dualDaten;
 let jahreMot, motGradKreis, motGradMax, kreisNamen;
 let jahreNeu, neuDaten, neuYMax;
@@ -622,7 +627,7 @@ async function ladeDaten() {
   META = D.meta;
 
   jahreTreibstoff = D.treibstoff.jahre;
-  treibstoffDaten = D.treibstoff.arten;
+  treibstoffDaten = D.treibstoff.gruppen;
 
   jahreDual = D.dual.jahre;
   dualDaten = D.dual.gebiete;
@@ -649,10 +654,15 @@ function berechneAbleitungen() {
   ) * 100;
   kreisNamen = Object.keys(motGradKreis);
 
-  neuYMax = Math.ceil(
-    Math.max(...jahreNeu.map((_, i) =>
-      Object.values(neuDaten.total).reduce((s, arr) => s + arr[i], 0))) / 2000
-  ) * 2000;
+  // Beide Diagramme mit Rechtsform-Filter behalten den Maßstab des Totals.
+  // Sonst sähen die juristischen Personen nach dem Umschalten gleich gross aus
+  // wie das Total.
+  const hoechsteSumme = (jahre, gruppen) => Math.max(...jahre.map((_, i) =>
+    Object.values(gruppen.total).reduce((s, arr) => s + arr[i], 0)));
+
+  treibstoffYMax = Math.ceil(
+    hoechsteSumme(jahreTreibstoff, treibstoffDaten) / 10000) * 10000;
+  neuYMax = Math.ceil(hoechsteSumme(jahreNeu, neuDaten) / 2000) * 2000;
 }
 
 // ===== Texte aus den Daten =====
@@ -721,6 +731,17 @@ function befuelleDualFilter() {
 // zuericolors qual6
 const qual6 = ['#3431DE','#DB247D','#1F9E31','#FBB900','#23C3F1','#FF720C'];
 
+// Beide Treibstoff-Diagramme teilen Farben und Umschaltlogik. Die Beschriftung
+// der Datensaetze ist die Treibstoffart, deshalb genuegt ein Lookup je Datensatz.
+function wechsleRechtsform(chart, gruppen, filter) {
+  const karte = chart.canvas.closest('.chart-card');
+  karte.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === filter);
+  });
+  chart.data.datasets.forEach(ds => { ds.data = gruppen[filter][ds.label]; });
+  chart.update();
+}
+
 const treibstoffFarben = {
   'Benzin':     qual6[0],
   'Diesel':     qual6[1],
@@ -730,12 +751,14 @@ const treibstoffFarben = {
   'Unbekannt':  qual6[5],
 };
 
+let treibstoffChart;
+
 function initChartTreibstoff() {
-new Chart(document.getElementById('chartTreibstoff').getContext('2d'), {
+treibstoffChart = new Chart(document.getElementById('chartTreibstoff').getContext('2d'), {
   type: 'bar',
   data: {
     labels: jahreTreibstoff,
-    datasets: Object.entries(treibstoffDaten).map(([name, data]) => ({
+    datasets: Object.entries(treibstoffDaten.total).map(([name, data]) => ({
       label: name,
       data: data,
       backgroundColor: treibstoffFarben[name],
@@ -774,7 +797,8 @@ new Chart(document.getElementById('chartTreibstoff').getContext('2d'), {
       },
       y: {
         stacked: true,
-        beginAtZero: true,
+        min: 0,
+        max: treibstoffYMax,
         ticks: {
           font: { size: 12 },
           callback: v => v.toLocaleString('de-CH'),
@@ -785,6 +809,10 @@ new Chart(document.getElementById('chartTreibstoff').getContext('2d'), {
   },
 });
 
+}
+
+function updateTreibstoffChart(filter) {
+  wechsleRechtsform(treibstoffChart, treibstoffDaten, filter);
 }
 
 // --- Dual-Axis: PW natürliche Personen vs. Bevölkerung 18+ ---
@@ -1040,16 +1068,7 @@ neuChart = new Chart(document.getElementById('chartNeuzulassungen').getContext('
 }
 
 function updateNeuChart(filter) {
-  document.querySelectorAll('#chartNeuzulassungen').forEach(() => {});
-  const card = document.getElementById('chartNeuzulassungen').closest('.chart-card');
-  card.querySelectorAll('.filter-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.filter === filter);
-  });
-  const src = neuDaten[filter];
-  neuChart.data.datasets.forEach(ds => {
-    ds.data = src[ds.label];
-  });
-  neuChart.update();
+  wechsleRechtsform(neuChart, neuDaten, filter);
 }
 
 // --- Gestapeltes Balkendiagramm: Top-10-Marken ---

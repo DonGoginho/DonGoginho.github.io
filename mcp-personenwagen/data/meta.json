@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-01",
+  "stand": "2026-12-02",
   "jahre": {
     "treibstoff": {
       "von": 2002,
@@ -50,35 +50,35 @@
       "resource_id": "810e8d38-eb0c-4ee3-8f74-bf19fd58cb20",
       "titel": "Bestand der Personenwagen nach Antriebsart, Rechtsform und Stadtquartier",
       "url": "https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_bestand_jahr_quartier_antriebsart_rechtsform_od2001",
-      "aktualisiert": "2026-12-01"
+      "aktualisiert": "2026-12-02"
     },
     {
       "dataset": "prd_ssz_fz_pw_bestand_marke_quartier_od2003",
       "resource_id": "e55dccb8-7484-4d58-a97a-4ecfb66e9de0",
       "titel": "Bestand der Personenwagen nach Marke und Stadtquartier",
       "url": "https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_bestand_marke_quartier_od2003",
-      "aktualisiert": "2026-12-01"
+      "aktualisiert": "2026-12-02"
     },
     {
       "dataset": "prd_ssz_fz_pw_neuzulassungen_jahr_quartier_antriebsart_rechtsform_od2004",
       "resource_id": "d0d96f03-1082-4dbc-a58c-5fce00e43d1f",
       "titel": "Neuzulassungen der Personenwagen nach Antriebsart, Rechtsform und Stadtquartier",
       "url": "https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_neuzulassungen_jahr_quartier_antriebsart_rechtsform_od2004",
-      "aktualisiert": "2026-12-01"
+      "aktualisiert": "2026-12-02"
     },
     {
       "dataset": "prd_ssz_fz_motorisierungsgrad_jahr_quartier_od2005",
       "resource_id": "40b65271-ea4d-4656-a913-6150ed322c73",
       "titel": "Motorisierungsgrad nach Stadtquartier",
       "url": "https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_motorisierungsgrad_jahr_quartier_od2005",
-      "aktualisiert": "2026-12-01"
+      "aktualisiert": "2026-12-02"
     },
     {
       "dataset": "bev_bestand_jahr_quartier_alter_herkunft_geschlecht_od3903",
       "resource_id": "b2abdef7-3e3f-4883-8033-6787a1561987",
       "titel": "Bevölkerung nach Stadtquartier, Herkunft, Geschlecht und Alter",
       "url": "https://data.stadt-zuerich.ch/dataset/bev_bestand_jahr_quartier_alter_herkunft_geschlecht_od3903",
-      "aktualisiert": "2026-12-01"
+      "aktualisiert": "2026-12-02"
     }
   ]
 }

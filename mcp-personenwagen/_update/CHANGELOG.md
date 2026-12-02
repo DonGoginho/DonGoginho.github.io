@@ -7,10 +7,76 @@ Neueste Einträge oben.
 
 ---
 
+## 2026-12-02 – Rechtsform-Filter im Bestandsdiagramm
+
+Kein Datenupdate: die Zahlen sind dieselben wie am 2026-12-01, nur `stand` in
+`meta.json` steht jetzt auf 2026-12-02, weil das Notebook nach dem Umbau einmal
+komplett durchgelaufen ist (siehe unten).
+
+Das Bestandsdiagramm hat den Filter Total / Natürliche Personen / Juristische
+Personen bekommen, den die Neuzulassungen schon hatten. OD2001 und OD2004 haben
+dieselben Spalten – inklusive `RechtsformHalterCd` –, der Bestand hatte die
+Dimension bisher nur nicht ausgewertet.
+
+**Eine Ladefunktion für beide Datensätze**
+
+`lade_treibstoff` und `lade_neuzulassungen` unterschieden sich nur in der
+Resource-ID. Sie sind zu `lade_nach_treibstoff(resource, jahre)` zusammengelegt;
+die Aufrufe geben `ID["bestand"]` bzw. `ID["neu"]` mit. Die Warnung bei einer
+neuen Treibstoffart gilt damit auch für die Neuzulassungen, wo sie vorher fehlte.
+
+**Schemaänderung in `treibstoff.json`**
+
+`arten` → `gruppen`, eine Ebene tiefer:
+
+```
+{"jahre": [...], "gruppen": {"total": {art: [...]}, "nat": {...}, "jur": {...}}}
+```
+
+Damit gleich geformt wie `neuzulassungen.json`. Gegengeprüft: die Totale sind
+Reihe für Reihe identisch mit der bisherigen Datei, und `nat + jur = total` gilt
+in allen 25 Jahren und allen sechs Treibstoffarten.
+
+**Bestand 2026 nach Rechtsform**
+
+| | Personenwagen |
+|---|---|
+| Total | 132'345 |
+| Natürliche Personen | 103'550 |
+| Juristische Personen | 28'795 |
+
+**Y-Achse bleibt beim Umschalten stehen**
+
+Wie bei den Neuzulassungen ist das Maximum am Total festgemacht
+(`treibstoffYMax`, auf 10'000 aufgerundet = 140'000). Juristische Personen füllen
+damit rund ein Fünftel der Höhe – das ist der Punkt: ohne feste Achse sähen sie
+nach dem Umschalten so gross aus wie das Total.
+
+**Prüfung erweitert**
+
+Die Gegenprobe `nat + jur = total` läuft neu über beide Datensätze statt nur über
+die Neuzulassungen. Schlägt sie an, hat die Quelle eine dritte Rechtsform
+bekommen; dann ist nicht das Total falsch, sondern die Aufteilung unvollständig.
+
+**Verifikationslauf am 2026-12-02**
+
+Das Notebook ist nach dem Umbau einmal von oben bis unten durchgelaufen:
+«Alle harten Prüfungen bestanden», keine Warnung, Abweichung des
+Motorisierungsgrads unverändert bei 1.19 %. Von den acht JSON-Dateien wurde
+einzig `meta.json` neu geschrieben – `treibstoff.json` kam byte-identisch
+wieder heraus. Der Umbau ist damit end-to-end bestätigt, nicht nur statisch
+geprüft.
+
+In `meta.json` wechselten `stand` und alle fünf `aktualisiert` auf 2026-12-02.
+Die Resource-IDs blieben gleich und kein einziger Wert hat sich geändert: der
+Katalog bewegt `metadata_modified` also auch ohne neue Daten.
+
+---
+
 ## 2026-12-02 – Aktuellste Zahlen zuerst
 
 Kein Datenupdate, sondern eine Änderung an Aufbau und Reihenfolge der Seite.
-Datenstand bleibt der vom 2026-12-01.
+Die Zahlen sind die vom 2026-12-01.
 
 **Anlass**
 

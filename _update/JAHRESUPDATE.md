@@ -115,6 +115,10 @@ die Geschichte des Datenbestands.
 - **Rückwirkende Revisionen.** Die Quelle kann auch alte Jahre ändern. Wenn das
   Diff Werte weit zurück anfasst, ist das kein Fehler des Notebooks – aber im
   Changelog festzuhalten. Beide bisher umgestellten Seiten waren davon betroffen.
+- **`metadata_modified` ist kein Signal für neue Daten.** Am 2026-12-02 stand das
+  Feld bei allen fünf Personenwagen-Quellen auf dem aktuellen Tag, während kein
+  einzelner Wert sich geändert hatte. Ob neue Daten da sind, sagt nur der
+  Jahresbereich aus Schritt 1 – oder das Diff auf `data/`.
 - **Die Kapitelreihenfolge folgt dem Publikationskalender.** Reihen, die
   hinterherlaufen, gehören nach hinten, damit die Seite mit den aktuellsten
   Zahlen beginnt. Auf `mcp-personenwagen` ist das das Kapitel «Motorisierung
