@@ -1,0 +1,1581 @@
+{
+  "2025": {
+    "label": "2025",
+    "zeitraum": "1. Januar bis 31. Dezember 2025",
+    "tage": 365,
+    "abrufe": 2068681,
+    "pfade": 6461,
+    "datensaetze": 1559,
+    "clients": 6410,
+    "monate": [
+      [118144, 540, 320],
+      [102991, 544, 213],
+      [136036, 562, 428],
+      [192293, 660, 989],
+      [203306, 654, 774],
+      [176661, 617, 732],
+      [243529, 872, 1146],
+      [163682, 713, 1526],
+      [176693, 622, 432],
+      [224078, 470, 600],
+      [158637, 792, 669],
+      [172631, 843, 804]
+    ],
+    "monatslabel": [
+      "Jan",
+      "Feb",
+      "Mär",
+      "Apr",
+      "Mai",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Okt",
+      "Nov",
+      "Dez"
+    ],
+    "konzentration": [
+      [1, 118778],
+      [10, 543665],
+      [25, 692766],
+      [50, 796216],
+      [100, 872822],
+      [250, 1054696],
+      [500, 1321494],
+      [6461, 2068681]
+    ],
+    "dateien": [
+      [
+        "sid_wapo_wetterstationen",
+        "messwerte_tiefenbrunnen_seit2007-heute.parquet",
+        118778,
+        [7227, 8499, 12588, 13469, 10327, 9478, 9589, 9719, 9411, 9794, 9331, 9346]
+      ],
+      [
+        "sid_wapo_wetterstationen",
+        "messwerte_tiefenbrunnen_seit2007-heute.csv",
+        82722,
+        [9386, 6580, 7214, 6734, 7010, 6453, 6277, 6551, 6779, 6973, 6476, 6289]
+      ],
+      [
+        "sid_wapo_wetterstationen",
+        "messwerte_mythenquai_seit2007-heute.csv",
+        81383,
+        [7809, 6584, 7154, 6736, 7011, 6466, 6410, 6555, 6874, 6998, 6481, 6305]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2025.csv",
+        81062,
+        [259, 271, 343, 334, 280, 292, 9576, 29292, 12621, 11358, 14171, 2265]
+      ],
+      [
+        "vbz_frequenzen_hardbruecke",
+        "frequenzen_hardbruecke_2025.csv",
+        64164,
+        [8572, 8781, 6002, 4179, 4844, 4028, 4828, 4286, 4206, 4247, 6009, 4182]
+      ],
+      [
+        "ugz_luftschadstoffmessung_stundenwerte",
+        "ugz_ogd_air_h1_2025.csv",
+        35832,
+        [2327, 2100, 2332, 2340, 3176, 2526, 2421, 2941, 3443, 3913, 4290, 4023]
+      ],
+      [
+        "sid_stapo_hundebestand_od1001",
+        "KUL100OD1001.csv",
+        25241,
+        [5233, 1481, 146, 3862, 3049, 222, 184, 85, 2771, 4935, 1170, 2103]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2024.csv",
+        18950,
+        [7079, 2713, 3232, 1483, 505, 325, 622, 119, 184, 241, 1631, 816]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2021.csv",
+        17999,
+        [6083, 2688, 3220, 1478, 498, 280, 555, 81, 93, 213, 2082, 728]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2023.csv",
+        17534,
+        [6096, 2690, 3215, 1469, 502, 276, 570, 151, 109, 172, 1524, 760]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2022.csv",
+        17452,
+        [6076, 2684, 3215, 1463, 495, 278, 565, 85, 108, 192, 1515, 776]
+      ],
+      [
+        "sid_wapo_wetterstationen",
+        "messwerte_mythenquai_seit2007-heute.parquet",
+        15959,
+        [432, 431, 3657, 4833, 1417, 845, 866, 793, 772, 839, 662, 412]
+      ],
+      [
+        "hystreet_fussgaengerfrequenzen",
+        "hystreet_fussgaengerfrequenzen_seit2021.csv",
+        15075,
+        [1188, 1117, 1260, 1278, 1317, 1295, 1355, 1289, 1280, 1576, 1251, 869]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "uzg_ogd_metadaten.json",
+        11110,
+        [230, 214, 273, 378, 456, 915, 944, 912, 2528, 2364, 1091, 805]
+      ],
+      [
+        "sid_dav_strassenverkehrsunfallorte",
+        "RoadTrafficAccidentLocations.csv",
+        11032,
+        [3978, 183, 167, 226, 2718, 190, 148, 135, 870, 306, 825, 1286]
+      ],
+      [
+        "ugz_luftschadstoffmessung_stundenwerte",
+        "ugz_ogd_air_h1_2024.csv",
+        10028,
+        [790, 731, 796, 834, 938, 838, 890, 845, 818, 873, 791, 884]
+      ],
+      [
+        "ugz_luftschadstoffmessung_stundenwerte",
+        "uzg_ogd_metadaten.json",
+        9784,
+        [857, 712, 799, 829, 886, 834, 890, 809, 718, 790, 803, 857]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2025.csv",
+        9235,
+        [263, 193, 243, 451, 648, 421, 372, 901, 933, 1402, 1737, 1671]
+      ],
+      [
+        "ugz_stadtklima_zuerich_temperaturmessungen_messnetz_meteoblue",
+        "ugz_stadtklima_zuerich_temperaturmessungen_messnetz_meteoblue_2025.csv",
+        8327,
+        [0, 69, 139, 236, 234, 152, 551, 1024, 927, 1043, 925, 3027]
+      ],
+      [
+        "ugz_stadtklima_zuerich_messorte_messnetz_meteoblue",
+        "ugz_stadtklima_zuerich_messorte_messnetz_meteoblue.csv",
+        8003,
+        [227, 218, 247, 358, 500, 910, 940, 891, 919, 967, 866, 960]
+      ],
+      [
+        "ewz_stromabgabe_netzebenen_stadt_zuerich",
+        "ewz_stromabgabe_netzebenen_stadt_zuerich.csv",
+        6999,
+        [601, 827, 860, 1387, 630, 680, 695, 298, 286, 273, 256, 206]
+      ],
+      [
+        "geo_gebaeude__und_wohnungsregister_der_stadt_zuerich__gwz__gemaess_gwr_datenmodell",
+        "gwr_stzh_gebaeude.csv",
+        6800,
+        [139, 282, 709, 626, 2776, 664, 419, 265, 326, 265, 177, 152]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2015.csv",
+        6452,
+        [555, 781, 819, 1334, 766, 672, 646, 242, 221, 185, 115, 116]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2021.csv",
+        6428,
+        [554, 781, 843, 1312, 766, 674, 636, 243, 218, 183, 110, 108]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2020.csv",
+        6417,
+        [586, 783, 807, 1315, 764, 673, 635, 236, 216, 191, 106, 105]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2022.csv",
+        6406,
+        [556, 783, 809, 1314, 768, 675, 632, 242, 216, 183, 109, 119]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2016.csv",
+        6385,
+        [556, 781, 820, 1325, 765, 668, 638, 237, 204, 180, 103, 108]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2019.csv",
+        6377,
+        [556, 778, 814, 1316, 759, 673, 636, 238, 210, 180, 111, 106]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2018.csv",
+        6370,
+        [553, 780, 808, 1321, 763, 670, 635, 243, 210, 180, 106, 101]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2017.csv",
+        6367,
+        [555, 776, 807, 1320, 761, 669, 636, 239, 212, 181, 103, 108]
+      ],
+      [
+        "prd_ssz_fz_pw_neuzulassungen_jahr_quartier_antriebsart_rechtsform_od2004",
+        "VER200OD2004.csv",
+        6162,
+        [369, 318, 334, 373, 413, 361, 424, 346, 924, 412, 1069, 819]
+      ],
+      [
+        "politik_abstimmungen_seit1933",
+        "abstimmungen_seit1933.parquet",
+        5503,
+        [431, 439, 467, 523, 544, 509, 568, 488, 494, 573, 377, 90]
+      ],
+      [
+        "vbz_fahrplandaten_gtfs",
+        "2025_google_transit.zip",
+        5051,
+        [676, 383, 435, 395, 384, 373, 498, 358, 397, 410, 338, 404]
+      ],
+      [
+        "ted_taz_verkehrszaehlungen_werte_fussgaenger_velo",
+        "2025_verkehrszaehlungen_werte_fussgaenger_velo.csv",
+        4639,
+        [80, 71, 121, 159, 245, 376, 510, 604, 524, 619, 493, 837]
+      ],
+      [
+        "bfs_bev_bildungsstand_alter_geschl_seit1970_od1005",
+        "BIL100OD1005.csv",
+        4385,
+        [126, 55, 77, 109, 163, 101, 147, 950, 200, 136, 1530, 791]
+      ],
+      [
+        "geo_gebaeude__und_wohnungsregister_der_stadt_zuerich__gwz__gemaess_gwr_datenmodell",
+        "gwr_stzh_gebaeudeeingaenge.csv",
+        4315,
+        [232, 250, 480, 547, 712, 504, 423, 463, 224, 238, 93, 149]
+      ],
+      [
+        "prd_ssz_ogd_katalog_inventar",
+        "ogd_katalog_inventar.csv",
+        4294,
+        [319, 313, 348, 374, 404, 391, 428, 357, 359, 438, 395, 168]
+      ],
+      [
+        "prd_ssz_fz_pw_bestand_jahr_quartier_antriebsart_rechtsform_od2001",
+        "VER200OD2001.csv",
+        4025,
+        [305, 315, 336, 365, 371, 362, 434, 348, 359, 428, 280, 122]
+      ],
+      [
+        "geo_gebaeude__und_wohnungsregister_der_stadt_zuerich__gwz__gemaess_gwr_datenmodell",
+        "gwr_stzh_wohnungen.csv",
+        3781,
+        [143, 265, 462, 479, 700, 477, 312, 201, 261, 238, 88, 155]
+      ],
+      [
+        "ssd_schulferien",
+        "schulferien.csv",
+        3625,
+        [75, 52, 71, 1569, 145, 155, 346, 169, 139, 248, 251, 405]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2020.csv",
+        3375,
+        [50, 31, 67, 103, 130, 110, 254, 80, 95, 169, 1514, 772]
+      ],
+      [
+        "vbz_fahrplandaten_gtfs",
+        "2024_google_transit.zip",
+        3233,
+        [218, 215, 186, 283, 298, 277, 351, 273, 278, 308, 228, 318]
+      ],
+      [
+        "sid_stapo_hundenamen_od1002",
+        "KUL100OD1002.csv",
+        2988,
+        [1052, 329, 89, 132, 211, 167, 206, 88, 162, 222, 107, 223]
+      ],
+      [
+        "daten-zur-zuerizahlen-app",
+        "dokumentation_datenzugriff_zurizahlen.pdf",
+        2800,
+        [22, 34, 54, 97, 1949, 92, 156, 70, 97, 131, 55, 43]
+      ],
+      [
+        "ugz_meteodaten_tagesmittelwerte",
+        "ugz_ogd_meteo_d1_2025.csv",
+        2467,
+        [121, 107, 176, 307, 296, 301, 234, 134, 179, 228, 155, 229]
+      ],
+      [
+        "prd_ssz_fz_pw_bestand_marke_quartier_od2003",
+        "VER200OD2003.csv",
+        2251,
+        [43, 60, 68, 1031, 195, 133, 170, 97, 99, 146, 63, 146]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2024.csv",
+        2230,
+        [278, 229, 133, 164, 335, 144, 155, 111, 301, 164, 82, 134]
+      ],
+      [
+        "bev_vornamen_baby_od3700",
+        "BEV370OD3700.csv",
+        2191,
+        [42, 36, 58, 100, 836, 121, 145, 82, 102, 155, 356, 158]
+      ],
+      [
+        "erz_entsorgungskalender_cargotram",
+        "entsorgungskalender_cargoTram_2025.csv",
+        2157,
+        [194, 144, 192, 221, 220, 233, 262, 134, 160, 195, 118, 84]
+      ],
+      [
+        "bau_hae_lima_preise_anzahl_hae_art_bebauung_jahr_od5144",
+        "BAU514OD5144.csv",
+        2073,
+        [30, 39, 115, 992, 107, 100, 153, 82, 89, 126, 102, 138]
+      ]
+    ],
+    "datensaetze_top": [
+      [
+        "sid_wapo_wetterstationen",
+        299246,
+        30
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        167757,
+        68
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        105087,
+        104
+      ],
+      [
+        "ugz_luftschadstoffmessung_stundenwerte",
+        101865,
+        125
+      ],
+      [
+        "ewz_leistungsdaten_zuerinet",
+        98330,
+        125
+      ],
+      [
+        "vbz_frequenzen_hardbruecke",
+        73841,
+        105
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2018",
+        55343,
+        97
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2019",
+        53430,
+        137
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2022",
+        53174,
+        148
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2016",
+        52973,
+        96
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2021",
+        52175,
+        95
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2020",
+        51365,
+        85
+      ],
+      [
+        "ugz_meteodaten_tagesmittelwerte",
+        51097,
+        161
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2017",
+        50688,
+        104
+      ],
+      [
+        "ugz_luftschadstoffmessung_tageswerte",
+        46065,
+        209
+      ],
+      [
+        "ted_taz_verkehrszaehlungen_werte_fussgaenger_velo",
+        26939,
+        114
+      ],
+      [
+        "sid_stapo_hundebestand_od1001",
+        25274,
+        10
+      ],
+      [
+        "vbz_fahrgastzahlen_ogd",
+        24230,
+        62
+      ],
+      [
+        "hystreet_fussgaengerfrequenzen",
+        18009,
+        89
+      ],
+      [
+        "ugz_stadtklima_zuerich_temperaturmessungen_messnetz_meteoblue",
+        17613,
+        28
+      ],
+      [
+        "ugz_verkehrsdaten_stundenwerte_stampfenbachstrasse",
+        17548,
+        46
+      ],
+      [
+        "sid_dav_strassenverkehrsunfallorte",
+        16862,
+        22
+      ],
+      [
+        "vbz_fahrplandaten_gtfs",
+        15243,
+        45
+      ],
+      [
+        "geo_gebaeude__und_wohnungsregister_der_stadt_zuerich__gwz__gemaess_gwr_datenmodell",
+        14985,
+        20
+      ],
+      [
+        "pfarrbucher-der-stadt-zurich-tauf-und-ehebuch-grossmunster-1708-1762",
+        13929,
+        32
+      ],
+      [
+        "sozialarchiv-lvz",
+        12607,
+        28
+      ],
+      [
+        "historische-fotografien-des-forstbetriebes-sihlwald-1878-1962",
+        9878,
+        37
+      ],
+      [
+        "ted_taz_velozaehlstellen_stundenwerte",
+        9184,
+        22
+      ],
+      [
+        "ugz_stadtklima_zuerich_messorte_messnetz_meteoblue",
+        8006,
+        2
+      ],
+      [
+        "ewz_bruttolastgang_stadt_zuerich",
+        7754,
+        19
+      ],
+      [
+        "ugz_verkehrsdaten_stundenwerte_rosengartenbruecke",
+        7145,
+        15
+      ],
+      [
+        "politik_abstimmungen_seit1933",
+        7090,
+        4
+      ],
+      [
+        "ewz_stromabgabe_netzebenen_stadt_zuerich",
+        6999,
+        1
+      ],
+      [
+        "sozialarchiv-sah",
+        6713,
+        16
+      ],
+      [
+        "bauhistorische-fotosammlung-von-uster-1893-1909-von-julius-gujer",
+        6427,
+        36
+      ],
+      [
+        "prd_ssz_fz_pw_neuzulassungen_jahr_quartier_antriebsart_rechtsform_od2004",
+        6167,
+        3
+      ],
+      [
+        "prd_stez_bevoelkerungsbefragungen_seit2019_od4732",
+        5655,
+        10
+      ],
+      [
+        "prd_stez_bevoelkerungsbefragungen_seit1999_od4731",
+        5354,
+        8
+      ],
+      [
+        "mrz_drenowatz_sammlung",
+        5266,
+        10
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2023",
+        4971,
+        38
+      ]
+    ],
+    "formate": [
+      [
+        "csv",
+        1735272,
+        2396
+      ],
+      [
+        "parquet",
+        159008,
+        31
+      ],
+      [
+        "zip",
+        74435,
+        153
+      ],
+      [
+        "json",
+        35636,
+        165
+      ],
+      [
+        "pdf",
+        25284,
+        68
+      ],
+      [
+        "andere",
+        24167,
+        1517
+      ],
+      [
+        "xlsx",
+        7724,
+        28
+      ],
+      [
+        "Geodaten",
+        3844,
+        116
+      ],
+      [
+        "xml",
+        2054,
+        8
+      ],
+      [
+        "geojson",
+        1089,
+        19
+      ],
+      [
+        "txt",
+        168,
+        9
+      ]
+    ],
+    "namensraeume": [
+      [
+        "sid",
+        527758,
+        48
+      ],
+      [
+        "vbz",
+        492526,
+        77
+      ],
+      [
+        "ugz",
+        357638,
+        45
+      ],
+      [
+        "ewz",
+        121841,
+        22
+      ],
+      [
+        "bev",
+        98003,
+        129
+      ],
+      [
+        "prd",
+        60222,
+        39
+      ],
+      [
+        "bau",
+        54061,
+        133
+      ],
+      [
+        "bfs",
+        46488,
+        44
+      ],
+      [
+        "erz",
+        38098,
+        40
+      ],
+      [
+        "ted",
+        36141,
+        5
+      ],
+      [
+        "politik",
+        34101,
+        36
+      ],
+      [
+        "sd",
+        24748,
+        32
+      ],
+      [
+        "hystreet",
+        18039,
+        27
+      ],
+      [
+        "geo",
+        15372,
+        43
+      ],
+      [
+        "fd",
+        12088,
+        13
+      ],
+      [
+        "mrz",
+        11194,
+        4
+      ],
+      [
+        "dib",
+        6118,
+        3
+      ]
+    ],
+    "clients_top": [
+      [
+        "OGDLinkVerifier/1.0 (+https://dashboard.opendata.swiss/)",
+        290931,
+        406,
+        245
+      ],
+      [
+        "Vert.x-WebClient/4.5.12",
+        194387,
+        390,
+        86
+      ],
+      [
+        "Wget/1.21.4",
+        158378,
+        6,
+        365
+      ],
+      [
+        "-",
+        156157,
+        389,
+        188
+      ],
+      [
+        "Vert.x-WebClient/5.0.4",
+        155828,
+        392,
+        46
+      ],
+      [
+        "python-requests/2.32.3",
+        154527,
+        430,
+        365
+      ],
+      [
+        "Vert.x-WebClient/4.5.14",
+        132683,
+        363,
+        59
+      ],
+      [
+        "Blackbox Exporter/0.23.0",
+        102693,
+        1,
+        358
+      ],
+      [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)",
+        65128,
+        423,
+        241
+      ],
+      [
+        "python-requests/2.32.5",
+        59436,
+        58,
+        89
+      ],
+      [
+        "Microsoft.Data.Mashup (https://go.microsoft.com/fwlink/?LinkID=304225)",
+        50766,
+        57,
+        360
+      ],
+      [
+        "Python-urllib/3.9",
+        42810,
+        18,
+        213
+      ],
+      [
+        "Python-urllib/3.11",
+        36822,
+        414,
+        271
+      ],
+      [
+        "python-requests/2.32.4",
+        32889,
+        360,
+        85
+      ],
+      [
+        "curl/8.5.0",
+        31843,
+        17,
+        365
+      ]
+    ]
+  },
+  "2026": {
+    "label": "2026",
+    "zeitraum": "1. Januar bis 2. Dezember 2026",
+    "tage": 336,
+    "abrufe": 2865532,
+    "pfade": 8271,
+    "datensaetze": 1936,
+    "clients": 25980,
+    "monate": [
+      [234264, 762, 1799],
+      [167531, 526, 1483],
+      [225079, 745, 2356],
+      [451052, 1022, 1547],
+      [278437, 843, 1685],
+      [169565, 801, 3114],
+      [157144, 629, 2533],
+      [265871, 642, 2583],
+      [317191, 751, 3483],
+      [275093, 959, 3853],
+      [305304, 853, 6604],
+      [19001, 488, 802]
+    ],
+    "monatslabel": [
+      "Jan",
+      "Feb",
+      "Mär",
+      "Apr",
+      "Mai",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Okt",
+      "Nov",
+      "Dez"
+    ],
+    "konzentration": [
+      [1, 182214],
+      [10, 604986],
+      [25, 812871],
+      [50, 1002513],
+      [100, 1200885],
+      [250, 1532319],
+      [500, 1942670],
+      [8271, 2865532]
+    ],
+    "dateien": [
+      [
+        "sid_wapo_wetterstationen",
+        "messwerte_tiefenbrunnen_seit2007-heute.parquet",
+        182214,
+        [9432, 8511, 9374, 126891, 25746, 372, 419, 472, 495, 173, 280, 49]
+      ],
+      [
+        "ssd_spo_badi_aktuell",
+        "crowd-monitor.csv",
+        81386,
+        [0, 0, 0, 0, 0, 0, 1240, 10397, 19316, 20238, 27574, 2621]
+      ],
+      [
+        "sid_wapo_wetterstationen",
+        "messwerte_tiefenbrunnen_seit2007-heute.csv",
+        59594,
+        [5283, 3729, 3826, 3050, 4313, 5757, 4649, 5501, 5854, 6984, 9940, 708]
+      ],
+      [
+        "ugz_luftschadstoffmessung_stundenwerte",
+        "ugz_ogd_air_h1_2026.csv",
+        59231,
+        [2381, 2165, 2819, 3270, 3480, 4224, 3418, 3563, 4522, 9731, 18353, 1305]
+      ],
+      [
+        "sid_wapo_wetterstationen",
+        "messwerte_mythenquai_seit2007-heute.csv",
+        56904,
+        [5178, 3721, 3820, 3026, 3299, 3961, 4026, 5668, 5873, 6419, 11141, 772]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2026.csv",
+        48253,
+        [5203, 401, 422, 4436, 3866, 4028, 2042, 4439, 5007, 2913, 15291, 205]
+      ],
+      [
+        "ugz_luftschadstoffmessung_stundenwerte",
+        "ugz_ogd_air_h1_now.csv",
+        34603,
+        [0, 0, 0, 2027, 2959, 3137, 5954, 5951, 5760, 5756, 2871, 188]
+      ],
+      [
+        "vbz_frequenzen_hardbruecke",
+        "frequenzen_hardbruecke_2026.csv",
+        33200,
+        [4614, 1821, 2008, 2890, 3671, 3178, 1944, 1952, 3464, 2223, 5141, 294]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2026.csv",
+        27800,
+        [1080, 1125, 1594, 1340, 803, 2742, 3322, 3589, 3059, 2821, 5996, 329]
+      ],
+      [
+        "hystreet_fussgaengerfrequenzen",
+        "hystreet_fussgaengerfrequenzen_seit2021.csv",
+        21801,
+        [938, 864, 962, 1254, 1004, 1190, 1363, 1646, 1259, 1237, 9428, 656]
+      ],
+      [
+        "ugz_luftschadstoffmessung_stundenwerte",
+        "uzg_ogd_metadaten.json",
+        18761,
+        [928, 821, 1340, 2391, 1831, 2079, 1727, 1729, 1616, 1837, 2315, 147]
+      ],
+      [
+        "sid_stapo_hundebestand_od1001",
+        "KUL100OD1001.csv",
+        17875,
+        [2343, 182, 2832, 2990, 2548, 107, 116, 407, 4944, 491, 858, 57]
+      ],
+      [
+        "ugz_luftschadstoffmessung_stundenwerte",
+        "ugz_ogd_air_h1_2025.csv",
+        16744,
+        [1652, 1457, 1654, 1644, 2047, 2629, 1494, 1172, 875, 946, 852, 322]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2025.csv",
+        14740,
+        [2141, 218, 286, 1532, 1420, 1559, 694, 1536, 2240, 1089, 2013, 12]
+      ],
+      [
+        "ugz_stadtklima_zuerich_messorte_messnetz_meteoblue",
+        "ugz_stadtklima_zuerich_messorte_messnetz_meteoblue.csv",
+        14575,
+        [993, 882, 966, 900, 4277, 956, 1065, 1133, 1156, 1113, 1068, 66]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2024.csv",
+        13304,
+        [1944, 287, 230, 1534, 1425, 1528, 707, 1457, 1751, 983, 1446, 12]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "uzg_ogd_metadaten.json",
+        13189,
+        [865, 872, 954, 1548, 3100, 854, 927, 991, 981, 1033, 1008, 56]
+      ],
+      [
+        "vbz_fahrplandaten_gtfs",
+        "2026_google_transit.zip",
+        13106,
+        [491, 535, 798, 868, 859, 729, 985, 744, 1010, 1241, 4489, 357]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2023.csv",
+        13066,
+        [1903, 201, 240, 1525, 1373, 1522, 699, 1458, 1733, 933, 1470, 9]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2021.csv",
+        12898,
+        [1912, 200, 231, 1526, 1394, 1525, 680, 1462, 1733, 912, 1318, 5]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2022.csv",
+        12883,
+        [1900, 188, 224, 1516, 1381, 1576, 672, 1448, 1731, 911, 1327, 9]
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        "sid_dav_verkehrszaehlung_miv_OD2031_2020.csv",
+        12823,
+        [1912, 196, 226, 1518, 1375, 1524, 673, 1454, 1727, 896, 1318, 4]
+      ],
+      [
+        "ssd_schulferien",
+        "schulferien.csv",
+        11776,
+        [524, 542, 740, 643, 500, 337, 574, 1444, 843, 2164, 3265, 200]
+      ],
+      [
+        "ted_taz_verkehrszaehlungen_werte_fussgaenger_velo",
+        "2026_verkehrszaehlungen_werte_fussgaenger_velo.csv",
+        11138,
+        [374, 454, 658, 819, 1034, 2174, 1615, 1261, 647, 947, 1064, 91]
+      ],
+      [
+        "ugz_stadtklima_zuerich_temperaturmessungen_messnetz_meteoblue",
+        "ugz_stadtklima_zuerich_temperaturmessungen_messnetz_meteoblue_2025.csv",
+        11007,
+        [1273, 989, 1091, 1027, 1159, 967, 1286, 1095, 1086, 806, 223, 5]
+      ],
+      [
+        "ugz_luftschadstoffmessung_stundenwerte",
+        "ugz_ogd_air_h1_2024.csv",
+        10132,
+        [919, 801, 896, 914, 986, 1188, 823, 898, 895, 903, 849, 60]
+      ],
+      [
+        "ewz_stromabgabe_netzebenen_stadt_zuerich",
+        "ewz_stromabgabe_netzebenen_stadt_zuerich.csv",
+        9855,
+        [735, 648, 991, 1258, 660, 1140, 409, 782, 1361, 740, 1094, 37]
+      ],
+      [
+        "bev_hh_haushaltsgroesse_quartier_seit2013_od3806",
+        "BEV380OD3806.csv",
+        9455,
+        [222, 161, 3740, 2002, 214, 179, 287, 1075, 591, 460, 466, 58]
+      ],
+      [
+        "ssd_spo_badi_besuch",
+        "badi_besuch.csv",
+        9289,
+        [0, 0, 0, 0, 0, 0, 153, 915, 2278, 2860, 2882, 201]
+      ],
+      [
+        "bfs_bev_bildungsstand_statquartier_od1012",
+        "BIL101OD1012.csv",
+        8901,
+        [193, 153, 1053, 2525, 224, 172, 893, 2518, 822, 194, 146, 8]
+      ],
+      [
+        "hystreet_fussgaengerfrequenzen",
+        "hystreet_locations.json",
+        8792,
+        [223, 174, 171, 851, 215, 80, 108, 207, 324, 283, 5776, 380]
+      ],
+      [
+        "bev_bestand_jahr_quartier_alter_herkunft_geschlecht_od3903",
+        "BEV390OD3903.csv",
+        8789,
+        [244, 248, 2091, 1254, 296, 253, 464, 1375, 912, 818, 746, 88]
+      ],
+      [
+        "politik_stimmbeteiligung-vor-urnengangen",
+        "stimmbeteiligung.csv",
+        8375,
+        [52, 126, 125, 120, 173, 134, 67, 132, 491, 484, 6312, 159]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2025.csv",
+        8049,
+        [1619, 1073, 1017, 1137, 1147, 781, 440, 188, 214, 231, 194, 8]
+      ],
+      [
+        "bau_whg_mpe_mietpreis_raum_zizahl_gn_jahr_od5161",
+        "BAU516OD5161.csv",
+        7985,
+        [409, 388, 388, 1147, 411, 244, 310, 468, 712, 941, 2439, 128]
+      ],
+      [
+        "ugz_stadtklima_zuerich_temperaturmessungen_messnetz_meteoblue",
+        "ugz_stadtklima_zuerich_temperaturmessungen_messnetz_meteoblue_2026.csv",
+        7224,
+        [0, 0, 0, 0, 223, 949, 1055, 1366, 1107, 1302, 1147, 75]
+      ],
+      [
+        "bau_best_whg_zizahl_wfl_bauperi_ea_quartier_jahr_od5831",
+        "BAU583OD5831.csv",
+        7102,
+        [203, 158, 2100, 1071, 192, 287, 335, 1062, 641, 399, 605, 49]
+      ],
+      [
+        "fd_median_einkommen_quartier_od1003",
+        "WIR100OD1003.csv",
+        7097,
+        [233, 148, 187, 229, 233, 109, 132, 1114, 904, 1913, 1190, 705]
+      ],
+      [
+        "bev_wegz_jahr_quartier_ag_zivilstand_od3522",
+        "BEV352OD3522.csv",
+        6832,
+        [194, 146, 1265, 1903, 197, 258, 285, 1043, 707, 361, 415, 58]
+      ],
+      [
+        "bev_bestand_jahr_quartier_nationalitaet_od3361",
+        "BEV336OD3361.csv",
+        6701,
+        [252, 167, 1152, 1101, 226, 175, 331, 1325, 843, 529, 546, 54]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2015.csv",
+        6688,
+        [515, 348, 700, 1129, 478, 903, 274, 382, 646, 406, 893, 14]
+      ],
+      [
+        "ewz_bruttolastgang_stadt_zuerich",
+        "2026_ewz_bruttolastgang.csv",
+        6619,
+        [231, 172, 162, 185, 195, 101, 148, 219, 268, 297, 4342, 299]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2021.csv",
+        6584,
+        [460, 291, 689, 1136, 486, 883, 252, 556, 603, 372, 842, 14]
+      ],
+      [
+        "bev_hh_haushaltsform_quartier_seit2013_od3805",
+        "BEV380OD3805.csv",
+        6539,
+        [185, 150, 1479, 1191, 187, 288, 350, 1200, 632, 377, 445, 55]
+      ],
+      [
+        "bev_monat_zuz_quartier_geschl_ag_herkunft_od3530",
+        "BEV353OD3530.csv",
+        6537,
+        [187, 172, 1323, 1609, 190, 139, 323, 1271, 568, 341, 375, 39]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2020.csv",
+        6470,
+        [461, 297, 693, 1139, 545, 898, 265, 363, 606, 347, 845, 11]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2016.csv",
+        6456,
+        [491, 322, 697, 1123, 476, 891, 248, 359, 632, 356, 849, 12]
+      ],
+      [
+        "sid_dav_strassenverkehrsunfallorte",
+        "RoadTrafficAccidentLocations.csv",
+        6417,
+        [217, 170, 186, 275, 647, 561, 1660, 169, 2024, 233, 266, 9]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2022.csv",
+        6394,
+        [466, 278, 683, 1123, 471, 887, 266, 384, 595, 393, 828, 20]
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        "ugz_ogd_meteo_h1_2017.csv",
+        6360,
+        [471, 312, 695, 1116, 460, 874, 247, 356, 626, 346, 841, 16]
+      ]
+    ],
+    "datensaetze_top": [
+      [
+        "sid_wapo_wetterstationen",
+        304186,
+        46
+      ],
+      [
+        "ugz_luftschadstoffmessung_stundenwerte",
+        206732,
+        132
+      ],
+      [
+        "sid_dav_verkehrszaehlung_miv_od2031",
+        156284,
+        163
+      ],
+      [
+        "ugz_meteodaten_stundenmittelwerte",
+        146171,
+        246
+      ],
+      [
+        "ssd_spo_badi_aktuell",
+        81399,
+        6
+      ],
+      [
+        "ugz_meteodaten_tagesmittelwerte",
+        80390,
+        200
+      ],
+      [
+        "ugz_luftschadstoffmessung_tageswerte",
+        74938,
+        103
+      ],
+      [
+        "ewz_leistungsdaten_zuerinet",
+        66625,
+        226
+      ],
+      [
+        "ted_taz_verkehrszaehlungen_werte_fussgaenger_velo",
+        63699,
+        73
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2016",
+        56153,
+        117
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2018",
+        54834,
+        116
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2022",
+        54132,
+        113
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2017",
+        52736,
+        117
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2019",
+        52316,
+        163
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2020",
+        51387,
+        117
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2021",
+        51039,
+        114
+      ],
+      [
+        "vbz_frequenzen_hardbruecke",
+        49067,
+        32
+      ],
+      [
+        "vbz_fahrgastzahlen_ogd",
+        34934,
+        59
+      ],
+      [
+        "ugz_stadtklima_zuerich_temperaturmessungen_messnetz_meteoblue",
+        34160,
+        37
+      ],
+      [
+        "hystreet_fussgaengerfrequenzen",
+        33869,
+        16
+      ],
+      [
+        "vbz_fahrplandaten_gtfs",
+        33701,
+        46
+      ],
+      [
+        "vbz_fahrzeiten_ogd_2023",
+        32208,
+        77
+      ],
+      [
+        "ugz_verkehrsdaten_stundenwerte_stampfenbachstrasse",
+        29859,
+        42
+      ],
+      [
+        "sid_stapo_hundebestand_od1001",
+        17909,
+        10
+      ],
+      [
+        "ewz_bruttolastgang_stadt_zuerich",
+        17887,
+        29
+      ],
+      [
+        "sid_dav_strassenverkehrsunfallorte",
+        17487,
+        52
+      ],
+      [
+        "pfarrbucher-der-stadt-zurich-tauf-und-ehebuch-grossmunster-1708-1762",
+        16478,
+        47
+      ],
+      [
+        "ugz_stadtklima_zuerich_messorte_messnetz_meteoblue",
+        14587,
+        3
+      ],
+      [
+        "ugz_verkehrsdaten_stundenwerte_rosengartenbruecke",
+        13890,
+        25
+      ],
+      [
+        "sozialarchiv-lvz",
+        13014,
+        41
+      ],
+      [
+        "ssd_schulferien",
+        11792,
+        9
+      ],
+      [
+        "bauhistorische-fotosammlung-von-uster-1893-1909-von-julius-gujer",
+        11524,
+        33
+      ],
+      [
+        "ssd_spo_badi_besuch",
+        10770,
+        12
+      ],
+      [
+        "historische-fotografien-des-forstbetriebes-sihlwald-1878-1962",
+        10684,
+        38
+      ],
+      [
+        "ewz_stromabgabe_netzebenen_stadt_zuerich",
+        9863,
+        2
+      ],
+      [
+        "bev_hh_haushaltsgroesse_quartier_seit2013_od3806",
+        9472,
+        6
+      ],
+      [
+        "prd_stez_bevoelkerungsbefragungen_seit2019_od4732",
+        9163,
+        14
+      ],
+      [
+        "prd_stez_bevoelkerungsbefragungen_seit1999_od4731",
+        9008,
+        14
+      ],
+      [
+        "bfs_bev_bildungsstand_statquartier_od1012",
+        8911,
+        3
+      ],
+      [
+        "bev_bestand_jahr_quartier_alter_herkunft_geschlecht_od3903",
+        8796,
+        4
+      ]
+    ],
+    "formate": [
+      [
+        "csv",
+        2367010,
+        2844
+      ],
+      [
+        "parquet",
+        237427,
+        45
+      ],
+      [
+        "zip",
+        100703,
+        184
+      ],
+      [
+        "json",
+        61645,
+        208
+      ],
+      [
+        "andere",
+        43492,
+        2087
+      ],
+      [
+        "pdf",
+        34643,
+        67
+      ],
+      [
+        "xlsx",
+        10428,
+        38
+      ],
+      [
+        "Geodaten",
+        5775,
+        134
+      ],
+      [
+        "xml",
+        3039,
+        14
+      ],
+      [
+        "geojson",
+        1193,
+        33
+      ],
+      [
+        "txt",
+        175,
+        14
+      ],
+      [
+        "Bilder",
+        2,
+        2
+      ]
+    ],
+    "namensraeume": [
+      [
+        "ugz",
+        606124,
+        67
+      ],
+      [
+        "sid",
+        550365,
+        123
+      ],
+      [
+        "vbz",
+        525143,
+        23
+      ],
+      [
+        "bev",
+        213598,
+        199
+      ],
+      [
+        "bau",
+        132655,
+        225
+      ],
+      [
+        "ewz",
+        109360,
+        24
+      ],
+      [
+        "ssd",
+        107244,
+        9
+      ],
+      [
+        "prd",
+        80076,
+        47
+      ],
+      [
+        "bfs",
+        77762,
+        58
+      ],
+      [
+        "politik",
+        68539,
+        50
+      ],
+      [
+        "ted",
+        66829,
+        9
+      ],
+      [
+        "sd",
+        37105,
+        53
+      ],
+      [
+        "hystreet",
+        33871,
+        2
+      ],
+      [
+        "entsorgungskalender",
+        31834,
+        14
+      ],
+      [
+        "fd",
+        29121,
+        33
+      ],
+      [
+        "mrz",
+        16756,
+        5
+      ],
+      [
+        "dib",
+        14641,
+        67
+      ]
+    ],
+    "clients_top": [
+      [
+        "Vert.x-WebClient/5.0.4",
+        441589,
+        403,
+        139
+      ],
+      [
+        "OGDLinkVerifier/1.0 (+https://dashboard.opendata.swiss/)",
+        349975,
+        424,
+        284
+      ],
+      [
+        "Vert.x-WebClient/5.1.1",
+        184362,
+        401,
+        46
+      ],
+      [
+        "Blackbox Exporter/0.23.0",
+        176871,
+        1,
+        125
+      ],
+      [
+        "Vert.x-WebClient/5.1.6",
+        153765,
+        396,
+        51
+      ],
+      [
+        "node",
+        69853,
+        197,
+        293
+      ],
+      [
+        "python-requests/2.34.2",
+        66039,
+        259,
+        199
+      ],
+      [
+        "Wget/1.21.4",
+        59785,
+        12,
+        316
+      ],
+      [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
+        50765,
+        378,
+        207
+      ],
+      [
+        "Python-urllib/3.10",
+        39315,
+        73,
+        245
+      ],
+      [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        38577,
+        379,
+        163
+      ],
+      [
+        "python-requests/2.32.5",
+        37481,
+        455,
+        336
+      ],
+      [
+        "besucherpuls/0.1 (+https://friedemann-schuetz.de)",
+        36668,
+        2,
+        128
+      ],
+      [
+        "Mozilla/5.0",
+        35962,
+        458,
+        241
+      ],
+      [
+        "Python-urllib/3.12",
+        32916,
+        251,
+        336
+      ]
+    ]
+  }
+}

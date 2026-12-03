@@ -1,0 +1,4 @@
+# Die Jahresdateien sind 250-350 MB gross und reiner Cache.
+# Sie werden beim naechsten Lauf des Notebooks neu geholt.
+*
+!.gitignore

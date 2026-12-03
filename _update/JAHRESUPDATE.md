@@ -1,10 +1,11 @@
 # Datenupdate – Stand und Ablauf
 
-Wie die Daten der drei Seiten nachgezogen werden, was dabei automatisch läuft und
+Wie die Daten der Seiten nachgezogen werden, was dabei automatisch läuft und
 was von Hand bleibt. Dieses Dokument wird **nicht publiziert** (siehe
 [Grundsatz](#grundsatz-output-und-werkzeug-getrennt)).
 
-Der Dateiname ist historisch: zwei Seiten zeigen Jahresdaten, Gebäudebrüter nicht.
+Der Dateiname ist historisch: nicht jede Seite hat einen Jahresrhythmus.
+Gebäudebrüter hat gar kein Datenjahr, und die Download-Zahlen wachsen täglich.
 
 ## Aktueller Stand
 
@@ -13,6 +14,7 @@ Der Dateiname ist historisch: zwei Seiten zeigen Jahresdaten, Gebäudebrüter ni
 | `mcp-personenwagen` | 2002–2026 | 2026-12-02 | 132'345 Personenwagen | 30. September |
 | `mcp-hunde` | 2014–2025 | 2026-12-01 | 10'091 Hunde | 31. Dezember |
 | `mcp-gebaeudebrueter` | kein Datenjahr | 2026-12-02 | 3'626 Nistplatzstandorte | fortgeschriebenes Inventar |
+| `ogd-topdownloads` | 2025–2026 | 2026-12-03 | 2'865'532 Abrufe 2026 | Tag der Abfrage |
 
 Bei `mcp-personenwagen` reichen zwei Diagramme nur bis **2025**: die
 Doppelachsen-Grafik und der Motorisierungsgrad, beide brauchen die
@@ -28,7 +30,8 @@ Abfragen statt nachlesen:
 & "$env:LOCALAPPDATA\anaconda3\python.exe" _update\stand.py
 ```
 
-Das liest die drei `meta.json` und gibt Zeitraum, Abfragedatum und Leitzahl aus.
+Das liest alle `meta.json` und gibt Zeitraum, Abfragedatum und Leitzahl aus.
+Gefunden wird jeder Ordner mit einer `index.html`, unabhängig vom Namenspräfix.
 Weicht die Ausgabe von der Tabelle oben ab, gilt die Ausgabe.
 
 ## Grundsatz: Output und Werkzeug getrennt
@@ -61,7 +64,7 @@ Jekyll-Einstellungen im Repo prüfen.
 
 ## Wie ein Update funktioniert
 
-Alle drei Seiten folgen demselben Muster. Jede Seite hat ein Notebook in
+Alle Seiten folgen demselben Muster. Jede Seite hat ein Notebook in
 `_update/`, das das Update **vollständig und eigenständig** erledigt: es braucht
 weder Claude noch ein weiteres Skript. Das Notebook fasst `index.html` nie an –
 es schreibt ausschliesslich `data/*.json`.
@@ -71,6 +74,7 @@ es schreibt ausschliesslich `data/*.json`.
 | `mcp-hunde` | `_update/hunde_update.ipynb` | 6 Dateien |
 | `mcp-personenwagen` | `_update/personenwagen_update.ipynb` | 8 Dateien |
 | `mcp-gebaeudebrueter` | `_update/gebaeudebrueter_update.ipynb` | 6 Dateien |
+| `ogd-topdownloads` | `_update/ogd_topdownloads_update.ipynb` | 4 Dateien |
 
 ### Was das Notebook macht
 
@@ -102,6 +106,7 @@ und Aggregate selbst. Ein `pandas`-Überblick zeigt danach, was angekommen ist.
 | `mcp-hunde` | 21 | 5 |
 | `mcp-personenwagen` | 25 | 8 |
 | `mcp-gebaeudebrueter` | 16 | 5 |
+| `ogd-topdownloads` | 24 | 4 |
 
 Geprüft wird in allen drei Notebooks dasselbe Raster: lückenlose Jahresreihen,
 gleiche Länge aller Reihen eines Diagramms, Teilsummen gegen die Gesamtsumme,
@@ -152,7 +157,7 @@ KPI-Kacheln, die Methodik abgeleiteter Werte und die Quellenangaben mit
    git commit -m "data(<seite>): Jahresupdate <jahr>"
    ```
 
-## Die drei Seiten im Einzelnen
+## Die Seiten im Einzelnen
 
 ### `mcp-personenwagen`
 
@@ -236,6 +241,35 @@ Besonderheiten:
   genau einer Hauptart entspricht, als diese Art; jede Kombination fällt unter
   «Übrige».
 
+### `ogd-topdownloads`
+
+Eine Quelle, aber nicht über die Datastore-API: die publizierten Jahresdateien
+`ogd_katalog_downloads_<Jahr>.csv` des Datensatzes
+`prd_ssz_ogd_katalog_downloads`. Schreibt `meta`, `jahre`, `fenster`,
+`vergleich`.
+
+Besonderheiten:
+
+- **Kein Datenjahr im Code.** Das Notebook sucht alle Jahresdateien ab
+  `ERSTES_JAHR` bis heute; jede gefundene wird ein Jahreschip auf der Seite. Ein
+  neues Jahr erscheint von selbst, ohne Codeänderung.
+- **Zwei Ansichten je Jahr.** Die Jahresdatei des laufenden Jahres endet am Tag
+  ihrer Erzeugung. Ein Vergleich der Jahresansichten würde elf Monate gegen
+  zwölf stellen. Das Notebook rechnet deshalb zusätzlich das längste Zeitfenster,
+  das **alle** Jahre abdecken (`fenster.json`); nur darauf beruht die
+  Vergleichsansicht. Das Fenster verschiebt sich mit jedem Lauf selbst.
+- **Der Datastore wird nicht benutzt.** Dieselben Daten liegen auch als
+  Datastore-Tabelle vor, hinkten am 2026-12-03 aber zwei Wochen nach
+  (18. November gegenüber 2. Dezember in der Jahresdatei).
+- **Die Rohdaten gehören nicht ins Repo.** 250–350 MB je Jahr, im Cache
+  `ogd-topdownloads/_update/cache/` mit eigener `.gitignore`. Der Ordner kann
+  jederzeit gelöscht werden. `OGD_DOWNLOADS_NUR_CACHE=1` lässt den Lauf ohne Netz
+  durchlaufen — nützlich, wenn nur Text oder Gestaltung geändert wird.
+- **Die Kennzahl ist eine Abholfrequenz, keine Beliebtheit.** `hit_count` zählt
+  HTTP-Requests je Tag, Ressource und User-Agent. «Verschiedene Clients» ist nach
+  oben verzerrt, weil Bots ihre Versionsnummer variieren: 2026 das Vierfache von
+  2025 bei nur der Hälfte mehr Abrufen.
+
 ## Reihenfolge einer Runde
 
 Daten erscheinen nicht alle gleichzeitig. Sinnvolle Reihenfolge, sobald
@@ -248,6 +282,9 @@ Statistik Stadt Zürich das neue Jahr publiziert hat:
 2. **`mcp-hunde`** – Stichtag 31. Dezember, erscheint im Frühjahr.
 3. **`mcp-gebaeudebrueter`** – jederzeit, wenn sich das Inventar geändert hat.
    Der Lauf sagt selbst, ob sich die Standortzahl bewegt hat.
+4. **`ogd-topdownloads`** – jederzeit; das laufende Jahr wächst täglich. Sinnvoll
+   ist ein Lauf im Januar, sobald das Vorjahr abgeschlossen ist: dann steht das
+   Vergleichsfenster auf einem ganzen Jahr.
 
 ## Abschluss der Runde
 
@@ -274,6 +311,10 @@ die Geschichte des Datenbestands.
 - **Rückwirkende Revisionen.** Die Quelle kann auch alte Jahre ändern. Wenn das
   Diff Werte weit zurück anfasst, ist das kein Fehler des Notebooks – aber im
   Changelog festzuhalten. Beide Jahresdaten-Seiten waren davon betroffen.
+- **Nicht jede Quelle liegt im Datastore richtig.** Bei
+  `prd_ssz_ogd_katalog_downloads` hinkt die Datastore-Tabelle den publizierten
+  Jahresdateien nach. Wo es beides gibt, lohnt der Vergleich des letzten
+  abgedeckten Tags, bevor man sich für einen Bezugsweg entscheidet.
 - **`metadata_modified` ist kein Signal für neue Daten.** Am 2026-12-02 stand das
   Feld bei allen fünf Personenwagen-Quellen auf dem aktuellen Tag, während kein
   einzelner Wert sich geändert hatte. Ob neue Daten da sind, sagt nur der

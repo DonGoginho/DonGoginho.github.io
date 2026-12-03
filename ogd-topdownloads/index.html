@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downloads im Open-Data-Katalog der Stadt Zürich</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .site-nav {
+      background: #070250;
+      padding: 0.5rem 1.5rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .site-nav a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-family: 'Inter', sans-serif;
+      transition: color 0.2s;
+    }
+    .site-nav a:hover { color: #fff; }
+    .site-nav a.active { color: #fff; font-weight: 500; }
+
+    /* Schriftmaßstab nach der Vorlage ogd_top_downloads.html: 15px Grundschrift,
+       12.5px fuer Labels und Tabellen. Dadurch passen die Kacheln in eine Reihe
+       und die Seite traegt mehr Zahlen pro Bildschirm. Schriftfamilie bleibt
+       Inter wie auf den uebrigen Seiten. */
+    body {
+      font-family: 'Inter', Helvetica, Arial, sans-serif;
+      background: #f4f4f4;
+      color: #000;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0F05A0 0%, #070250 100%);
+      color: white;
+      padding: 2.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 20%, rgba(136,207,255,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .header-text {
+      text-align: center;
+      position: relative;
+      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.8;
+      font-weight: 400;
+    }
+
+    .header-logo a {
+      display: block;
+    }
+
+    .header-logo img {
+      height: 84px;
+      width: auto;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
+      cursor: pointer;
+      animation: fadeIn 0.8s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .header-logo img:hover {
+      transform: rotateY(360deg) scale(1.08);
+      filter: drop-shadow(0 4px 16px rgba(255,215,54,0.5));
+    }
+
+    main {
+      max-width: 888px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .chart-card {
+      background: white;
+      border-radius: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.25rem;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .chart-card:hover {
+      box-shadow: 0 4px 20px rgba(15,5,160,0.08);
+      transform: translateY(-2px);
+    }
+
+    .chart-card h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0F05A0;
+      margin-bottom: 0.15rem;
+    }
+
+    .chart-card .subtitle {
+      font-size: 0.82rem;
+      color: #646464;
+      margin-bottom: 1rem;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      max-height: 480px;
+    }
+
+    /* Liegende Balken: die Hoehe setzt zeichneBalken() aus der Zeilenzahl. */
+    .chart-wrap.rows-wrap { max-height: none; }
+
+    /* Eine Reihe, gleich breite Kacheln, unabhaengig von ihrer Zahl: flex mit
+       nowrap und flex-basis 0. Das vorige Raster (auto-fit, minmax(180px))
+       brach die fuenfte Kachel in eine zweite Zeile um. */
+    .kpi-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi {
+      flex: 1 1 0;
+      min-width: 0;
+      background: white;
+      border-radius: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      padding: 0.8rem 0.9rem;
+      text-align: center;
+      border-top: 3px solid #0F05A0;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .kpi:hover {
+      box-shadow: 0 4px 20px rgba(15,5,160,0.1);
+      transform: translateY(-2px);
+    }
+
+    .kpi .value {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #0F05A0;
+      line-height: 1.2;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi .value.text-value {
+      font-size: 1.05rem;
+    }
+
+    .kpi .label {
+      font-size: 0.78rem;
+      color: #646464;
+      margin-top: 0.2rem;
+      line-height: 1.35;
+    }
+
+    .kpi .hint {
+      font-size: 0.72rem;
+      color: #7c7c7c;
+      margin-top: 0.3rem;
+      line-height: 1.35;
+      /* In einer Kachel steht als Hinweis auch ein Dateiname wie
+         messwerte_tiefenbrunnen_seit2007-heute.parquet. Der bricht sonst nicht
+         und laeuft aus der Kachel heraus. */
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.78rem;
+      color: #646464;
+      border-top: 1px solid #dedede;
+      background: white;
+    }
+
+    footer a { color: #0F05A0; text-decoration: underline; transition: color 0.2s; }
+    footer a:hover { color: #0353DC; }
+
+    .chart-source {
+      font-size: 0.72rem;
+      color: #646464;
+      margin-top: 1rem;
+      line-height: 1.5;
+    }
+
+    .chart-source a { color: #0F05A0; text-decoration: underline; }
+    .chart-source a:hover { color: #0353DC; }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-row .lbl {
+      font-size: 0.75rem;
+      color: #646464;
+      margin-right: 0.25rem;
+    }
+
+    .filter-row .lbl:not(:first-child) { margin-left: 0.75rem; }
+
+    .filter-btn {
+      padding: 0.28rem 0.75rem;
+      border: 1px solid #dedede;
+      border-radius: 6px;
+      background: white;
+      color: #545454;
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .filter-btn:hover { border-color: #0F05A0; color: #0F05A0; background: #eff5ff; }
+    .filter-btn.active { background: #0F05A0; color: white; border-color: #0F05A0; box-shadow: 0 2px 8px rgba(15,5,160,0.25); }
+
+    .search-input {
+      flex: 1 1 200px;
+      min-width: 160px;
+      padding: 0.28rem 0.65rem;
+      border: 1px solid #dedede;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: #000;
+      background: white;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #0a8df6;
+      box-shadow: 0 0 0 3px rgba(10,141,246,0.15);
+    }
+
+    .chapter-nav {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .chapter-nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      list-style: none;
+      max-width: 888px;
+      margin: 0 auto;
+      padding: 0.6rem 1.5rem;
+    }
+
+    .chapter-nav a {
+      display: block;
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      color: #545454;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .chapter-nav a:hover { background: #eff5ff; color: #0F05A0; }
+
+    .chapter-nav a.active {
+      color: #0F05A0;
+      background: #eff5ff;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #0F05A0;
+      margin-bottom: 0.75rem;
+      padding-top: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .intro-text {
+      font-size: 0.9rem;
+      color: #545454;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+      max-width: 78ch;
+    }
+
+    .intro-text:last-child { margin-bottom: 0; }
+    .intro-text a { color: #0F05A0; text-decoration: underline; }
+    .intro-text a:hover { color: #0353DC; }
+
+    /* Die Jahresauswahl gilt fuer die ganze Seite und steht deshalb vor allem
+       anderen, mit dem gewaehlten Zeitraum daneben. */
+    .view-bar { padding: 1.25rem 1.5rem; }
+    .view-bar .filter-row { margin-bottom: 0; }
+    .view-bar .period {
+      font-size: 0.85rem;
+      color: #646464;
+      margin-left: auto;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-card table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .table-card th {
+      text-align: left;
+      padding: 0.45rem 0.6rem;
+      border-bottom: 2px solid #e0e0e0;
+      white-space: nowrap;
+      color: #545454;
+      font-weight: 600;
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .table-card th.sortable { cursor: pointer; user-select: none; }
+    .table-card th.sortable:hover { color: #0F05A0; }
+    .table-card th .sort-arrow { font-size: 0.7rem; margin-left: 0.3rem; opacity: 0.4; }
+    .table-card th.sorted { color: #0F05A0; }
+    .table-card th.sorted .sort-arrow { opacity: 1; }
+
+    .table-card td {
+      padding: 0.35rem 0.6rem;
+      border-bottom: 1px solid #f0f0f0;
+      vertical-align: middle;
+    }
+
+    .table-card tr { transition: background 0.15s; }
+    .table-card tbody tr:hover td { background: #eff5ff; }
+
+    .table-card td.num, .table-card th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .table-card td.dim { color: #646464; }
+    .table-card td.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .tablewrap {
+      max-height: 620px;
+      overflow: auto;
+      border: 1px solid #ededed;
+      border-radius: 4px;
+    }
+
+    .tablewrap table { font-size: 0.8rem; }
+
+    .rk-name { display: block; font-weight: 500; overflow-wrap: anywhere; }
+    .rk-ds {
+      display: block;
+      font-size: 0.72rem;
+      color: #7c7c7c;
+      overflow-wrap: anywhere;
+    }
+
+    .bar-cell { width: 92px; min-width: 92px; }
+
+    .track {
+      height: 7px;
+      background: #eff5ff;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      background: #0F05A0;
+      border-radius: 4px;
+    }
+
+    .spark { display: block; }
+
+    .tag-neu {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.05rem 0.4rem;
+      border-radius: 4px;
+      background: #eff5ff;
+      color: #0F05A0;
+    }
+
+    .count {
+      font-size: 0.78rem;
+      color: #646464;
+      margin-bottom: 0.5rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty {
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      color: #646464;
+    }
+
+    details {
+      margin-top: 1.25rem;
+      border-top: 1px solid #ededed;
+      padding-top: 0.75rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #0F05A0;
+    }
+
+    summary:hover { color: #0353DC; }
+    details .tablewrap { margin-top: 0.75rem; max-height: 420px; }
+
+    .note {
+      font-size: 0.78rem;
+      color: #646464;
+      line-height: 1.6;
+      margin-bottom: 0.8rem;
+      max-width: 85ch;
+    }
+
+    .method dl { display: grid; grid-template-columns: 190px 1fr; gap: 0.5rem 1.4rem; }
+    .method dt { font-weight: 700; color: #0F05A0; font-size: 0.85rem; }
+    .method dd { font-size: 0.85rem; color: #545454; line-height: 1.6; }
+    .method dd code, .intro-text code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      background: #f4f4f4;
+      padding: 0.05rem 0.3rem;
+      border-radius: 3px;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .charts-grid .chart-card { margin-bottom: 0; }
+
+    @media (max-width: 760px) {
+      .kpi-row { flex-wrap: wrap; }
+      .kpi { flex-basis: calc(50% - 0.3rem); }
+      .charts-grid { grid-template-columns: 1fr; }
+      .method dl { grid-template-columns: 1fr; gap: 0.1rem 0; }
+      .method dd { margin-bottom: 0.9rem; }
+      .view-bar .period { margin-left: 0; text-align: left; flex-basis: 100%; }
+      header { flex-direction: column; padding: 2rem 1.25rem; }
+      .chart-card { padding: 1.1rem; }
+    }
+
+    @media (max-width: 430px) {
+      .kpi { flex-basis: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001s !important;
+        transition-duration: 0.001s !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body id="top">
+
+<nav class="site-nav">
+  <a href="../index.html">Übersicht</a>
+  <a href="../mcp-personenwagen/index.html">Personenwagen</a>
+  <a href="../mcp-hunde/index.html">Hunde</a>
+  <a href="../mcp-gebaeudebrueter/index.html">Gebäudebrüter</a>
+  <a class="active" href="../ogd-topdownloads/index.html">Downloads</a>
+</nav>
+
+<header>
+  <div class="header-text">
+    <h1>Downloads im Open-Data-Katalog der Stadt Zürich</h1>
+    <p>Nachfrage, Konzentration und Herkunft der Abrufe im Zeitverlauf</p>
+  </div>
+  <div class="header-logo">
+    <a href="https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/open-government-data/anwendungen/anwendungen-2026/ckan-mcp-server.html" target="_blank" rel="noopener">
+      <img src="../assets/2026_logo_mcp_server_alex.png" alt="MCP-Server Logo">
+    </a>
+  </div>
+</header>
+
+<nav class="chapter-nav">
+  <ul>
+    <li><a href="#uebersicht">Hintergrund</a></li>
+    <li><a href="#kennzahlen">Kennzahlen</a></li>
+    <li><a href="#rangliste">Rangliste</a></li>
+    <li><a href="#konzentration">Konzentration</a></li>
+    <li><a href="#verlauf">Verlauf</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#methodik">Methodik</a></li>
+  </ul>
+</nav>
+
+<main>
+  <h2 class="section-title" id="uebersicht">Worum geht es bei diesem Datensatz?</h2>
+
+  <div class="chart-card">
+    <p class="intro-text">
+      Jeder Abruf einer Datei auf <a href="https://data.stadt-zuerich.ch" target="_blank" rel="noopener">data.stadt-zuerich.ch</a>
+      hinterlässt eine Zeile im Webserver-Log. Statistik Stadt Zürich aggregiert diese Zeilen täglich
+      und publiziert sie selbst als offenen Datensatz:
+      <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_ogd_katalog_downloads" target="_blank" rel="noopener">prd_ssz_ogd_katalog_downloads</a>
+      sagt, <strong>welche Daten tatsächlich geholt werden</strong> – je Tag, Datei und Client.
+    </p>
+    <p class="intro-text">
+      Diese Seite wertet die Jahresdateien dieses Datensatzes aus: die Rangliste der stärksten Dateien
+      und Datensätze, die Konzentration der Nachfrage auf wenige Pfade, den Verlauf über das Jahr,
+      die Verteilung über Formate und Namensräume sowie die stärksten Clients. Umschaltbar zwischen
+      den einzelnen Jahren und einem Vergleich auf gleich langem Zeitraum.
+    </p>
+    <p class="intro-text">
+      <strong>Die Zahl ist eine Abholfrequenz, keine Beliebtheit.</strong> Gezählt werden HTTP-Requests,
+      nicht Personen: ein Dienst, der eine Messreihe stündlich nachlädt, erzeugt 24 Abrufe pro Tag.
+      Was die Kennzahlen aussagen und was nicht, steht unter <a href="#methodik">Methodik</a>.
+    </p>
+  </div>
+
+  <h2 class="section-title" id="kennzahlen">Kennzahlen</h2>
+
+  <div class="chart-card view-bar">
+    <div class="filter-row">
+      <span class="lbl">Jahr</span>
+      <span id="jahrFilter" style="display:contents"></span>
+      <span class="period" id="zeitraumLabel"></span>
+    </div>
+  </div>
+
+  <div class="kpi-row" id="kpiRow"></div>
+
+  <h2 class="section-title" id="rangliste">Rangliste</h2>
+
+  <div class="chart-card table-card">
+    <h2>Die am häufigsten geholten Dateien</h2>
+    <p class="subtitle">Umschaltbar zwischen einzelnen Dateien und ganzen Datensätzen. Das Suchfeld
+      filtert nach Datei- und Datensatznamen, die Spaltenköpfe sortieren.</p>
+    <div class="filter-row">
+      <span class="lbl">Ebene</span>
+      <button class="filter-btn active" type="button" data-ebene="dateien">Dateien</button>
+      <button class="filter-btn" type="button" data-ebene="datensaetze">Datensätze</button>
+      <span class="lbl">Zeilen</span>
+      <button class="filter-btn" type="button" data-anzahl="10">10</button>
+      <button class="filter-btn active" type="button" data-anzahl="25">25</button>
+      <button class="filter-btn" type="button" data-anzahl="0">alle</button>
+      <input type="search" class="search-input" id="suche"
+             placeholder="suchen, z. B. wetter oder ugz" aria-label="Rangliste durchsuchen">
+    </div>
+    <p class="count" id="rkCount"></p>
+    <div class="tablewrap" id="rkWrap"></div>
+    <p class="note" id="rkNote" style="margin:1rem 0 0"></p>
+    <p class="chart-source">
+      Quelle: <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_ogd_katalog_downloads" target="_blank" rel="noopener">Download-Zahlen des Open-Data-Katalogs</a>
+      – Statistik Stadt Zürich, Präsidialdepartement, CC0
+    </p>
+  </div>
+
+  <h2 class="section-title" id="konzentration">Wie stark sich die Nachfrage konzentriert</h2>
+
+  <div class="chart-card">
+    <h2>Konzentrationskurve</h2>
+    <p class="subtitle" id="konzSub"></p>
+    <p class="note">Die x-Achse ist logarithmisch – jeder Schritt nach rechts verzehnfacht die Anzahl
+      berücksichtigter Dateien. Je flacher die Kurve, desto breiter verteilt sich die Nachfrage.</p>
+    <div class="chart-wrap">
+      <canvas id="chartKonz"></canvas>
+    </div>
+    <details>
+      <summary>Tabelle anzeigen</summary>
+      <div class="tablewrap" id="tabKonz"></div>
+    </details>
+    <p class="chart-source">
+      Quelle: <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_ogd_katalog_downloads" target="_blank" rel="noopener">Download-Zahlen des Open-Data-Katalogs</a>
+      – Statistik Stadt Zürich, CC0
+    </p>
+  </div>
+
+  <h2 class="section-title" id="verlauf">Verlauf über das Jahr</h2>
+
+  <div class="chart-card">
+    <h2>Abrufe pro Monat, ganzer Katalog</h2>
+    <p class="subtitle" id="monatSub"></p>
+    <div class="chart-wrap">
+      <canvas id="chartMonate"></canvas>
+    </div>
+    <details>
+      <summary>Tabelle anzeigen</summary>
+      <div class="tablewrap" id="tabMonate"></div>
+    </details>
+    <p class="chart-source">
+      Quelle: <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_ogd_katalog_downloads" target="_blank" rel="noopener">Download-Zahlen des Open-Data-Katalogs</a>
+      – Statistik Stadt Zürich, CC0
+    </p>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h2>Abrufe nach Dateiformat</h2>
+      <p class="subtitle">Format aus der Dateiendung abgeleitet</p>
+      <div class="chart-wrap rows-wrap">
+        <canvas id="chartFormate"></canvas>
+      </div>
+      <details>
+        <summary>Tabelle anzeigen</summary>
+        <div class="tablewrap" id="tabFormate"></div>
+      </details>
+    </div>
+    <div class="chart-card">
+      <h2>Abrufe nach Namensraum</h2>
+      <p class="subtitle">Präfix des Datensatznamens bis zum ersten Unterstrich</p>
+      <div class="chart-wrap rows-wrap">
+        <canvas id="chartNamensraum"></canvas>
+      </div>
+      <details>
+        <summary>Tabelle anzeigen</summary>
+        <div class="tablewrap" id="tabNamensraum"></div>
+      </details>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="clients">Womit die Daten geholt werden</h2>
+
+  <div class="chart-card table-card">
+    <h2 id="clHead">Stärkste Clients</h2>
+    <p class="subtitle">Zwei Muster fallen auf: breite Abholer, die hunderte Datensätze anfassen,
+      und Spezialisten, die an vielen Tagen immer dieselbe Handvoll Dateien holen.</p>
+    <p class="note" id="clNote"></p>
+    <div id="clBody"></div>
+    <p class="chart-source">
+      Quelle: <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_ogd_katalog_downloads" target="_blank" rel="noopener">Download-Zahlen des Open-Data-Katalogs</a>
+      – Statistik Stadt Zürich, CC0
+    </p>
+  </div>
+
+  <h2 class="section-title" id="methodik">Datenquelle und Methodik</h2>
+
+  <div class="chart-card method">
+    <dl id="methodikListe"></dl>
+  </div>
+
+</main>
+
+<div style="text-align: center; padding: 2rem 1rem;"><a href="#top" style="color: #0F05A0; text-decoration: none; font-size: 0.875rem; font-weight: 500; padding: 0.5rem 1.25rem; border: 1px solid #dedede; border-radius: 6px; transition: all 0.2s; display: inline-block;" onmouseover="this.style.borderColor='#0F05A0';this.style.background='#eff5ff'" onmouseout="this.style.borderColor='#dedede';this.style.background='transparent'">↑ Nach oben</a></div>
+
+<footer>
+  Datenquelle: <a href="https://data.stadt-zuerich.ch/dataset/prd_ssz_ogd_katalog_downloads" target="_blank" rel="noopener">Download-Zahlen des Open-Data-Katalogs</a>
+  &middot; Statistik Stadt Zürich, Präsidialdepartement &middot; Lizenz: CC0
+  <br>
+  Erstellt mit dem <a href="https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/open-government-data/anwendungen/anwendungen-2026/ckan-mcp-server.html" target="_blank" rel="noopener">Zürich-Opendata-MCP</a>
+  und <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>
+  &middot; Farben nach <a href="https://github.com/StatistikStadtZuerich/zuericolors" target="_blank" rel="noopener">zuericolors</a>
+  <br>
+  <span id="datenstand"></span>
+</footer>
+
+<script>
+// --- Farben: zuericolors ----------------------------------------------------
+// Die Serienfarbe haengt am Jahr, nicht am Rang: kommt ein Jahr dazu, behalten
+// alle bisherigen ihre Farbe. Bis sechs Jahre qual6, darueber qual12.
+const QUAL6 = ['#3431DE','#DB247D','#1F9E31','#FBB900','#23C3F1','#FF720C'];
+const QUAL12 = ['#3431DE','#0A8DF6','#23C3F1','#7B4FB7','#DB247D','#FB737E',
+                '#007C78','#1F9E31','#99C32E','#9A5B01','#FF720C','#FBB900'];
+
+// --- Daten ------------------------------------------------------------------
+// Alles kommt aus data/*.json; das Notebook in _update/ erzeugt diese Dateien.
+// Die Seite rechnet nur noch Anteile und Veraenderungen aus fertigen Summen.
+let META, JAHRE, FENSTER, VERGLEICH;
+
+// --- Zustand ----------------------------------------------------------------
+let ansicht = null;          // Jahr als Zeichenkette, oder 'vergleich'
+let ebene = 'dateien';       // Rangliste: 'dateien' oder 'datensaetze'
+let zeilen = 25;             // 0 = alle
+let suche = '';
+let sortFeld = 'abrufe', sortRichtung = -1;
+let kpiAnimiert = false;
+const charts = {};
+
+const DATEIEN = ['meta', 'jahre', 'fenster', 'vergleich'];
+
+async function ladeDaten() {
+  const [meta, jahre, fenster, vergleich] = await Promise.all(
+    DATEIEN.map(n => fetch(`data/${n}.json`).then(r => {
+      if (!r.ok) throw new Error(`data/${n}.json: HTTP ${r.status}`);
+      return r.json();
+    }))
+  );
+  META = meta; JAHRE = jahre; FENSTER = fenster; VERGLEICH = vergleich;
+}
+
+async function loadData() {
+  try {
+    await ladeDaten();
+  } catch (err) {
+    console.error(err);
+    const hinweis = location.protocol === 'file:'
+      ? 'Die Seite wurde direkt aus dem Dateisystem geöffnet. Bitte über einen lokalen Webserver aufrufen (siehe README).'
+      : err.message;
+    document.getElementById('kpiRow').innerHTML =
+      '<div class="kpi"><div class="value text-value" style="font-size:1rem;color:#c62828">'
+      + 'Daten konnten nicht geladen werden</div>'
+      + `<div class="label">${hinweis}</div></div>`;
+    return;
+  }
+
+  ansicht = META.jahre[META.jahre.length - 1];
+  setzeTexte();
+  baueJahrFilter();
+  baueMethodik();
+  zeichneAlles();
+}
+
+// --- Helfer -----------------------------------------------------------------
+const VJ = () => META.vergleichsjahre;
+const NEUSTES = () => VJ()[VJ().length - 1];
+const VORJAHR = () => (VJ().length > 1 ? VJ()[VJ().length - 2] : null);
+const istVergleich = () => ansicht === 'vergleich';
+// Im Vergleich liefern die Kennzahlen das Fenster, sonst das ganze Jahr.
+const jetzt = () => (istVergleich() ? FENSTER[NEUSTES()] : JAHRE[ansicht]);
+
+function farbe(jahr) {
+  const palette = META.jahre.length > 6 ? QUAL12 : QUAL6;
+  const i = META.jahre.indexOf(jahr);
+  return palette[(i < 0 ? 0 : i) % palette.length];
+}
+
+function fmt(n) { return Math.round(n).toLocaleString('de-CH'); }
+
+function pct(a, b, stellen) {
+  if (!b) return '–';
+  const s = stellen === undefined ? 1 : stellen;
+  return (a / b * 100).toLocaleString('de-CH',
+    { minimumFractionDigits: s, maximumFractionDigits: s }) + ' %';
+}
+
+function delta(alt, neu) {
+  if (!alt) return neu ? 'neu' : '–';
+  const p = (neu - alt) / alt * 100;
+  return (p >= 0 ? '+' : '−') + fmt(Math.abs(p)) + ' %';
+}
+
+function esc(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function sparkline(werte) {
+  const b = 78, h = 20, max = Math.max(...werte) || 1;
+  const punkte = werte.map((v, i) => {
+    const x = werte.length < 2 ? b / 2 : i * (b - 6) / (werte.length - 1) + 3;
+    const y = h - 3 - (v / max) * (h - 7);
+    return `${x.toFixed(1)} ${y.toFixed(1)}`;
+  });
+  const letzter = punkte[punkte.length - 1].split(' ');
+  return `<svg class="spark" width="${b}" height="${h}" viewBox="0 0 ${b} ${h}" aria-hidden="true">`
+    + `<path d="M${punkte.join(' L')}" fill="none" stroke="#7c7c7c" stroke-width="1.5"`
+    + ' stroke-linejoin="round" stroke-linecap="round"></path>'
+    + `<circle cx="${letzter[0]}" cy="${letzter[1]}" r="2.5" fill="#0F05A0"></circle></svg>`;
+}
+
+function tabelle(ziel, kopf, reihen) {
+  const node = typeof ziel === 'string' ? document.getElementById(ziel) : ziel;
+  node.innerHTML = '<table><thead><tr>'
+    + kopf.map(k => `<th${k.num ? ' class="num"' : ''}>${esc(k.text)}</th>`).join('')
+    + '</tr></thead><tbody>'
+    + reihen.map(r => '<tr>' + r.map((z, i) =>
+        `<td${kopf[i].num ? ' class="num"' : ''}>${z}</td>`).join('') + '</tr>').join('')
+    + '</tbody></table>';
+}
+
+// --- Kopf und Jahresauswahl -------------------------------------------------
+function setzeTexte() {
+  const stand = new Date(META.stand).toLocaleDateString('de-CH');
+  const quelle = META.quellen[0];
+  document.getElementById('datenstand').textContent =
+    `Datenstand: Jahresdateien, abgefragt am ${stand}`
+    + (quelle.aktualisiert ? ` · Katalogeintrag zuletzt geändert am ${new Date(quelle.aktualisiert).toLocaleDateString('de-CH')}` : '');
+}
+
+function baueJahrFilter() {
+  const box = document.getElementById('jahrFilter');
+  const optionen = META.jahre.slice();
+  if (VJ().length > 1) optionen.push('vergleich');
+  box.innerHTML = '';
+  optionen.forEach(o => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-btn' + (o === ansicht ? ' active' : '');
+    btn.textContent = o === 'vergleich' ? 'Vergleich' : o;
+    btn.onclick = () => {
+      ansicht = o;
+      box.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      sortFeld = 'abrufe'; sortRichtung = -1;
+      zeichneAlles();
+    };
+    box.appendChild(btn);
+  });
+}
+
+function baueMethodik() {
+  const LABEL = [
+    ['quelle', 'Quelle'],
+    ['kennzahl', 'Kennzahl'],
+    ['ansichten', 'Die beiden Ansichten'],
+    ['pfad', 'Zähleinheit Datei'],
+    ['dateinamen', 'Spalte Dateinamen'],
+    ['clients', 'Verschiedene Clients'],
+    ['format', 'Dateiformat'],
+    ['namensraum', 'Namensraum'],
+    ['letzter_tag', 'Letzter Tag'],
+  ];
+  document.getElementById('methodikListe').innerHTML = LABEL
+    .filter(([k]) => META.methodik[k])
+    .map(([k, label]) => `<dt>${label}</dt><dd>${esc(META.methodik[k])}</dd>`)
+    .join('');
+}
+
+// --- Kennzahlen -------------------------------------------------------------
+function zeichneKPI() {
+  document.getElementById('zeitraumLabel').textContent = istVergleich()
+    ? `${META.fenster.label}, alle Jahre · `
+      + VJ().map(j => `${j}: ${META.fenster.tage[j]} Tage`).join(', ')
+    : `${jetzt().zeitraum} · ${jetzt().tage} Tage mit Daten`;
+
+  const v = jetzt();
+  let kpis;
+  if (istVergleich()) {
+    const vor = VORJAHR() ? FENSTER[VORJAHR()] : null;
+    const mitVorjahr = feld => vor
+      ? `${VORJAHR()}: ${fmt(vor[feld])} · ${delta(vor[feld], v[feld])}` : '';
+    kpis = [
+      { value: fmt(v.abrufe), label: `Abrufe ${NEUSTES()}`, hint: mitVorjahr('abrufe') },
+      { value: fmt(v.abrufe / v.tage), label: 'Abrufe pro Tag',
+        hint: vor ? `${VORJAHR()}: ${fmt(vor.abrufe / vor.tage)}` : '' },
+      { value: fmt(v.pfade), label: 'Nachgefragte Pfade', hint: mitVorjahr('pfade') },
+      { value: fmt(v.datensaetze), label: 'Nachgefragte Datensätze', hint: mitVorjahr('datensaetze') },
+      { value: fmt(v.clients), label: 'Verschiedene Clients', hint: mitVorjahr('clients') },
+    ];
+  } else {
+    kpis = [
+      { value: fmt(v.abrufe), label: `Abrufe im Katalog ${v.label}`, hint: v.zeitraum },
+      { value: fmt(v.abrufe / v.tage), label: 'Abrufe pro Tag', hint: 'Durchschnitt' },
+      { value: fmt(v.pfade), label: 'Nachgefragte Pfade', hint: 'Datei-Datensatz-Paare in den Logs' },
+      { value: fmt(v.datensaetze), label: 'Nachgefragte Datensätze', hint: 'mindestens ein Abruf' },
+      { value: pct(v.dateien[0][2], v.abrufe), label: 'Anteil der stärksten Datei',
+        hint: v.dateien[0][1] },
+    ];
+  }
+
+  document.getElementById('kpiRow').innerHTML = kpis.map(k => {
+    const text = isNaN(parseFloat(k.value.replace(/[’\s]/g, ''))) ? ' text-value' : '';
+    return `<div class="kpi"><div class="value${text}">${esc(k.value)}</div>`
+      + `<div class="label">${esc(k.label)}</div>`
+      + (k.hint ? `<div class="hint">${esc(k.hint)}</div>` : '') + '</div>';
+  }).join('');
+
+  // Einmal beim Aufbau der Seite. Beim Umschalten des Jahres waere die
+  // Animation Selbstzweck - dort soll der neue Wert sofort lesbar sein.
+  if (!kpiAnimiert) {
+    kpiAnimiert = true;
+    animiereKPI();
+  }
+}
+
+function animiereKPI() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.kpi .value').forEach(el => {
+    // Nur reine Zahlen hochzaehlen. Eine Prozentkachel wuerde sonst als
+    // ganze Zahl enden ("6.4 %" -> "64").
+    if (!/^[\d’'\s]+$/.test(el.textContent)) return;
+    const ziel = parseInt(el.textContent.replace(/[^\d]/g, ''), 10);
+    if (isNaN(ziel)) return;
+    const dauer = 800, start = performance.now();
+    el.textContent = '0';
+    function schritt(jetztMs) {
+      const t = Math.min((jetztMs - start) / dauer, 1);
+      el.textContent = Math.round(ziel * (1 - Math.pow(1 - t, 3))).toLocaleString('de-CH');
+      if (t < 1) requestAnimationFrame(schritt);
+    }
+    requestAnimationFrame(schritt);
+  });
+}
+
+// --- Rangliste --------------------------------------------------------------
+function rangReihen() {
+  if (istVergleich()) {
+    const quelle = ebene === 'dateien' ? VERGLEICH.dateien : VERGLEICH.datensaetze;
+    const ab = ebene === 'dateien' ? 2 : 1;
+    return quelle.map((r, i) => {
+      const werte = {};
+      VJ().forEach((j, k) => { werte[j] = r[ab + k]; });
+      return {
+        rang: i + 1,
+        name: ebene === 'dateien' ? r[1] : r[0],
+        datensatz: ebene === 'dateien' ? r[0] : null,
+        werte, abrufe: werte[NEUSTES()], vorher: VORJAHR() ? werte[VORJAHR()] : 0,
+      };
+    });
+  }
+  const v = jetzt();
+  if (ebene === 'dateien') {
+    return v.dateien.map((r, i) => ({ rang: i + 1, name: r[1], datensatz: r[0],
+                                      abrufe: r[2], reihe: r[3] }));
+  }
+  return v.datensaetze_top.map((r, i) => ({ rang: i + 1, name: r[0], datensatz: null,
+                                            abrufe: r[1], dateinamen: r[2] }));
+}
+
+function spalten() {
+  const nameLabel = ebene === 'dateien' ? 'Datei und Datensatz' : 'Datensatz';
+  if (istVergleich()) {
+    const s = [{ feld: 'rang', text: 'Rang', num: true },
+               { feld: 'name', text: nameLabel },
+               { text: `Volumen ${NEUSTES()}` }];
+    VJ().forEach(j => s.push({ feld: j === NEUSTES() ? 'abrufe' : 'jahr:' + j,
+                               text: j, num: true }));
+    if (VORJAHR()) s.push({ feld: 'delta', text: 'Veränderung', num: true });
+    return s;
+  }
+  return [
+    { feld: 'rang', text: 'Rang', num: true },
+    { feld: 'name', text: nameLabel },
+    { text: 'Volumen' },
+    { feld: 'abrufe', text: 'Abrufe', num: true },
+    { text: 'Anteil', num: true },
+    ebene === 'dateien'
+      ? { text: 'Verlauf' }
+      : { feld: 'dateinamen', text: 'Dateinamen', num: true },
+  ];
+}
+
+function sortiere(reihen) {
+  const wert = r => {
+    if (sortFeld === 'abrufe') return r.abrufe;
+    if (sortFeld === 'rang') return r.rang;
+    if (sortFeld === 'dateinamen') return r.dateinamen || 0;
+    if (sortFeld === 'delta') return r.vorher ? (r.abrufe - r.vorher) / r.vorher : Infinity;
+    if (sortFeld.startsWith('jahr:')) return r.werte ? r.werte[sortFeld.slice(5)] : 0;
+    return r.name.toLowerCase();
+  };
+  return reihen.sort((a, b) => {
+    const va = wert(a), vb = wert(b);
+    if (va < vb) return -sortRichtung;
+    if (va > vb) return sortRichtung;
+    return 0;
+  });
+}
+
+function zeichneRangliste() {
+  const alle = rangReihen();
+  const q = suche.trim().toLowerCase();
+  const gefiltert = sortiere(alle.filter(r =>
+    !q || (r.name + ' ' + (r.datensatz || '')).toLowerCase().includes(q)));
+  const gezeigt = zeilen > 0 ? gefiltert.slice(0, zeilen) : gefiltert;
+
+  const maxAbrufe = alle.reduce((m, r) => Math.max(m, r.abrufe), 1);
+  const total = jetzt().abrufe;
+  const einheit = ebene === 'dateien' ? 'Dateien' : 'Datensätzen';
+
+  document.getElementById('rkCount').textContent =
+    `Zeigt ${gezeigt.length} von ${gefiltert.length} ${einheit}`
+    + (istVergleich() ? ' aus der Vereinigung aller Jahre.' : '.');
+
+  document.getElementById('rkNote').textContent = istVergleich()
+    ? `Anteil und Balken beziehen sich auf ${NEUSTES()}. Einträge ohne Wert im Vorjahr sind als «neu» gekennzeichnet.`
+    : (ebene === 'dateien'
+        ? 'Verlauf: Abrufe pro Monat, je Zeile eigene Skala.'
+        : 'Dateinamen: verschiedene Namen in den Logs, inklusive Fehlabrufe.');
+
+  const wrap = document.getElementById('rkWrap');
+  if (!gezeigt.length) {
+    wrap.innerHTML = `<p class="empty">Keine Treffer für «${esc(suche)}».</p>`;
+    return;
+  }
+
+  const kopf = spalten().map(c => {
+    if (!c.feld) return `<th${c.num ? ' class="num"' : ''}>${esc(c.text)}</th>`;
+    const aktiv = sortFeld === c.feld;
+    const pfeil = aktiv ? (sortRichtung === -1 ? '▾' : '▴') : '▴▾';
+    return `<th class="sortable${c.num ? ' num' : ''}${aktiv ? ' sorted' : ''}"`
+      + ` data-feld="${c.feld}">${esc(c.text)}`
+      + `<span class="sort-arrow">${pfeil}</span></th>`;
+  }).join('');
+
+  const koerper = gezeigt.map(r => {
+    const zellen = [
+      `<td class="num dim">${r.rang}</td>`,
+      `<td><span class="rk-name">${esc(r.name)}</span>`
+        + (r.datensatz ? `<span class="rk-ds">${esc(r.datensatz)}</span>` : '') + '</td>',
+      '<td class="bar-cell"><div class="track"><div class="fill" style="width:'
+        + Math.max(1.2, r.abrufe / maxAbrufe * 100).toFixed(1) + '%"></div></div></td>',
+    ];
+    if (istVergleich()) {
+      VJ().forEach(j => {
+        const v = r.werte[j];
+        zellen.push(`<td class="num${j === NEUSTES() ? '' : ' dim'}">${v ? fmt(v) : '–'}</td>`);
+      });
+      if (VORJAHR()) {
+        zellen.push('<td class="num">' + (r.vorher
+          ? esc(delta(r.vorher, r.abrufe))
+          : '<span class="tag-neu">neu</span>') + '</td>');
+      }
+    } else {
+      zellen.push(`<td class="num">${fmt(r.abrufe)}</td>`);
+      zellen.push(`<td class="num dim">${pct(r.abrufe, total, 2)}</td>`);
+      zellen.push(ebene === 'dateien'
+        ? `<td>${sparkline(r.reihe)}</td>`
+        : `<td class="num dim">${fmt(r.dateinamen)}</td>`);
+    }
+    return '<tr>' + zellen.join('') + '</tr>';
+  }).join('');
+
+  wrap.innerHTML = `<table><thead><tr>${kopf}</tr></thead><tbody>${koerper}</tbody></table>`;
+  wrap.querySelectorAll('th.sortable').forEach(th => {
+    th.onclick = () => {
+      const feld = th.dataset.feld;
+      if (sortFeld === feld) sortRichtung = -sortRichtung;
+      else { sortFeld = feld; sortRichtung = (feld === 'name' || feld === 'rang') ? 1 : -1; }
+      zeichneRangliste();
+    };
+  });
+}
+
+// --- Diagramme --------------------------------------------------------------
+const TOOLTIP = {
+  backgroundColor: '#333',
+  titleFont: { size: 14 },
+  bodyFont: { size: 13 },
+  padding: 12,
+};
+
+function neuesChart(id, konfiguration) {
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(document.getElementById(id).getContext('2d'), konfiguration);
+}
+
+// Je Jahr eine Reihe im Vergleich, sonst nur das gewaehlte Jahr.
+function reihen() {
+  return istVergleich()
+    ? VJ().map(j => ({ jahr: j, daten: FENSTER[j], farbe: farbe(j) }))
+    : [{ jahr: ansicht, daten: JAHRE[ansicht], farbe: farbe(ansicht) }];
+}
+
+function zeichneKonzentration() {
+  const serien = reihen();
+  const einzeln = serien.length === 1;
+
+  document.getElementById('konzSub').textContent = istVergleich()
+    ? `Kumulierter Anteil nach Rang der Datei, alle Jahre auf dem Fenster ${META.fenster.label}.`
+    : `Kumulierter Anteil an allen ${fmt(jetzt().abrufe)} Abrufen, nach Rang der Datei.`;
+
+  neuesChart('chartKonz', {
+    type: 'line',
+    data: {
+      datasets: serien.map(s => ({
+        label: s.jahr,
+        data: s.daten.konzentration.map(([rang, kum]) =>
+          ({ x: rang, y: kum / s.daten.abrufe * 100 })),
+        borderColor: s.farbe,
+        backgroundColor: einzeln ? 'rgba(52,49,222,0.08)' : s.farbe,
+        fill: einzeln,
+        pointRadius: 2.5,
+        pointHoverRadius: 5,
+        borderWidth: 2,
+      })),
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      aspectRatio: 2.2,
+      interaction: { mode: 'nearest', intersect: false },
+      plugins: {
+        legend: { display: !einzeln, position: 'bottom',
+                  labels: { usePointStyle: true, padding: 14, font: { size: 11 } } },
+        tooltip: {
+          ...TOOLTIP,
+          callbacks: {
+            title: items => `Die ${fmt(items[0].parsed.x)} stärksten Dateien`,
+            label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)} % aller Abrufe`,
+          },
+        },
+      },
+      scales: {
+        x: {
+          type: 'logarithmic',
+          title: { display: true, text: 'Anzahl berücksichtigter Dateien', font: { size: 12 } },
+          grid: { color: 'rgba(0,0,0,0.06)' },
+          ticks: {
+            font: { size: 12 },
+            callback: v => ([1, 10, 100, 1000, 10000].includes(v) ? fmt(v) : ''),
+          },
+        },
+        y: {
+          beginAtZero: true, max: 100,
+          title: { display: true, text: 'Anteil kumuliert', font: { size: 12 } },
+          grid: { color: 'rgba(0,0,0,0.06)' },
+          ticks: { font: { size: 12 }, callback: v => v + ' %' },
+        },
+      },
+    },
+  });
+
+  const kopf = [{ text: 'stärkste Dateien', num: true }];
+  if (istVergleich()) VJ().forEach(j => kopf.push({ text: j, num: true }));
+  else kopf.push({ text: 'Abrufe kumuliert', num: true }, { text: 'Anteil kumuliert', num: true });
+
+  const leit = serien[serien.length - 1].daten;
+  const nachRang = serien.map(s => {
+    const m = {};
+    s.daten.konzentration.forEach(([rang, kum]) => { m[rang] = kum; });
+    return { abrufe: s.daten.abrufe, m };
+  });
+
+  tabelle('tabKonz', kopf, leit.konzentration.map(([rang, kum]) => {
+    if (istVergleich()) {
+      return [fmt(rang), ...nachRang.map(s =>
+        (s.m[rang] === undefined ? '–' : pct(s.m[rang], s.abrufe)))];
+    }
+    return [fmt(rang), fmt(kum), pct(kum, leit.abrufe)];
+  }));
+}
+
+function zeichneMonate() {
+  const serien = reihen();
+  let label = serien[serien.length - 1].daten.monatslabel;
+  serien.forEach(s => { if (s.daten.monatslabel.length > label.length) label = s.daten.monatslabel; });
+
+  document.getElementById('monatSub').textContent = istVergleich()
+    ? `Alle Jahre auf dem Fenster ${META.fenster.label}. Der letzte Monat ist überall nur bis zum Stichtag gezählt und deshalb kürzer.`
+    : `Abrufe des gesamten Katalogs pro Monat, ${jetzt().zeitraum}.`;
+
+  neuesChart('chartMonate', {
+    type: 'bar',
+    data: {
+      labels: label,
+      datasets: serien.map(s => ({
+        label: s.jahr,
+        data: label.map((_, i) => (s.daten.monate[i] ? s.daten.monate[i][0] : null)),
+        backgroundColor: s.farbe,
+        borderColor: '#ffffff',
+        borderWidth: 0.7,
+      })),
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      aspectRatio: 2.2,
+      plugins: {
+        legend: { display: istVergleich(), position: 'bottom',
+                  labels: { usePointStyle: true, padding: 14, font: { size: 11 } } },
+        tooltip: {
+          ...TOOLTIP,
+          callbacks: {
+            label: ctx => {
+              const basis = `${ctx.dataset.label}: ${fmt(ctx.parsed.y)} Abrufe`;
+              if (istVergleich()) return basis;
+              const m = jetzt().monate[ctx.dataIndex];
+              return [basis, `Datensätze: ${fmt(m[1])}`, `Clients: ${fmt(m[2])}`];
+            },
+          },
+        },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 12 } } },
+        y: {
+          beginAtZero: true,
+          grid: { color: 'rgba(0,0,0,0.06)' },
+          ticks: { font: { size: 12 }, callback: v => fmt(v) },
+        },
+      },
+    },
+  });
+
+  const kopf = [{ text: 'Monat' }];
+  if (istVergleich()) {
+    VJ().forEach(j => kopf.push({ text: j, num: true }));
+    if (VORJAHR()) kopf.push({ text: 'Veränderung', num: true });
+  } else {
+    kopf.push({ text: 'Abrufe', num: true }, { text: 'Datensätze', num: true },
+              { text: 'Clients', num: true });
+  }
+
+  tabelle('tabMonate', kopf, label.map((name, i) => {
+    if (istVergleich()) {
+      const zellen = [esc(name)];
+      VJ().forEach(j => {
+        const m = FENSTER[j].monate[i];
+        zellen.push(m ? fmt(m[0]) : '–');
+      });
+      if (VORJAHR()) {
+        const a = FENSTER[VORJAHR()].monate[i], b = FENSTER[NEUSTES()].monate[i];
+        zellen.push(a && b ? esc(delta(a[0], b[0])) : '–');
+      }
+      return zellen;
+    }
+    const m = jetzt().monate[i];
+    return [esc(name), fmt(m[0]), fmt(m[1]), fmt(m[2])];
+  }));
+}
+
+// Formate und Namensraeume teilen dieselbe Form: Name, Abrufe, Einheit.
+function zeichneBalken(feld, chartId, tabId, einheit, kopfLabel) {
+  const daten = istVergleich() ? VERGLEICH[feld] : jetzt()[feld];
+  const total = jetzt().abrufe;
+  const namen = daten.map(r => r[0]);
+  const datensaetze = istVergleich()
+    ? VJ().map((j, k) => ({ label: j, data: daten.map(r => r[1 + k]),
+                            backgroundColor: farbe(j) }))
+    : [{ label: 'Abrufe', data: daten.map(r => r[1]), backgroundColor: farbe(ansicht) }];
+
+  // Hoehe aus der Zeilenzahl statt aus einem Seitenverhaeltnis: 17 Namensraeume
+  // brauchen mehr Platz als 12 Formate, und im Vergleich steht je Jahr ein Balken.
+  const hoch = 14 + namen.length * (14 + datensaetze.length * 11)
+               + (istVergleich() ? 34 : 0);
+  document.getElementById(chartId).parentNode.style.height = hoch + 'px';
+
+  neuesChart(chartId, {
+    type: 'bar',
+    data: {
+      labels: namen,
+      datasets: datensaetze.map(d => ({ ...d, borderColor: '#ffffff', borderWidth: 0.7 })),
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: istVergleich(), position: 'bottom',
+                  labels: { usePointStyle: true, padding: 12, font: { size: 11 } } },
+        tooltip: {
+          ...TOOLTIP,
+          callbacks: {
+            label: ctx => {
+              const zeile = daten[ctx.dataIndex];
+              const basis = `${ctx.dataset.label}: ${fmt(ctx.parsed.x)} Abrufe`;
+              if (istVergleich()) return basis;
+              return [basis, `Anteil am Katalog: ${pct(zeile[1], total)}`,
+                      `${einheit}: ${fmt(zeile[2])}`];
+            },
+          },
+        },
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          grid: { color: 'rgba(0,0,0,0.06)' },
+          ticks: { font: { size: 11 }, callback: v => fmt(v) },
+        },
+        y: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      },
+    },
+  });
+
+  const kopf = [{ text: kopfLabel }];
+  if (istVergleich()) {
+    VJ().forEach(j => kopf.push({ text: j, num: true }));
+    if (VORJAHR()) kopf.push({ text: 'Veränderung', num: true });
+  } else {
+    kopf.push({ text: 'Abrufe', num: true }, { text: 'Anteil', num: true },
+              { text: einheit, num: true });
+  }
+
+  tabelle(tabId, kopf, daten.map(r => {
+    if (istVergleich()) {
+      const zellen = [esc(r[0]), ...VJ().map((j, k) => fmt(r[1 + k]))];
+      if (VORJAHR()) {
+        zellen.push(esc(delta(r[1 + VJ().indexOf(VORJAHR())],
+                                 r[1 + VJ().indexOf(NEUSTES())])));
+      }
+      return zellen;
+    }
+    return [esc(r[0]), fmt(r[1]), pct(r[1], total), fmt(r[2])];
+  }));
+}
+
+// --- Clients ----------------------------------------------------------------
+function clientTabelle(liste, total) {
+  const kopf = [{ text: 'Client (User-Agent)' }, { text: 'Abrufe', num: true },
+                { text: 'Anteil', num: true }, { text: 'Datensätze', num: true },
+                { text: 'Tage', num: true }];
+  const reihen = liste.map(c =>
+    [esc(c[0]), fmt(c[1]), pct(c[1], total), fmt(c[2]), fmt(c[3])]);
+  const wrap = document.createElement('div');
+  wrap.className = 'tablewrap';
+  tabelle(wrap, kopf, reihen);
+  wrap.querySelectorAll('td:first-child').forEach(td => td.classList.add('mono'));
+  return wrap;
+}
+
+function zeichneClients() {
+  const koerper = document.getElementById('clBody');
+  koerper.innerHTML = '';
+  const kopfzeile = document.getElementById('clHead');
+  const notiz = document.getElementById('clNote');
+
+  if (istVergleich()) {
+    kopfzeile.textContent = `Stärkste Clients im Vergleich, ${META.fenster.label}`;
+    notiz.textContent = 'Eine Rangliste pro Jahr, weil sich die Spitze stark verändert: '
+      + VJ().map(j => {
+          const v = FENSTER[j];
+          return `${j} ${pct(v.clients_top.reduce((a, c) => a + c[1], 0), v.abrufe)}`;
+        }).join(', ') + ' aller Abrufe.';
+    VJ().forEach(j => {
+      const v = FENSTER[j];
+      const kopf = document.createElement('h2');
+      kopf.style.cssText = 'font-size:1rem;margin:1.25rem 0 0.5rem';
+      kopf.textContent = j;
+      koerper.appendChild(kopf);
+      koerper.appendChild(clientTabelle(v.clients_top, v.abrufe));
+    });
+  } else {
+    const v = jetzt();
+    const summe = v.clients_top.reduce((a, c) => a + c[1], 0);
+    kopfzeile.textContent = `Stärkste Clients katalogweit ${v.label}`;
+    notiz.textContent = `Diese ${v.clients_top.length} Clients stehen für ${fmt(summe)} `
+      + `der ${fmt(v.abrufe)} Abrufe (${pct(summe, v.abrufe)}).`;
+    koerper.appendChild(clientTabelle(v.clients_top, v.abrufe));
+  }
+}
+
+// --- Steuerung --------------------------------------------------------------
+function zeichneAlles() {
+  zeichneKPI();
+  zeichneRangliste();
+  zeichneKonzentration();
+  zeichneMonate();
+  zeichneBalken('formate', 'chartFormate', 'tabFormate', 'Dateinamen', 'Format');
+  zeichneBalken('namensraeume', 'chartNamensraum', 'tabNamensraum', 'Datensätze', 'Namensraum');
+  zeichneClients();
+}
+
+document.querySelectorAll('[data-ebene]').forEach(btn => {
+  btn.onclick = () => {
+    ebene = btn.dataset.ebene;
+    document.querySelectorAll('[data-ebene]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    sortFeld = 'abrufe'; sortRichtung = -1;
+    zeichneRangliste();
+  };
+});
+
+document.querySelectorAll('[data-anzahl]').forEach(btn => {
+  btn.onclick = () => {
+    zeilen = parseInt(btn.dataset.anzahl, 10);
+    document.querySelectorAll('[data-anzahl]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    zeichneRangliste();
+  };
+});
+
+document.getElementById('suche').addEventListener('input', ev => {
+  suche = ev.target.value;
+  zeichneRangliste();
+});
+
+loadData();
+
+// --- Scroll-Reveal ----------------------------------------------------------
+function initReveal() {
+  const observer = new IntersectionObserver(eintraege => {
+    eintraege.forEach(eintrag => {
+      if (eintrag.isIntersecting) {
+        eintrag.target.classList.add('visible');
+        observer.unobserve(eintrag.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.chart-card, .section-title').forEach((el, i) => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = `${i * 0.06}s`;
+    observer.observe(el);
+  });
+}
+
+// --- Kapitel-Navigation: aktiven Abschnitt hervorheben ----------------------
+function initNavHighlight() {
+  const abschnitte = document.querySelectorAll('[id]');
+  const links = document.querySelectorAll('.chapter-nav a');
+  const observer = new IntersectionObserver(eintraege => {
+    eintraege.forEach(eintrag => {
+      if (eintrag.isIntersecting) {
+        links.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + eintrag.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -75% 0px' });
+  abschnitte.forEach(s => {
+    if (document.querySelector(`.chapter-nav a[href="#${s.id}"]`)) observer.observe(s);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initReveal();
+  initNavHighlight();
+});
+</script>
+</body>
+</html>

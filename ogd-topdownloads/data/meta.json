@@ -1,0 +1,70 @@
+{
+  "stand": "2026-12-03",
+  "jahre": [
+    "2025",
+    "2026"
+  ],
+  "vergleichsjahre": [
+    "2025",
+    "2026"
+  ],
+  "fenster": {
+    "label": "1. Januar bis 2. Dezember",
+    "bis": "12-02",
+    "tage": {
+      "2025": 336,
+      "2026": 336
+    }
+  },
+  "kpi": {
+    "jahr": "2026",
+    "abrufe": 2865532,
+    "tage": 336,
+    "pfade": 8271,
+    "datensaetze": 1936,
+    "clients": 25980
+  },
+  "jahreskennzahlen": {
+    "2025": {
+      "letzter_tag": "2025-12-31",
+      "tage": 365,
+      "abrufe": 2068681,
+      "pfade": 6461,
+      "datensaetze": 1559,
+      "clients": 6410
+    },
+    "2026": {
+      "letzter_tag": "2026-12-02",
+      "tage": 336,
+      "abrufe": 2865532,
+      "pfade": 8271,
+      "datensaetze": 1936,
+      "clients": 25980
+    }
+  },
+  "umfang": {
+    "dateien": 50,
+    "datensaetze": 40,
+    "namensraeume": 17,
+    "clients": 15
+  },
+  "methodik": {
+    "kennzahl": "hit_count zählt HTTP-Requests auf einen Download-Pfad, je Tag, Ressource und User-Agent – keine Personen und keine Sessions. Ein Dienst, der stündlich pollt, erzeugt 24 Abrufe pro Tag. Die Rangliste misst Abholfrequenz, nicht Beliebtheit.",
+    "quelle": "Verwendet werden die publizierten Jahresdateien ogd_katalog_downloads_<Jahr>.csv, nicht der CKAN-Datastore desselben Datensatzes: der hinkte beim Umstellen zwei Wochen nach.",
+    "ansichten": "Die Jahresansicht zeigt den Zeitraum, den die Jahresdatei abdeckt; beim laufenden Jahr ist das nicht der 31. Dezember. Die Vergleichsansicht stellt alle Jahre auf dem längsten Fenster gegenüber, das in jedem Jahr vorhanden ist – nur sie erlaubt Aussagen über Wachstum.",
+    "pfad": "Zähleinheit «Datei» ist ein Paar aus Datensatz und Dateiname, wie es in den Logs vorkommt. Darin sind auch Pfade, die keiner publizierten Ressource entsprechen: Tippfehler, Platzhalter, Angriffsversuche.",
+    "dateinamen": "In der Datensatz-Ansicht die Zahl verschiedener Dateinamen in den Logs, nicht die Zahl publizierter Ressourcen. Bei stark nachgefragten Datensätzen liegt sie höher, weil jeder falsch geschriebene Pfad als eigener Name zählt.",
+    "clients": "Die Zahl verschiedener Clients ist nach oben verzerrt: viele Bots variieren ihre Versionsnummer, was jedes Mal als neuer User-Agent zählt. Sie ist ein Indikator für Vielfalt, keine Zahl von Nutzenden.",
+    "format": "Aus der Dateiendung abgeleitet; Bild- und Geodatenformate zusammengefasst.",
+    "namensraum": "Präfix des Datensatznamens bis zum ersten Unterstrich, ohne Zuordnung zu Dienstabteilungen. Datensätze ohne Unterstrich fehlen – darunter die Logzeilen, die eine UUID statt eines Namens tragen.",
+    "letzter_tag": "Der jeweils letzte abgedeckte Tag kann unvollständig sein, wenn die Jahresdatei im Tagesverlauf erzeugt wurde."
+  },
+  "quellen": [
+    {
+      "dataset": "prd_ssz_ogd_katalog_downloads",
+      "url": "https://data.stadt-zuerich.ch/dataset/prd_ssz_ogd_katalog_downloads",
+      "titel": "Download-Zahlen des Open-Data-Katalogs der Stadt Zürich",
+      "aktualisiert": "2026-12-03"
+    }
+  ]
+}
