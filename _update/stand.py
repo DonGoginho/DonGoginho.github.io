@@ -16,6 +16,11 @@ def zeitraum(meta: dict) -> str:
     """Abgedeckter Zeitraum, je nach Form der meta.json."""
     if "datenjahr" in meta:                      # eine Reihe fuer die ganze Seite
         return f'{meta["startjahr"]}-{meta["datenjahr"]}'
+    if isinstance(meta.get("jahre"), list):      # eine Jahresdatei je Jahr
+        jahre = meta["jahre"]
+        text = f"{jahre[0]}-{jahre[-1]}" if len(jahre) > 1 else jahre[0]
+        letzter = meta.get("jahreskennzahlen", {}).get(jahre[-1], {}).get("letzter_tag")
+        return f"{text} (bis {letzter})" if letzter else text
     if "jahre" in meta:                          # Zeitraum je Datensatz
         bis = {k: v["bis"] for k, v in meta["jahre"].items()}
         von = min(v["von"] for v in meta["jahre"].values())
@@ -35,11 +40,22 @@ def kennzahl(meta: dict) -> str:
         return f'Bestand {kpi["bestand"]:,}'.replace(",", "'")
     if "standorte" in kpi:
         return f'{kpi["standorte"]:,} Standorte'.replace(",", "'")
+    if "abrufe" in kpi:
+        return f'{kpi["abrufe"]:,} Abrufe {kpi["jahr"]}'.replace(",", "'")
     return ""
 
 
+# Jede Seite ist ein Ordner mit index.html; die Praefixe sind historisch
+# gewachsen (mcp-*, ogd-*) und taugen nicht als Suchmuster.
+def seiten():
+    for ordner in sorted(WURZEL.iterdir()):
+        if ordner.is_dir() and not ordner.name.startswith(("_", ".")) \
+                and (ordner / "index.html").exists():
+            yield ordner
+
+
 zeilen = []
-for ordner in sorted(WURZEL.glob("mcp-*")):
+for ordner in seiten():
     pfad = ordner / "data" / "meta.json"
     if not pfad.exists():
         zeilen.append((ordner.name, "keine data/meta.json", "", ""))

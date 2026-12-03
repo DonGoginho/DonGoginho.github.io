@@ -13,6 +13,7 @@ Erstellt mit [Claude](https://claude.ai) und dem [Zürich-Opendata-MCP](https://
 | [Personenwagen](https://dongoginho.github.io/mcp-personenwagen/) | Mehrere Datensätze, verknüpft zu abgeleiteten Kennzahlen | [OD2001](https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_bestand_jahr_quartier_antriebsart_rechtsform_od2001), [OD2003](https://data.stadt-zuerich.ch/dataset/prd_ssz_fz_pw_bestand_marke_quartier_od2003) u.a. |
 | [Hunde](https://dongoginho.github.io/mcp-hunde/) | Ein Datensatz, vielfältig ausgewertet und mit einer Fremdquelle angereichert | [OD1001](https://data.stadt-zuerich.ch/dataset/sid_stapo_hundebestand_od1001), [OD1002](https://data.stadt-zuerich.ch/dataset/sid_stapo_hundenamen_od1002) |
 | [Gebäudebrüter](https://dongoginho.github.io/mcp-gebaeudebrueter/) | Geodaten, räumlich verknüpft und auf einer Karte | [Gebäudebrüter-Inventar](https://data.stadt-zuerich.ch/dataset/geo_gebaeudebrueter) |
+| [Downloads](https://dongoginho.github.io/ogd-topdownloads/) | Grosse Logdateien, zu Ranglisten und Kennzahlen verdichtet | [prd_ssz_ogd_katalog_downloads](https://data.stadt-zuerich.ch/dataset/prd_ssz_ogd_katalog_downloads) |
 
 ## Projektstruktur
 
@@ -40,15 +41,27 @@ dongoginho.github.io/
 │   │   ├── hunde_update.ipynb Jahresupdate der Daten
 │   │   └── CHANGELOG.md
 │   └── README.md
-└── mcp-gebaeudebrueter/       Gebäudebrüter-Beispiel
+├── mcp-gebaeudebrueter/       Gebäudebrüter-Beispiel
+│   ├── index.html
+│   ├── data/                  Die Daten als JSON (vom Notebook erzeugt)
+│   ├── _update/
+│   │   ├── gebaeudebrueter_update.ipynb
+│   │   └── CHANGELOG.md
+│   ├── README.md
+│   └── LICENSE
+└── ogd-topdownloads/          Download-Zahlen des Katalogs
     ├── index.html
-    ├── data/                  Die Daten als JSON (vom Notebook erzeugt)
+    ├── data/                  Die Zahlen als JSON (vom Notebook erzeugt)
     ├── _update/
-    │   ├── gebaeudebrueter_update.ipynb
-    │   └── CHANGELOG.md
-    ├── README.md
-    └── LICENSE
+    │   ├── ogd_topdownloads_update.ipynb
+    │   ├── CHANGELOG.md
+    │   └── cache/             Jahresdateien, reiner Cache, nicht im Git
+    └── README.md
 ```
+
+Der Ordnername sagt, woher die Daten kommen: `mcp-*` steht für die Seiten, die
+mit dem Zürich-Opendata-MCP entstanden sind, `ogd-*` für die übrigen. Für den
+Aufbau einer Seite macht das keinen Unterschied.
 
 Jede Seite trennt zwei Dinge: **Output** (`index.html`, `data/`) ist das, was die
 Nutzenden sehen; **Werkzeug** (`_update/`) ist das, was zur Pflege gehört.
@@ -84,7 +97,7 @@ sonst keinen erklärenden Text.
 
 Alle Beispiele sind ohne Build-Tool umgesetzt: eine HTML-Datei je Seite, CSS und JS inline. Diagramme werden mit [Chart.js 4](https://www.chartjs.org/) gerendert, Karten mit [Leaflet](https://leafletjs.com/).
 
-Alle drei Seiten laden ihre Zahlen aus `data/*.json`, die ein Notebook erzeugt – keine Seite fragt beim Aufruf eine API an. **Hunde** und **Personenwagen** holen ihre Jahresdaten per CKAN Datastore API, **Gebäudebrüter** das Inventar per WFS. Bei Personenwagen kann der Zeitraum je Diagramm abweichen, weil die Bevölkerungsstatistik später aktualisiert wird als die Fahrzeugdaten; bei Gebäudebrütern gibt es gar kein Datenjahr, sondern ein Abfragedatum.
+Alle Seiten laden ihre Zahlen aus `data/*.json`, die ein Notebook erzeugt – keine Seite fragt beim Aufruf eine API an. **Hunde** und **Personenwagen** holen ihre Jahresdaten per CKAN Datastore API, **Gebäudebrüter** das Inventar per WFS, **Downloads** die publizierten Jahresdateien eines Datensatzes. Bei Personenwagen kann der Zeitraum je Diagramm abweichen, weil die Bevölkerungsstatistik später aktualisiert wird als die Fahrzeugdaten; bei Gebäudebrütern gibt es gar kein Datenjahr, sondern ein Abfragedatum; bei Downloads reicht das laufende Jahr nur bis zum Tag der Abfrage, weshalb die Seite zusätzlich eine Vergleichsansicht auf gleich langem Zeitfenster hat.
 
 Das Design orientiert sich am Erscheinungsbild von [Statistik Stadt Zürich](https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten.html) mit Farben aus [zuericolors](https://github.com/StatistikStadtZuerich/zuericolors) und UI-Styling nach [zuericssstyle](https://github.com/StatistikStadtZuerich/zuericssstyle). Für die Frontend-Entwicklung wird das Claude Code `/frontend-design` Skill eingesetzt.
 
@@ -104,6 +117,7 @@ Das Design orientiert sich am Erscheinungsbild von [Statistik Stadt Zürich](htt
 | `mcp-personenwagen` | 2002–2026 | 30. September | 2026-12-02 |
 | `mcp-hunde` | 2014–2025 | 31. Dezember | 2026-12-01 |
 | `mcp-gebaeudebrueter` | kein Datenjahr | fortgeschriebenes Inventar | 2026-12-02 |
+| `ogd-topdownloads` | 2025–2026 | Tag der Abfrage | 2026-12-03 |
 
 Bei Personenwagen reichen zwei Diagramme nur bis 2025 – beide brauchen die
 Bevölkerungsstatistik, die später erscheint als die Fahrzeugdaten. Jede Seite
@@ -128,13 +142,14 @@ nicht stimmt – dann wird nichts geschrieben. Kein Notebook fasst `index.html` 
 | `mcp-hunde` | [`hunde_update.ipynb`](mcp-hunde/_update/hunde_update.ipynb) | CKAN Datastore API | jährlich, im Frühjahr |
 | `mcp-personenwagen` | [`personenwagen_update.ipynb`](mcp-personenwagen/_update/personenwagen_update.ipynb) | CKAN Datastore API | jährlich, im Spätherbst |
 | `mcp-gebaeudebrueter` | [`gebaeudebrueter_update.ipynb`](mcp-gebaeudebrueter/_update/gebaeudebrueter_update.ipynb) | WFS (GeoJSON) | wenn sich das Inventar ändert |
+| `ogd-topdownloads` | [`ogd_topdownloads_update.ipynb`](ogd-topdownloads/_update/ogd_topdownloads_update.ipynb) | Jahresdateien (CSV) | jederzeit, das laufende Jahr wächst täglich |
 
 Was jedes Notebook im Einzelnen tut und was von Hand nachzuziehen bleibt, steht im
 README der jeweiligen Seite. Der Ablauf über alle Seiten steht in
 [`_update/JAHRESUPDATE.md`](_update/JAHRESUPDATE.md), die Änderungen je Seite und
 Lauf im jeweiligen `_update/CHANGELOG.md`.
 
-Weil die umgestellten Seiten ihre Daten per `fetch` laden, funktioniert ein
+Weil die Seiten ihre Daten per `fetch` laden, funktioniert ein
 Doppelklick auf `index.html` nicht mehr. Zum lokalen Prüfen:
 
 ```
