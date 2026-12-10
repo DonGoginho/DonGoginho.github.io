@@ -14,7 +14,7 @@ Gebäudebrüter hat gar kein Datenjahr, und die Download-Zahlen wachsen täglich
 | `mcp-personenwagen` | 2002–2026 | 2026-12-02 | 132'345 Personenwagen | 30. September |
 | `mcp-hunde` | 2014–2025 | 2026-12-01 | 10'091 Hunde | 31. Dezember |
 | `mcp-gebaeudebrueter` | kein Datenjahr | 2026-12-02 | 3'626 Nistplatzstandorte | fortgeschriebenes Inventar |
-| `ogd-topdownloads` | 2025–2026 | 2026-12-03 | 2'865'532 Abrufe 2026 | Tag der Abfrage |
+| `ogd-topdownloads` | 2025–2026 | 2026-12-03 | 2'865'532 Abrufe 2026 | Tag der Dateierzeugung |
 
 Bei `mcp-personenwagen` reichen zwei Diagramme nur bis **2025**: die
 Doppelachsen-Grafik und der Motorisierungsgrad, beide brauchen die
@@ -269,6 +269,22 @@ Besonderheiten:
   HTTP-Requests je Tag, Ressource und User-Agent. «Verschiedene Clients» ist nach
   oben verzerrt, weil Bots ihre Versionsnummer variieren: 2026 das Vierfache von
   2025 bei nur der Hälfte mehr Abrufen.
+- **«Abruf» heisst nicht «Download».** Die Spalte `url` kennt genau zwei Arten:
+  Requests auf `…/dataset/<name>/download/<datei>` (2026: 91.9 %) und Abfragen
+  auf `…/api/3/action/datastore_search_sql` (8.1 %). Eine Statusspalte gibt es
+  nicht, Fehlabrufe zählen also mit. Downloads pro Tag, wenn nur die
+  Download-URLs zählen: 2026 7'841, 2025 5'145 — gegenüber 8'528 und 5'668
+  Abrufen. In Texten deshalb «Abrufe» schreiben, nicht «Downloads», und keine
+  Aussage über Nachfrage daraus bauen: über die Hälfte des Zuwachses 2026 kommt
+  von drei Polling-Diensten (`Vert.x-WebClient`, `OGDLinkVerifier`,
+  `Blackbox Exporter`).
+- **`stand` in `meta.json` ist die Änderungszeit der jüngsten Jahresdatei**, nicht
+  das Tagesdatum des Laufs. Nur so weist ein Lauf mit
+  `OGD_DOWNLOADS_NUR_CACHE=1` keinen Datenstand aus, den der Cache nicht
+  hergibt.
+- **Der Umfang der Tabellen steht im Notebook**, nicht im HTML: `TOP_DATEIEN`,
+  `TOP_DATENSAETZE`, `TOP_NAMENSRAEUME`, `TOP_CLIENTS` (seit 2026-12-10 50
+  Zeilen). Mehr Zeilen heisst neu laufen lassen, nicht HTML anfassen.
 
 ## Reihenfolge einer Runde
 
