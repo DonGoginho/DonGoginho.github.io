@@ -108,7 +108,7 @@ und Aggregate selbst. Ein `pandas`-Überblick zeigt danach, was angekommen ist.
 | `mcp-gebaeudebrueter` | 16 | 5 |
 | `ogd-topdownloads` | 24 | 4 |
 
-Geprüft wird in allen drei Notebooks dasselbe Raster: lückenlose Jahresreihen,
+Geprüft wird in allen Notebooks dasselbe Raster: lückenlose Jahresreihen,
 gleiche Länge aller Reihen eines Diagramms, Teilsummen gegen die Gesamtsumme,
 Wertebereiche, Sortierung der Ranglisten, 12 Stadtkreise, keine leeren
 Bezeichnungen. **Bricht Schritt 3 ab, nicht weiterschreiben**, sondern die Ursache

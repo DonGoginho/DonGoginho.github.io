@@ -97,7 +97,7 @@ sonst keinen erklärenden Text.
 
 Alle Beispiele sind ohne Build-Tool umgesetzt: eine HTML-Datei je Seite, CSS und JS inline. Diagramme werden mit [Chart.js 4](https://www.chartjs.org/) gerendert, Karten mit [Leaflet](https://leafletjs.com/).
 
-Alle Seiten laden ihre Zahlen aus `data/*.json`, die ein Notebook erzeugt – keine Seite fragt beim Aufruf eine API an. **Hunde** und **Personenwagen** holen ihre Jahresdaten per CKAN Datastore API, **Gebäudebrüter** das Inventar per WFS, **Downloads** die publizierten Jahresdateien eines Datensatzes. Bei Personenwagen kann der Zeitraum je Diagramm abweichen, weil die Bevölkerungsstatistik später aktualisiert wird als die Fahrzeugdaten; bei Gebäudebrütern gibt es gar kein Datenjahr, sondern ein Abfragedatum; bei Downloads reicht das laufende Jahr nur bis zum Tag der Abfrage, weshalb die Seite zusätzlich eine Vergleichsansicht auf gleich langem Zeitfenster hat.
+Alle Seiten laden ihre Zahlen aus `data/*.json`, die ein Notebook erzeugt – keine Seite fragt beim Aufruf eine API an. **Hunde** und **Personenwagen** holen ihre Jahresdaten per CKAN Datastore API, **Gebäudebrüter** das Inventar per WFS, **Downloads** die publizierten Jahresdateien eines Datensatzes. Bei Personenwagen kann der Zeitraum je Diagramm abweichen, weil die Bevölkerungsstatistik später aktualisiert wird als die Fahrzeugdaten; bei Gebäudebrütern gibt es gar kein Datenjahr, sondern ein Abfragedatum; bei Downloads reicht das laufende Jahr nur bis zum Tag, an dem die Jahresdatei erzeugt wurde, weshalb die Seite zusätzlich eine Vergleichsansicht auf gleich langem Zeitfenster hat.
 
 Das Design orientiert sich am Erscheinungsbild von [Statistik Stadt Zürich](https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten.html) mit Farben aus [zuericolors](https://github.com/StatistikStadtZuerich/zuericolors) und UI-Styling nach [zuericssstyle](https://github.com/StatistikStadtZuerich/zuericssstyle). Für die Frontend-Entwicklung wird das Claude Code `/frontend-design` Skill eingesetzt.
 
@@ -117,7 +117,7 @@ Das Design orientiert sich am Erscheinungsbild von [Statistik Stadt Zürich](htt
 | `mcp-personenwagen` | 2002–2026 | 30. September | 2026-12-02 |
 | `mcp-hunde` | 2014–2025 | 31. Dezember | 2026-12-01 |
 | `mcp-gebaeudebrueter` | kein Datenjahr | fortgeschriebenes Inventar | 2026-12-02 |
-| `ogd-topdownloads` | 2025–2026 | Tag der Abfrage | 2026-12-03 |
+| `ogd-topdownloads` | 2025–2026 | Tag der Dateierzeugung | 2026-12-03 |
 
 Bei Personenwagen reichen zwei Diagramme nur bis 2025 – beide brauchen die
 Bevölkerungsstatistik, die später erscheint als die Fahrzeugdaten. Jede Seite

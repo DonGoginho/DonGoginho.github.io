@@ -24,6 +24,11 @@ sortierbaren Spaltenköpfen, der beiden Tabellen zugutekommt.
 Die Top-50 decken 2026 79.4 % aller Abrufe ab (2025: 93.8 %) – der Katalog
 verteilt sich auf mehr Clients als im Vorjahr.
 
+Nachgeführt sind auch die Beschreibungen: das Notebook (neuer Abschnitt «Ein
+Abruf ist kein Download», `OGD_DOWNLOADS_NUR_CACHE=1` in Schritt 1, die
+Client-Tabelle in der Abnahme-Checkliste in Schritt 5), `../README.md`,
+`CLAUDE.md` und `../../_update/JAHRESUPDATE.md`.
+
 Dabei korrigiert: `meta.json` übernahm als `stand` das Tagesdatum des Laufs.
 Ein Lauf mit `OGD_DOWNLOADS_NUR_CACHE=1` – also Arbeit an Text oder Gestaltung,
 ohne neuen Download – wies damit einen Datenstand aus, den die Dateien im Cache
