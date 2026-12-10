@@ -7,6 +7,29 @@ Neueste Einträge oben.
 
 ---
 
+## 2026-12-10 – Client-Tabelle auf 50 Zeilen, sortierbar
+
+Die Tabelle «Stärkste Clients» zeigte 15 Zeilen und war damit eine Momentaufnahme
+der Spitze. `TOP_CLIENTS` steht jetzt auf 50; die Tabelle läuft im bestehenden
+Scroll-Container (`max-height: 620px`, sticky Kopfzeile) und die Spaltenköpfe
+sortieren – Client, Abrufe, Anteil, Datensätze, Tage. Erst damit lässt sich die
+Tabelle überhaupt befragen: nach Tagen sortiert stehen die Dauerläufer oben, nach
+Datensätzen die breiten Abholer.
+
+Umgesetzt mit derselben Mechanik wie die Rangliste (`th.sortable`, `data-feld`,
+`.sort-arrow`), aber mit eigenem Sortierzustand, damit die zwei Tabellen
+unabhängig bleiben. Neu ist nur eine CSS-Regel: ein sichtbarer Fokusrahmen auf
+sortierbaren Spaltenköpfen, der beiden Tabellen zugutekommt.
+
+Die Top-50 decken 2026 79.4 % aller Abrufe ab (2025: 93.8 %) – der Katalog
+verteilt sich auf mehr Clients als im Vorjahr.
+
+Dabei korrigiert: `meta.json` übernahm als `stand` das Tagesdatum des Laufs.
+Ein Lauf mit `OGD_DOWNLOADS_NUR_CACHE=1` – also Arbeit an Text oder Gestaltung,
+ohne neuen Download – wies damit einen Datenstand aus, den die Dateien im Cache
+nicht hergaben. `STAND` kommt jetzt aus der Änderungszeit der jüngsten
+Jahresdatei. Bei einem Lauf mit Download ändert das nichts.
+
 ## 2026-12-03 – Schriftmaßstab der Vorlage übernommen
 
 Die Seite startete mit dem Maßstab der Geschwisterseiten (16px Grundschrift,

@@ -783,6 +783,216 @@
         31843,
         17,
         365
+      ],
+      [
+        "cpp-httplib/0.14.3",
+        26572,
+        6,
+        328
+      ],
+      [
+        "python-requests/2.28.1",
+        26494,
+        6,
+        365
+      ],
+      [
+        "Mozilla/5.0 (compatible; Google-Apps-Script; beanserver; +https://script.google.com; id: UAEmdDd_hJ2Dl7Xfg9vgU--QEvEjXL18PuCw)",
+        26243,
+        2,
+        365
+      ],
+      [
+        "Python-urllib/3.10",
+        20490,
+        78,
+        237
+      ],
+      [
+        "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+        14979,
+        485,
+        267
+      ],
+      [
+        "Vert.x-WebClient/4.5.11",
+        14323,
+        373,
+        20
+      ],
+      [
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3 Safari/537.36",
+        13889,
+        392,
+        13
+      ],
+      [
+        "Java-http-client/21.0.7",
+        9869,
+        3,
+        91
+      ],
+      [
+        "Mozilla/5.0 (compatible; ImagesiftBot; +imagesift.com)",
+        9828,
+        392,
+        88
+      ],
+      [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
+        9386,
+        671,
+        166
+      ],
+      [
+        "Mozilla/5.0 (Linux; Android 7.0;) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; PetalBot;+https://webmaster.petalsearch.com/site/petalbot)",
+        7433,
+        324,
+        219
+      ],
+      [
+        "AliyunSecBot/Aliyun (AliyunSecBot@service.alibaba.com)",
+        7151,
+        217,
+        99
+      ],
+      [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:142.0) Gecko/20100101 Firefox/142.0",
+        6542,
+        366,
+        36
+      ],
+      [
+        "Vert.x-WebClient/4.5.15",
+        6512,
+        371,
+        5
+      ],
+      [
+        "Java-http-client/25",
+        5701,
+        3,
+        56
+      ],
+      [
+        "Mozilla/5.0 (compatible; DotBot/1.2; +https://opensiteexplorer.org/dotbot; help@moz.com)",
+        5593,
+        414,
+        335
+      ],
+      [
+        "Java-http-client/21.0.6",
+        5238,
+        3,
+        175
+      ],
+      [
+        "Python-urllib/3.12",
+        4528,
+        49,
+        242
+      ],
+      [
+        "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)",
+        4487,
+        581,
+        231
+      ],
+      [
+        "RStudio Desktop (2023.9.1.494); R (4.3.2 x86_64-w64-mingw32 x86_64 mingw32)",
+        4423,
+        75,
+        132
+      ],
+      [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot) Chrome/119.0.6045.214 Safari/537.36",
+        4299,
+        386,
+        209
+      ],
+      [
+        "SAS/9",
+        4110,
+        21,
+        135
+      ],
+      [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",
+        4105,
+        618,
+        363
+      ],
+      [
+        "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:52.0) Gecko/20100101 Firefox/52.0",
+        3945,
+        348,
+        5
+      ],
+      [
+        "search.marginalia.nu",
+        3263,
+        222,
+        4
+      ],
+      [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",
+        3124,
+        219,
+        273
+      ],
+      [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 Edg/135.0.0.0",
+        2924,
+        320,
+        158
+      ],
+      [
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
+        2666,
+        379,
+        147
+      ],
+      [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.3; +https://openai.com/gptbot)",
+        2665,
+        408,
+        41
+      ],
+      [
+        "Python-urllib/2.7 AppEngine-Google; (+http://code.google.com/appengine; appid: s~jsonpdataproxy-hrd)",
+        2511,
+        301,
+        335
+      ],
+      [
+        "python-requests/2.26.0",
+        2398,
+        351,
+        2
+      ],
+      [
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
+        2388,
+        261,
+        78
+      ],
+      [
+        "Vert.x-WebClient/4.5.22",
+        2334,
+        339,
+        2
+      ],
+      [
+        "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+        2300,
+        251,
+        91
+      ],
+      [
+        "R/4.3.2 R (4.3.2 x86_64-pc-linux-gnu x86_64 linux-gnu)",
+        2193,
+        11,
+        319
       ]
     ]
   },
@@ -1575,6 +1785,216 @@
         32916,
         251,
         336
+      ],
+      [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        26366,
+        444,
+        113
+      ],
+      [
+        "n8n",
+        26300,
+        21,
+        92
+      ],
+      [
+        "python-httpx/0.28.1",
+        25928,
+        438,
+        225
+      ],
+      [
+        "Microsoft.Data.Mashup (https://go.microsoft.com/fwlink/?LinkID=304225)",
+        25804,
+        50,
+        336
+      ],
+      [
+        "Mozilla/5.0 (compatible; Google-Apps-Script; beanserver; +https://script.google.com; id: UAEmdDd_hJ2Dl7Xfg9vgU--QEvEjXL18PuCw)",
+        24154,
+        2,
+        336
+      ],
+      [
+        "python-requests/2.28.1",
+        24146,
+        2,
+        336
+      ],
+      [
+        "python-requests/2.32.3",
+        22677,
+        443,
+        328
+      ],
+      [
+        "libcurl/8.14.1 r-curl/7.1.0 httr/1.4.8",
+        20516,
+        24,
+        35
+      ],
+      [
+        "libcurl/8.16.0 r-curl/7.0.0 httr/1.4.8",
+        19926,
+        20,
+        19
+      ],
+      [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",
+        19857,
+        350,
+        336
+      ],
+      [
+        "python-requests/2.33.1",
+        17954,
+        117,
+        145
+      ],
+      [
+        "Python-urllib/3.13",
+        16874,
+        122,
+        268
+      ],
+      [
+        "curl/8.5.0",
+        15409,
+        328,
+        336
+      ],
+      [
+        "Python-urllib/3.11",
+        14873,
+        403,
+        211
+      ],
+      [
+        "Chrome. Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.96 Safari/537.36",
+        14238,
+        271,
+        1
+      ],
+      [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        14104,
+        22,
+        92
+      ],
+      [
+        "libcurl/8.14.1 r-curl/8.0.0 httr/1.4.9",
+        13798,
+        23,
+        32
+      ],
+      [
+        "datasetbazaar-harvester/1.0",
+        13073,
+        395,
+        115
+      ],
+      [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
+        12038,
+        512,
+        278
+      ],
+      [
+        "-",
+        11678,
+        56,
+        151
+      ],
+      [
+        "libcurl/8.14.1 r-curl/7.0.0 httr/1.4.7",
+        11523,
+        25,
+        31
+      ],
+      [
+        "lychee/0.24.2",
+        10828,
+        400,
+        6
+      ],
+      [
+        "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+        10142,
+        551,
+        254
+      ],
+      [
+        "EvolveEnvironmentRuntime/1.0 (+https://evolve.unic.ac.cy; exposome@evolve.unic.ac.cy)",
+        9794,
+        1,
+        69
+      ],
+      [
+        "Voyaggora-TravelLive/1.0 (+https://voyaggora.com)",
+        8577,
+        3,
+        34
+      ],
+      [
+        "homer-wiedikon-meteo",
+        8463,
+        1,
+        177
+      ],
+      [
+        "Wget/1.25.0",
+        7724,
+        16,
+        51
+      ],
+      [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.3; +https://openai.com/gptbot)",
+        7606,
+        464,
+        99
+      ],
+      [
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3 Safari/537.36",
+        7316,
+        416,
+        11
+      ],
+      [
+        "curl/8.7.1",
+        7200,
+        379,
+        253
+      ],
+      [
+        "Mozilla/5.0 (compatible; DotBot/1.2; +https://opensiteexplorer.org/dotbot; help@moz.com)",
+        7086,
+        482,
+        301
+      ],
+      [
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
+        6922,
+        812,
+        244
+      ],
+      [
+        "datascieng-sourcing/1",
+        6333,
+        388,
+        11
+      ],
+      [
+        "Java-http-client/25.0.1",
+        6266,
+        3,
+        62
+      ],
+      [
+        "heatwave-analysis/1.0",
+        6227,
+        2,
+        12
       ]
     ]
   }

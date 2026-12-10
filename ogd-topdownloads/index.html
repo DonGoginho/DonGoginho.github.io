@@ -390,6 +390,11 @@
     .table-card th .sort-arrow { font-size: 0.7rem; margin-left: 0.3rem; opacity: 0.4; }
     .table-card th.sorted { color: #0F05A0; }
     .table-card th.sorted .sort-arrow { opacity: 1; }
+    .table-card th.sortable:focus-visible {
+      outline: 2px solid #0a8df6;
+      outline-offset: -2px;
+      color: #0F05A0;
+    }
 
     .table-card td {
       padding: 0.35rem 0.6rem;
@@ -699,7 +704,8 @@
   <div class="chart-card table-card">
     <h2 id="clHead">Stärkste Clients</h2>
     <p class="subtitle">Zwei Muster fallen auf: breite Abholer, die hunderte Datensätze anfassen,
-      und Spezialisten, die an vielen Tagen immer dieselbe Handvoll Dateien holen.</p>
+      und Spezialisten, die an vielen Tagen immer dieselbe Handvoll Dateien holen.
+      Die Liste scrollt, die Spaltenköpfe sortieren.</p>
     <p class="note" id="clNote"></p>
     <div id="clBody"></div>
     <p class="chart-source">
@@ -1349,16 +1355,60 @@ function zeichneBalken(feld, chartId, tabId, einheit, kopfLabel) {
 }
 
 // --- Clients ----------------------------------------------------------------
+// Eigener Sortierzustand, unabhängig von der Rangliste weiter oben. Eine Zeile
+// ist [user_agent, abrufe, datensaetze, tage]; «Anteil» sortiert nach Abrufen,
+// weil die Bezugsgrösse je Tabelle dieselbe ist.
+let clSortFeld = 'abrufe', clSortRichtung = -1;
+
+const CL_SPALTEN = [
+  { feld: 'client',      text: 'Client (User-Agent)', wert: c => String(c[0]).toLowerCase() },
+  { feld: 'abrufe',      text: 'Abrufe',     num: true, wert: c => c[1] },
+  { feld: 'anteil',      text: 'Anteil',     num: true, wert: c => c[1] },
+  { feld: 'datensaetze', text: 'Datensätze', num: true, wert: c => c[2] },
+  { feld: 'tage',        text: 'Tage',       num: true, wert: c => c[3] },
+];
+
 function clientTabelle(liste, total) {
-  const kopf = [{ text: 'Client (User-Agent)' }, { text: 'Abrufe', num: true },
-                { text: 'Anteil', num: true }, { text: 'Datensätze', num: true },
-                { text: 'Tage', num: true }];
-  const reihen = liste.map(c =>
-    [esc(c[0]), fmt(c[1]), pct(c[1], total), fmt(c[2]), fmt(c[3])]);
+  const spalte = CL_SPALTEN.find(s => s.feld === clSortFeld) || CL_SPALTEN[1];
+  const reihen = liste.slice().sort((a, b) => {
+    const va = spalte.wert(a), vb = spalte.wert(b);
+    if (va < vb) return -clSortRichtung;
+    if (va > vb) return clSortRichtung;
+    return b[1] - a[1];                      // Gleichstand: die stärkeren zuerst
+  });
+
+  const kopf = CL_SPALTEN.map(s => {
+    const aktiv = clSortFeld === s.feld;
+    const pfeil = aktiv ? (clSortRichtung === -1 ? '▾' : '▴') : '▴▾';
+    const richtung = aktiv ? (clSortRichtung === -1 ? 'descending' : 'ascending') : 'none';
+    return `<th class="sortable${s.num ? ' num' : ''}${aktiv ? ' sorted' : ''}"`
+      + ` data-feld="${s.feld}" tabindex="0" aria-sort="${richtung}">${esc(s.text)}`
+      + `<span class="sort-arrow">${pfeil}</span></th>`;
+  }).join('');
+
+  const koerper = reihen.map(c => '<tr>'
+    + `<td class="mono">${esc(c[0])}</td>`
+    + `<td class="num">${fmt(c[1])}</td>`
+    + `<td class="num">${pct(c[1], total)}</td>`
+    + `<td class="num">${fmt(c[2])}</td>`
+    + `<td class="num">${fmt(c[3])}</td>`
+    + '</tr>').join('');
+
   const wrap = document.createElement('div');
   wrap.className = 'tablewrap';
-  tabelle(wrap, kopf, reihen);
-  wrap.querySelectorAll('td:first-child').forEach(td => td.classList.add('mono'));
+  wrap.innerHTML = `<table><thead><tr>${kopf}</tr></thead><tbody>${koerper}</tbody></table>`;
+  wrap.querySelectorAll('th.sortable').forEach(th => {
+    const sortiere = () => {
+      const feld = th.dataset.feld;
+      if (clSortFeld === feld) clSortRichtung = -clSortRichtung;
+      else { clSortFeld = feld; clSortRichtung = feld === 'client' ? 1 : -1; }
+      zeichneClients();
+    };
+    th.onclick = sortiere;
+    th.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortiere(); }
+    };
+  });
   return wrap;
 }
 

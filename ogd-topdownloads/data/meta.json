@@ -46,7 +46,7 @@
     "dateien": 50,
     "datensaetze": 40,
     "namensraeume": 17,
-    "clients": 15
+    "clients": 50
   },
   "methodik": {
     "kennzahl": "hit_count zählt HTTP-Requests auf einen Download-Pfad, je Tag, Ressource und User-Agent – keine Personen und keine Sessions. Ein Dienst, der stündlich pollt, erzeugt 24 Abrufe pro Tag. Die Rangliste misst Abholfrequenz, nicht Beliebtheit.",
@@ -64,7 +64,7 @@
       "dataset": "prd_ssz_ogd_katalog_downloads",
       "url": "https://data.stadt-zuerich.ch/dataset/prd_ssz_ogd_katalog_downloads",
       "titel": "Download-Zahlen des Open-Data-Katalogs der Stadt Zürich",
-      "aktualisiert": "2026-12-03"
+      "aktualisiert": "2026-12-09"
     }
   ]
 }
