@@ -18,7 +18,7 @@ selbst.
 | Rangliste | stärkste Dateien oder Datensätze, sortierbar und durchsuchbar |
 | Konzentration | kumulierter Anteil nach Rang der Datei, logarithmische x-Achse |
 | Verlauf | Abrufe pro Monat, dazu Dateiformat und Namensraum |
-| Clients | stärkste User-Agents mit Abrufen, Datensätzen und Tagen |
+| Clients | die 50 stärksten User-Agents mit Abrufen, Datensätzen und Tagen, sortierbar |
 | Methodik | was die Kennzahlen aussagen und was nicht |
 
 Über der Seite steht eine Jahresauswahl; sie gilt für alle Kapitel. Neben den
